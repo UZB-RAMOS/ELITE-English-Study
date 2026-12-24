@@ -31,3 +31,5 @@ const stop = async () => {
 };
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
+// The window of the program was closed.
+process.on('SIGHUP', stop);

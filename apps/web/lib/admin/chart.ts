@@ -2,10 +2,10 @@ import type { AnalyticsDay } from '@voyage/db';
 import { formatMoney, formatMonth, formatNumber, UZ_MONTHS, type Locale } from '@voyage/shared';
 import type { Column } from '@/components/admin/column-chart';
 
-/** The next round number of the row 1, 2, 5, 10, so the highest column nearly fills the chart. */
+/** The next number that is easy to read, so the highest column fills at least two thirds of the chart. */
 const roundUp = (value: number): number => {
   const power = 10 ** Math.floor(Math.log10(Math.max(1, value)));
-  return [1, 2, 5, 10].map((step) => step * power).find((step) => step >= value)!;
+  return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((step) => step * power).find((step) => step >= value)!;
 };
 const topOf = (columns: Column[], text: (value: number) => string) => {
   const highest = Math.max(...columns.map((column) => column.value));

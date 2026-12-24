@@ -10,6 +10,7 @@
     "typecheck": "pnpm -r --if-present run typecheck",
     "test": "pnpm -r --if-present run test",
     "dev": "pnpm --parallel --filter @voyage/web --filter @voyage/realtime dev",
+    "showcase": "node scripts/showcase.mjs",
     "build": "pnpm --filter @voyage/web --filter @voyage/realtime build",
     "lint": "pnpm -r --if-present run lint",
     "art": "pnpm --filter @voyage/web art",

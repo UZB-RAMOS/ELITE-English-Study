@@ -57,6 +57,13 @@ All people and prices in the demo data are fictional and marked SAMPLE. The pass
 | `manager`                 | Branch administrator: starts at the front desk, `/admin/desk` |
 | `admin`                   | Super administrator: starts at the admin panel, `/admin`      |
 
+### A full sample school
+
+`pnpm showcase` opens the site on http://localhost:3200 with an invented school of 40 students: six months of payments, attendance, debts,
+homework and practice up to today. It keeps its own database (`elite_showcase`), so nothing of yours changes, builds the school again on the
+first start of each day (about 25 seconds) and needs no internet. Every page behind the sign-in says that the data is a sample, and the parts
+that only pretend (online payment, AI helper, pronunciation score) are switched off. The accounts are the ones above.
+
 ## With Docker
 
 ```powershell

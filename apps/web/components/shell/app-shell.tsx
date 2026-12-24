@@ -14,6 +14,7 @@ import { WalletChips } from '@/components/features/wallet-chips';
 import { Avatar } from '@/components/hero/hero';
 import { getMenu } from '@/lib/admin/menu';
 import { db } from '@/lib/db';
+import { env } from '@/lib/env';
 import { features } from '@/lib/features';
 import { readMode, readTheme } from '@/lib/preferences';
 import type { SessionUser } from '@/lib/session';
@@ -80,6 +81,7 @@ export async function AppShell({ user, children }: { user: SessionUser; children
               ) : (
                 <SectionTitle {...nav} />
               )}
+              {env().SAMPLE_DATA && <p className="text-muted px-2 text-sm font-medium whitespace-nowrap max-lg:hidden">{t('common.sampleData')}</p>}
               {student && (
                 <>
                   <StreakChip count={fresh ? streak.count : 0} best={streak?.best ?? 0} shields={streak?.shields ?? 0} />

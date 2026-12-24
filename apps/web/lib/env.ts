@@ -70,6 +70,11 @@ const schema = z
     /** `mock` only writes to the log that a message would be sent. */
     MAIL_PROVIDER: z.enum(['', 'mock']).default('mock'),
     SCAN_PROVIDER: z.enum(['', 'mock']).default('mock'),
+    /** 1 when the database holds an invented school (`pnpm showcase`): every page behind the sign-in then says so. */
+    SAMPLE_DATA: z
+      .string()
+      .default('')
+      .transform((value) => value === '1'),
     /** ASSUMPTION: teachers see only how often the tutor is used until the school decides otherwise. */
     TUTOR_TRANSCRIPTS: z
       .string()
