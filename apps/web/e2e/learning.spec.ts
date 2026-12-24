@@ -9,7 +9,12 @@ test('a new student takes the placement test, gets a level and starts to learn',
   // The rest of the site waits for the test.
   await page.goto('/shop');
   await expect(page).toHaveURL(/\/welcome$/);
-  await page.getByRole('button', { name: uz.welcome.start }).click();
+  // A click before the scripts of a cold page have arrived does nothing, so it is repeated like a person would.
+  const start = page.getByRole('button', { name: uz.welcome.start });
+  await expect(async () => {
+    if (await start.isVisible()) await start.click();
+    await expect(page.getByText('1/25-savol')).toBeVisible({ timeout: 1_000 });
+  }).toPass();
   for (let number = 1; number <= 25; number += 1) {
     await expect(page.getByText(`${number}/25-savol`)).toBeVisible();
     await page.getByRole('radio').first().check({ force: true });

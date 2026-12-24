@@ -7,7 +7,6 @@ import { useState } from 'react';
 import type { POST } from '@/app/api/practice/answers/route';
 import { FormError } from '@/components/ui/form-error';
 import { callRoute } from '@/lib/client-api';
-import { toast } from '@/lib/toast';
 import { useRequest } from '@/lib/use-request';
 
 interface Result {
@@ -32,10 +31,8 @@ export function QuizForm({ kind, slug, questions, passPercent }: Props) {
   const done = result?.ok ? result.data : null;
   const send = async () => {
     const answer = await run(() => callRoute<typeof POST>('/api/practice/answers', { kind, slug, answers }));
-    if (!answer.ok) return;
-    const { coins, xp } = answer.data;
-    if (coins) toast(t('reward', { coins, xp }));
-    router.refresh();
+    // The coins are said next to the result; the refresh brings the new balance and the link to the next task.
+    if (answer.ok) router.refresh();
   };
   const again = () => {
     clear();
