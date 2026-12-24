@@ -8,7 +8,6 @@ import { DomainError } from './errors';
 import type { Currency, Role } from './generated/prisma/enums';
 import { getBalances, lockUser, postLedger } from './ledger';
 import { notify } from './notifications';
-import { raiseLevel } from './progress';
 
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 /** Shown to the staff member once; the student must replace it at the first sign-in. */
@@ -194,12 +193,7 @@ export const advanceOrder = (db: Db, staff: Staff, purchaseId: string, to: 'READ
   });
 
 /** A correction by an admin. It cannot make a balance negative and always carries a reason. */
-export const adjustBalance = (
-  db: Db,
-  staff: Staff,
-  input: { login: string; currency: Currency; amount: number; note: string; requestKey: string },
-  config: EconomyConfig,
-) =>
+export const adjustBalance = (db: Db, staff: Staff, input: { login: string; currency: Currency; amount: number; note: string; requestKey: string }) =>
   db.$transaction(async (tx) => {
     if (staff.role !== 'SUPER_ADMIN') throw new DomainError('NOT_ALLOWED');
     const user = await tx.user.findUnique({ where: { loginKey: searchKey(input.login) }, select: { id: true, role: true } });
@@ -216,7 +210,6 @@ export const adjustBalance = (
       key: `adjust:${staff.id}:${input.requestKey}`,
     });
     if (!posted) return;
-    if (input.currency === 'XP') await raiseLevel(tx, user.id, config);
     await audit(tx, {
       actorId: staff.id,
       action: 'ADJUST',

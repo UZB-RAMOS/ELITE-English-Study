@@ -1,5 +1,4 @@
 'use client';
-import { economyConfig } from '@voyage/shared';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -11,7 +10,7 @@ import { uploadFile } from '@/lib/upload';
 import { useRequest } from '@/lib/use-request';
 import { Recorder, type Voice } from './recorder';
 
-export function SpeakingForm({ slug, seconds }: { slug: string; seconds: number }) {
+export function SpeakingForm({ slug, seconds, keepDays }: { slug: string; seconds: number; keepDays: number }) {
   const t = useTranslations('practice');
   const router = useRouter();
   const [voice, setVoice] = useState<Voice | null>(null);
@@ -28,16 +27,17 @@ export function SpeakingForm({ slug, seconds }: { slug: string; seconds: number 
     if (!answer.ok) return;
     setVoice(null);
     setRound(round + 1);
-    if (answer.data.xp) toast(t('reward', { xp: answer.data.xp }));
+    const { coins, xp } = answer.data;
+    if (coins) toast(t('reward', { coins, xp }));
     router.refresh();
   };
   return (
     <div className="space-y-4">
       <label className="flex cursor-pointer items-start gap-3">
         <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="accent-primary mt-1 size-5 shrink-0" />
-        <span className="text-sm">{t('consent', { days: economyConfig.recordings.keepDays })}</span>
+        <span className="text-sm">{t('consent', { days: keepDays })}</span>
       </label>
-      <Recorder key={round} maxSeconds={Math.min(seconds, economyConfig.recordings.maxSeconds)} disabled={!consent || pending} onChange={setVoice} />
+      <Recorder key={round} maxSeconds={seconds} disabled={!consent || pending} onChange={setVoice} />
       <FormError result={result} />
       {voice && (
         <button type="button" className="btn btn-primary" disabled={pending || !consent} onClick={() => void send()}>

@@ -18,7 +18,7 @@ export const getAnalytics = async (db: Db, branchId: string | null, days = 14, n
       UNION ALL SELECT "userId", "createdAt" FROM "TypingResult"
       UNION ALL SELECT "userId", "createdAt" FROM "GameSession"
       UNION ALL SELECT "userId", "createdAt" FROM "ReviewSession"
-      UNION ALL SELECT "userId", "createdAt" FROM "ListeningAttempt"
+      UNION ALL SELECT "userId", "createdAt" FROM "PracticeAttempt"
       UNION ALL SELECT "userId", "createdAt" FROM "Recording"
       UNION ALL SELECT "userId", "createdAt" FROM "Writing"
     ) a JOIN "User" u ON u."id" = a."userId" AND u."role" = 'STUDENT' AND (${branchId}::text IS NULL OR u."branchId" = ${branchId})

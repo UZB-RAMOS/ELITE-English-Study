@@ -7,15 +7,13 @@ import { AdminPage } from '@/components/admin/shell';
 import { ResetPassword } from '@/components/admin/user-tools';
 import { ActionButton } from '@/components/features/action-button';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
-import type { StepNumber } from '@/lib/steps';
 import { peopleScope, rolesFor } from '@/lib/admin/scope';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/session';
 
 export default async function UserPage({ params }: PageProps<'/admin/users/[userId]'>) {
   const [staff, { userId }, t, locale] = [await requireUser('SUPER_ADMIN', 'BRANCH_ADMIN'), await params, await getTranslations('admin'), await getLocale()];
-  const [steps, person, branches, groups, balances] = await Promise.all([
-    getTranslations('steps'),
+  const [person, branches, groups, balances] = await Promise.all([
     db().user.findFirst({
       where: { AND: [{ id: userId }, peopleScope(staff)] },
       select: {
@@ -27,7 +25,6 @@ export default async function UserPage({ params }: PageProps<'/admin/users/[user
         role: true,
         branchId: true,
         active: true,
-        level: true,
         parentConsentAt: true,
         enrollments: { where: { active: true }, select: { groupId: true } },
         parents: { select: { parent: { select: { id: true, login: true, surname: true, name: true } } } },
@@ -67,7 +64,7 @@ export default async function UserPage({ params }: PageProps<'/admin/users/[user
     >
       <p className="text-muted">
         {person.login}
-        {student && `. ${t('balances', { coin: formatNumber(balances.COIN), xp: formatNumber(balances.XP), step: steps(`${person.level as StepNumber}`) })}`}
+        {student && `. ${t('balances', { coin: formatNumber(balances.COIN), xp: formatNumber(balances.XP) })}`}
       </p>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-3 lg:grid-cols-2">
         <section className="card">

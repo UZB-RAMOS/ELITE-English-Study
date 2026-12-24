@@ -1,82 +1,53 @@
-import { getWordStats, listPractice } from '@voyage/db';
-import { CEFR_NAMES, economyConfig, PRACTICE_KINDS, titleOf } from '@voyage/shared';
-import { Check, Headphones, Layers, Mic, PenLine } from 'lucide-react';
+import { getSections } from '@voyage/db';
+import { economyConfig } from '@voyage/shared';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
+import { sectionNumber, sectionPath } from '@/lib/sections';
 import { requireStudent } from '@/lib/session';
+import { posterOf, stepPicture } from '@/lib/steps';
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations('practice'))('title') });
-const ICONS = { LISTENING: Headphones, SPEAKING: Mic, WRITING: PenLine };
-const POSTERS = { LISTENING: 'poster-bronze', SPEAKING: 'poster-gold', WRITING: 'poster-umber' };
 
+/** The door to the nine sections. The tasks themselves are only inside, each kind on its own page. */
 export default async function PracticePage() {
   const user = await requireStudent();
-  const [t, home, locale, stats, ...lists] = await Promise.all([
-    getTranslations('practice'),
-    getTranslations('home'),
-    getLocale(),
-    getWordStats(db(), user.id, economyConfig),
-    ...PRACTICE_KINDS.map((kind) => listPractice(db(), user.id, kind)),
-  ]);
+  const [t, names, sections] = await Promise.all([getTranslations('practice'), getTranslations('steps'), getSections(db(), user.id, user.cefr, economyConfig)]);
   return (
     <div className="space-y-3">
       <h1 className="page-title">{t('title')}</h1>
-      <section className="tile poster-cream flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-        <div className="min-w-0 flex-1 basis-72 space-y-3">
-          <h2 className="flex items-center gap-2 text-xl font-bold">
-            <Layers className="size-6" aria-hidden="true" />
-            {t('cards')}
-          </h2>
-          <p className="display-2">{stats.finished ? home('wordsDone') : home('wordsLeft', { count: stats.left })}</p>
-          <p>
-            {t('cardsText')} {home('wordsLearned', { learned: stats.learned })}.
-          </p>
-        </div>
-        {!stats.finished && stats.left > 0 && (
-          <Link href="/practice/flashcards" className="btn btn-poster min-h-14 px-7 text-lg">
-            {home('wordsStart')}
-          </Link>
-        )}
-      </section>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-3">
-        {PRACTICE_KINDS.map((kind, index) => {
-          const Icon = ICONS[kind];
-          const rows = lists[index]!;
+      <p className="max-w-prose pb-2 text-lg">{t('intro')}</p>
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 md:grid-cols-3">
+        {sections.map(({ kind, done, total }) => {
+          const number = sectionNumber(kind);
           return (
-            <section key={kind} className={`tile ${POSTERS[kind]} h-full space-y-3`}>
-              <h2 className="flex items-center gap-3 text-3xl font-bold">
-                <Icon className="size-8" aria-hidden="true" />
-                {t(`kind.${kind}`)}
-              </h2>
-              <p>{t(`kindText.${kind}`)}</p>
-              {rows.length === 0 && <p>{t('empty')}</p>}
-              <ul className="divide-border divide-y">
-                {rows.map((row) => (
-                  <li key={row.slug}>
-                    <Link
-                      href={`/practice/${kind.toLowerCase()}/${row.slug}`}
-                      className="hover:bg-surface-2 rounded-control flex min-h-14 items-center gap-3 px-2 py-2"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold">{titleOf(row, locale)}</span>
-                        <span className="text-muted text-sm">{CEFR_NAMES[row.level]}</span>
-                      </span>
-                      {row.done && (
-                        <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold tabular-nums">
-                          <Check className="size-4" aria-hidden="true" />
-                          {row.result === null ? t('doneMark') : t('result', { percent: row.result })}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <li key={kind} className="sm:max-md:last:col-span-2">
+              <Link href={sectionPath(kind)} className={`tile group ${posterOf(number)} flex h-full min-h-44 flex-col justify-between gap-6 md:min-h-80`}>
+                <span className="block max-w-[65%] space-y-2 sm:max-w-none">
+                  <span className="block text-2xl font-bold tracking-[-0.03em] break-words min-[25rem]:text-3xl md:text-2xl xl:text-4xl">
+                    {names(`${number}`)}
+                  </span>
+                  <span className="block">{t(`kindText.${kind}`)}</span>
+                </span>
+                <Image
+                  src={stepPicture(number)}
+                  alt=""
+                  width={320}
+                  height={320}
+                  sizes="(min-width: 768px) 14rem, 10rem"
+                  className="absolute right-0 bottom-0 -z-10 size-40 object-contain transition-transform duration-500 group-hover:-translate-y-2 lg:size-44 2xl:size-52"
+                />
+                <span className="block space-y-1">
+                  <span className="block text-3xl font-bold tabular-nums">{t('count', { done, total })}</span>
+                  <span className="block font-semibold">{t('perTask', { coins: economyConfig.practice.rewards[kind].coin })}</span>
+                </span>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

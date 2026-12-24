@@ -44,7 +44,7 @@
     "erase": "Erase personal data",
     "eraseTitle": "Erase personal data?",
     "eraseText": "Name, phone, sign-in and texts are removed. Coin and payment records stay without a name.",
-    "balances": "{coin} coins, {xp} XP, step: {step}",
+    "balances": "{coin} coins, {xp} XP",
     "day": "Date",
     "marked": "{done}/{total} marked",
     "attendanceLocked": "The edit window is over or the lesson has not started. Ask an administrator.",
@@ -413,7 +413,10 @@
       "EVENT_DAY": "Sending entries",
       "VOTING": "Voting",
       "RESULTS": "Results",
-      "ORDER": "Build a sentence"
+      "ORDER": "Build a sentence",
+      "LETTERS": "Letters",
+      "DIALOGUE": "Conversation",
+      "EXAM": "Exam"
     },
     "field": {
       "title": "Title",
@@ -451,7 +454,7 @@
       "lessonId": "Lesson",
       "type": "Type",
       "audioKey": "Audio",
-      "transcript": "Transcript",
+      "transcript": "Transcript or reading text",
       "secondsLimit": "Time limit, seconds",
       "maxAttempts": "Attempts",
       "passPercent": "Pass mark, %",
@@ -495,7 +498,6 @@
       "price": "Price",
       "stock": "Stock (empty: unlimited)",
       "preorder": "Can be ordered in advance",
-      "minLevel": "Lowest level",
       "currency": "Currency (empty: free)",
       "bodyRu": "Text (ru)",
       "bodyEn": "Text (en)"
@@ -936,8 +938,8 @@
     "title": "Wallet",
     "tabs": "Wallet",
     "about": {
-      "COIN": "Spent in the shop and on opening steps.",
-      "XP": "Opens steps and shows in the ranking. It is never spent.",
+      "COIN": "Given for every task, lesson and game you finish, spent in the shop.",
+      "XP": "Shows how much you have practised and counts in the ranking. It is never spent.",
       "BATTLE_BOLT": "Earned in battles and spent on emotions."
     },
     "empty": "No changes this month.",
@@ -961,7 +963,8 @@
       "VOCABULARY": "Word cards",
       "PRACTICE": "Practice hub",
       "GAME": "Game",
-      "ADJUSTMENT": "Corrected by an admin"
+      "ADJUSTMENT": "Corrected by an admin",
+      "HOMEWORK": "Accepted homework"
     }
   },
   "streak": {
@@ -989,7 +992,6 @@
     "home": "Back to home",
     "account": "Account menu",
     "language": "Language",
-    "level": "Step {level}",
     "loading": "Loading",
     "offline": "You are offline. Saved cards and lessons still open.",
     "sample": "Sample",
@@ -1009,8 +1011,7 @@
     "INSUFFICIENT_BALANCE": "You do not have enough coins.",
     "OUT_OF_STOCK": "This item is out of stock.",
     "ALREADY_OWNED": "You already own this item.",
-    "LEVEL_TOO_LOW": "This item opens at a later step.",
-    "LAST_LEVEL": "You are at the last step.",
+    "LEVEL_TOO_LOW": "This story opens when you type faster.",
     "MONTHLY_LIMIT": "You have reached the purchase limit of this month.",
     "NOT_FOUND": "Not found.",
     "INVALID_STATE": "Something has changed. Reload the page.",
@@ -1126,10 +1127,6 @@
       "BROADCAST": "Announcements"
     },
     "text": {
-      "LESSON_STEP": {
-        "title": "A new step is open!",
-        "text": "You have reached step {step}."
-      },
       "LESSON_WORDS": {
         "title": "Today’s words are ready",
         "text": "{count} cards are waiting for you."
@@ -1473,17 +1470,6 @@
     "title": "Home",
     "greeting": "Hello, {name}!",
     "news": "News",
-    "map": "Ten steps",
-    "here": "You are here",
-    "stepOf": "step {number}",
-    "visited": "{step}: a step you have passed",
-    "needXp": "{step}: {xp} XP needed",
-    "toNext": "{xp} more XP to the step “{step}”",
-    "lastStep": "All ten steps are open. Great work!",
-    "skip": "Open with {price} COIN",
-    "skipTitle": "Open “{step}”?",
-    "skipText": "{price} COIN will be taken from your wallet. Your XP stays the same and this cannot be undone.",
-    "skipped": "A new step is open!",
     "class": "Next class",
     "classNow": "Class is on now",
     "classIn": "Starts in <time></time>",
@@ -1533,7 +1519,7 @@
       },
       "PRACTICE": {
         "title": "One practice task",
-        "text": "Listening, speaking or writing"
+        "text": "One task from any section"
       },
       "GAME": {
         "title": "One game",
@@ -1704,22 +1690,39 @@
   },
   "practice": {
     "title": "Practice hub",
-    "cards": "Flashcards",
-    "cardsText": "Words come back on the right day: after 1, 2, 4, 8, 16 days.",
-    "kind": {
-      "LISTENING": "Listening",
-      "SPEAKING": "Speaking",
-      "WRITING": "Writing"
-    },
+    "intro": "Every section is open. Enter any of them: each task you finish gives you COIN.",
+    "all": "All sections",
     "kindText": {
+      "LETTERS": "Know the letter, its name and its sound.",
+      "WORDS": "Find the meaning, the pair and the spelling of a word.",
       "LISTENING": "Listen to the audio and answer the questions.",
       "SPEAKING": "Record your voice, listen back and send it to your teacher.",
-      "WRITING": "Write a text and your teacher comments on it line by line."
+      "READING": "Read a short text and find the answer in it.",
+      "WRITING": "Write a text and your teacher comments on it line by line.",
+      "GRAMMAR": "Choose the form that fits the sentence.",
+      "DIALOGUE": "Choose what to say in a conversation.",
+      "EXAM": "Test yourself with mixed questions."
     },
-    "empty": "There are no tasks for your level yet.",
+    "count": "{done}/{total}",
+    "doneHere": "tasks done",
+    "start": "Start the task",
+    "next": "Next task",
+    "allDone": "All tasks are done. Great work!",
+    "sectionDone": "All tasks of the section “{section}” are done!",
+    "perTask": "+{coins} COIN",
+    "forTask": "Finish it and get +{coins} COIN.",
+    "rewarded": "Done, your COIN is paid.",
+    "reward": "+{coins} COIN{xp, plural, =0 {} other {, +{xp} XP}}",
+    "notYet": "You need at least {percent}% right answers to earn COIN. Try once more.",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "seconds": "Speak for up to {count} seconds",
+    "length": "{min} to {max} words",
+    "doneWith": "Done, {percent}%",
+    "back": "Back to the section “{section}”",
+    "empty": "There are no tasks in this section yet.",
+    "cards": "Flashcards",
+    "cardsText": "Words come back on the right day: after 1, 2, 4, 8, 16 days.",
     "doneMark": "Done",
-    "result": "{percent}%",
-    "back": "Back to practice",
     "play": "Play",
     "pause": "Pause",
     "replay": "From the start",
@@ -1751,8 +1754,7 @@
     "remarks": "Teacher’s notes",
     "hint": "Ask for a hint",
     "hintTitle": "Hint",
-    "hintText": "This is not a grade. Your teacher gives the grade.",
-    "reward": "+{xp} XP"
+    "hintText": "This is not a grade. Your teacher gives the grade."
   },
   "cards": {
     "title": "Today’s words",
@@ -1787,7 +1789,7 @@
     },
     "next": "Next question",
     "result": "Your level: {level}",
-    "resultText": "You start from the step “{step}”.",
+    "resultText": "All sections are open to you. We show the tasks of your level first.",
     "skipped": "Your teacher will set your level",
     "voice": "Speaking sample (optional)",
     "voiceText": "Speak for a minute so that your teacher hears your pronunciation.",
@@ -1812,7 +1814,6 @@
       "BATTLE": "{count} wins, {bolts} bolts"
     },
     "me": "You",
-    "step": "Step {number}: {step}",
     "ties": "When scores are equal, whoever got there first is higher.",
     "updated": "Updated at {time}",
     "empty": "There are no results here yet. Be the first!",
@@ -1850,7 +1851,6 @@
     "owned": "You own this",
     "soldOut": "Sold out",
     "stock": "{count} left",
-    "needLevel": "Opens at the step “{step}”",
     "monthLimit": "Monthly limit reached",
     "shields": "You have {count}. You can buy {left} more this month.",
     "premiumOnly": "Comes with Premium",
@@ -1882,7 +1882,6 @@
     "group": "Group",
     "branch": "Branch",
     "cefr": "English level",
-    "step": "Current step",
     "noCefr": "Not set yet",
     "bio": "About me",
     "bioHint": "Other students can read this. Do not write a phone number, an address or a link.",
@@ -1896,7 +1895,7 @@
     "stat": {
       "lessons": "Lessons done",
       "wordsLearned": "Words learned",
-      "listening": "Listening tasks",
+      "practice": "Tasks done",
       "speaking": "Recordings",
       "writing": "Texts written",
       "streakBest": "Longest streak, days",
@@ -1951,8 +1950,8 @@
     "always-here": "Always here",
     "streak-week": "7-day streak",
     "streak-month": "30-day streak",
-    "third-step": "Third step",
-    "last-step": "The top step",
+    "twenty-tasks": "Twenty tasks",
+    "all-sections": "One from every section",
     "review-week": "7 days of review",
     "trio-ten": "Ten daily trios",
     "first-win": "First win",
@@ -2063,7 +2062,7 @@
       "absent": "Classes missed",
       "lessons": "Lessons finished",
       "words": "Words learned",
-      "listening": "Listening tasks",
+      "quizzes": "Question tasks",
       "speaking": "Speaking tasks",
       "writing": "Writing tasks",
       "coins": "Coins earned",
@@ -2073,7 +2072,7 @@
   },
   "games": {
     "title": "Language games",
-    "intro": "Every game you win gives +{xp} XP, up to {count} games a day. The words come from your cards.",
+    "intro": "Every game you win gives +{coins} COIN and +{xp} XP, up to {count} games a day. The words come from your cards.",
     "allGames": "All games",
     "toPanel": "Back to the panel",
     "todayMinutes": "{count} min today",
@@ -2552,11 +2551,11 @@
     },
     "money": {
       "q": "What are XP, COIN and bolts?",
-      "a": "XP opens new steps and is never spent. COIN is spent in the shop. Bolts come from battles and are exchanged for emotes. None of them is money."
+      "a": "COIN is given for everything you finish: a task, a lesson, a game, an accepted homework. It is spent in the shop. XP shows how much you have practised and is never spent. Bolts come from battles and are exchanged for emotes. None of them is money."
     },
     "steps": {
-      "q": "What do the steps mean?",
-      "a": "These are the 10 steps of the site, from Letters to Certificate. XP opens them. Your English level (A1, B2 and so on) is separate and comes from the placement test."
+      "q": "How do the sections work?",
+      "a": "There are nine sections, from Letters to Exam. All of them are open from the first day. Each section holds only its own tasks: you listen in Listening and speak in Speaking. You get COIN when you finish a task for the first time. Your English level (A1, B2 and so on) comes from the placement test."
     },
     "streak": {
       "q": "How do I keep my streak?",

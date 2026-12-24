@@ -4,11 +4,15 @@
 
 Ingliz tili o‘quv markazi uchun sayt va ilova: o‘quvchi, ustoz, ota-ona va administratsiya bitta joyda ishlaydi. O‘zbek, rus va ingliz tillarida, telefon, planshet, noutbuk va katta ekranda. Rasmlar Blender’da yasalgan, bosh sahifadagi 3D modellar jonli. Demo loginlar: [docs/DEMO-AKKAUNTLAR.md](docs/DEMO-AKKAUNTLAR.md).
 
-| O‘quvchi sahifasi                       | Reyting                             | Administrator oynasi            |
-| --------------------------------------- | ----------------------------------- | ------------------------------- |
-| ![O‘quvchi](docs/images/dashboard.webp) | ![Reyting](docs/images/rating.webp) | ![Qabul](docs/images/desk.webp) |
+| O‘quvchi sahifasi                       | Mashq bo‘limlari                               |
+| --------------------------------------- | ---------------------------------------------- |
+| ![O‘quvchi](docs/images/dashboard.webp) | ![Mashq bo‘limlari](docs/images/sections.webp) |
 
-A gamified English course for students of about 7 to 18, their teachers and the staff of a school. A visitor takes a whole mini-lesson on the front page before signing up. A student climbs ten steps, from letters to the certificate: lessons, homework and practice bring XP and coins, words come back on the right day, and achievements are badges on the student card. Uzbek (default), Russian and English; four designs, each light and dark; phones, tablets, laptops and large screens each have their own layout, and the site can be installed as an app.
+| Reyting                             | Administrator oynasi            |
+| ----------------------------------- | ------------------------------- |
+| ![Reyting](docs/images/rating.webp) | ![Qabul](docs/images/desk.webp) |
+
+A gamified English course for students of about 7 to 18, their teachers and the staff of a school. A visitor takes a whole mini-lesson on the front page before signing up. Nine open sections (letters, words, listening, speaking, reading, writing, grammar, dialogue and exam) each hold their own exercises and nothing else; every finished exercise, lesson and homework brings coins and XP, words come back on the right day, and achievements are badges on the student card. Uzbek (default), Russian and English; four designs, each light and dark; phones, tablets, laptops and large screens each have their own layout, and the site can be installed as an app.
 
 The name and the Telegram account of the school live in one place: `packages/shared/brand.ts`. The logo is the school's own (`apps/web/scripts/art/logo/original.jpg`); its drawn parts are in `apps/web/scripts/art/logo.ts`, `components/three/emblem-shape.ts` and `components/brand.tsx`.
 

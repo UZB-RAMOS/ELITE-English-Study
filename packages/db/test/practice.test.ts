@@ -11,7 +11,9 @@ import {
   getBalances,
   getPractice,
   getReview,
+  getSections,
   getWordStats,
+  listPractice,
   openPlacement,
   overrideLevel,
   reviewRecording,
@@ -19,7 +21,8 @@ import {
   saveRecording,
   saveWriting,
   startGame,
-  submitListening,
+  submitAnswers,
+  suggestSection,
   type Staff,
 } from '../src';
 import { open, word } from './world';
@@ -28,7 +31,7 @@ const { db, user, titles, school } = open(inject('databaseUrl'));
 afterAll(() => db.$disconnect());
 const LEMMAS = ['apple', 'bread', 'chair', 'table', 'horse', 'river', 'music', 'plane'];
 let w: Awaited<ReturnType<typeof school>>;
-const slugs = { listen: randomUUID(), speak: randomUUID(), write: randomUUID() };
+const slugs = { listen: randomUUID(), read: randomUUID(), speak: randomUUID(), write: randomUUID() };
 beforeAll(async () => {
   w = await school();
   await db.deck.create({ data: { slug: randomUUID(), ...titles('D'), level: 'A1', track: 'GENERAL', words: { create: LEMMAS.map(word) } } });
@@ -36,6 +39,7 @@ beforeAll(async () => {
   await db.practiceTask.createMany({
     data: [
       { ...base, slug: slugs.listen, kind: 'LISTENING', questions: [0, 1, 1].map((answer) => ({ prompt: '?', options: ['a', 'b'], answer })) },
+      { ...base, slug: slugs.read, kind: 'READING', level: 'B1', questions: [{ prompt: '?', options: ['a', 'b'], answer: 1 }] },
       { ...base, slug: slugs.speak, kind: 'SPEAKING' },
       { ...base, slug: slugs.write, kind: 'WRITING', minWords: 3, maxWords: 6 },
     ],
@@ -85,22 +89,56 @@ describe('flashcards', () => {
 
 describe('practice tasks', () => {
   const stranger = async (): Promise<Staff> => ({ id: (await user('TEACHER')).id, role: 'TEACHER', branchId: w.home.id });
-  it('checks listening on the server, hides the answers and pays XP once', async () => {
+  const coins = async () => (await getBalances(db, w.student.id)).COIN;
+  it('checks the answers on the server, hides them and pays coins and XP once', async () => {
     const task = await getPractice(db, w.student.id, 'LISTENING', slugs.listen, eco);
     expect(JSON.stringify(task.questions)).not.toContain('answer');
-    expect(await submitListening(db, w.student.id, slugs.listen, [1, 0, 0], eco)).toMatchObject({ percent: 0, passed: false, xp: 0 });
-    expect(await submitListening(db, w.student.id, slugs.listen, [0, 1, 0], eco)).toMatchObject({ percent: 67, passed: true, xp: 15 });
-    expect(await submitListening(db, w.student.id, slugs.listen, [0, 1, 1], eco)).toMatchObject({ percent: 100, xp: 0 });
+    const send = (answers: number[]) => submitAnswers(db, w.student.id, 'LISTENING', slugs.listen, answers, eco);
+    const before = await coins();
+    expect(await send([1, 0, 0])).toMatchObject({ percent: 0, passed: false, xp: 0, coins: 0 });
+    await expect(send([0, 1])).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    expect(await coins()).toBe(before);
+    // Two requests at the same moment are paid as one. The first finished task of the day adds the coin of the daily task.
+    const both = await Promise.all([send([0, 1, 0]), send([0, 1, 0])]);
+    expect(both.map((row) => row.xp).toSorted((a, b) => a - b)).toEqual([0, 15]);
+    expect(await coins()).toBe(before + eco.practice.rewards.LISTENING.coin + eco.trio.perTask);
+    expect(await send([0, 1, 1])).toMatchObject({ percent: 100, xp: 0, coins: 0 });
+  });
+  it('keeps the sections apart: a list has its own tasks only and a task answers under its own section only', async () => {
+    const id = w.student.id;
+    expect((await listPractice(db, id, 'LISTENING', eco)).map((row) => row.slug)).toEqual([slugs.listen]);
+    expect((await listPractice(db, id, 'SPEAKING', eco)).map((row) => row.slug)).toEqual([slugs.speak]);
+    await expect(getPractice(db, id, 'SPEAKING', slugs.listen, eco)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(submitAnswers(db, id, 'EXAM', slugs.read, [1], eco)).rejects.toMatchObject({ code: 'NOT_FOUND' });
+  });
+  it('leaves every section open, marks passed tasks only and suggests one of the right level', async () => {
+    const { id } = await user('STUDENT', w.home.id);
+    const of = async (cefr: 'A1' | 'B1') => getSections(db, id, cefr, eco);
+    expect(suggestSection(await of('A1'))).toMatchObject({ kind: 'LISTENING', done: 0, total: 1, next: { slug: slugs.listen } });
+    expect(suggestSection(await of('B1'))).toMatchObject({ kind: 'READING', next: { slug: slugs.read } });
+    await submitAnswers(db, id, 'READING', slugs.read, [0], eco);
+    expect((await of('B1')).find((row) => row.kind === 'READING')).toMatchObject({ done: 0, total: 1 });
+    await submitAnswers(db, id, 'READING', slugs.read, [1], eco);
+    expect((await of('B1')).find((row) => row.kind === 'READING')).toMatchObject({ done: 1, total: 1, next: null });
+    expect((await of('B1')).find((row) => row.kind === 'GRAMMAR')).toEqual({ kind: 'GRAMMAR', total: 0, done: 0, next: null });
+    expect((await listPractice(db, id, 'READING', eco))[0]).toMatchObject({ done: true, result: 100 });
   });
   it('needs consent for a voice, prefers the grade of the teacher and forgets the file after the retention time', async () => {
     const input = { slug: slugs.speak, fileKey: 'voice/1', mime: 'audio/webm', seconds: 20, consent: true, score: { value: 55, demo: true } };
     await expect(saveRecording(db, w.student.id, { ...input, consent: false }, eco)).rejects.toMatchObject({ code: 'CONSENT_NEEDED' });
     await expect(saveRecording(db, w.student.id, { ...input, seconds: 121 }, eco)).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    const before = await coins();
     const { id } = await saveRecording(db, w.student.id, input, eco);
+    await saveRecording(db, w.student.id, { ...input, fileKey: 'voice/2' }, eco);
+    expect(await coins()).toBe(before + eco.practice.rewards.SPEAKING.coin);
     const review = { score: 80, comment: 'Clear', rubric: {}, replyKey: 'voice/reply' };
     await expect(reviewRecording(db, await stranger(), id, review)).rejects.toMatchObject({ code: 'NOT_ALLOWED' });
     await reviewRecording(db, w.staff, id, review);
-    expect((await getPractice(db, w.student.id, 'SPEAKING', slugs.speak, eco)).recordings[0]).toMatchObject({ autoScore: 55, demo: true, teacherScore: 80 });
+    expect((await getPractice(db, w.student.id, 'SPEAKING', slugs.speak, eco)).recordings.at(-1)).toMatchObject({
+      autoScore: 55,
+      demo: true,
+      teacherScore: 80,
+    });
 
     const mate = await user('STUDENT', w.home.id);
     const boss: Staff = { id: (await user('BRANCH_ADMIN')).id, role: 'BRANCH_ADMIN', branchId: w.home.id };
@@ -115,7 +153,7 @@ describe('practice tasks', () => {
 
     const later = new Date(Date.now() + 91 * 86_400_000);
     expect((await expiredRecordings(db, later)).map((row) => row.id)).toContain(id);
-    await forgetRecording(db, id);
+    for (const row of await expiredRecordings(db, later)) await forgetRecording(db, row.id);
     expect(await expiredRecordings(db, later)).toEqual([]);
   });
   it('counts the words of a text and lets only the own teacher mark it', async () => {
@@ -139,10 +177,10 @@ describe('placement test', () => {
       view = await answerPlacement(db, id, view.question.id, right(view.question.prompt) ? 0 : 1, eco);
     return { id, view, first };
   };
-  it('asks 25 questions, follows the level of the student and opens the right step', async () => {
+  it('asks 25 questions and follows the level of the student', async () => {
     const { id, view } = await run((prompt) => /^(PRE_A1|A1|A2|B1) /.test(prompt));
     expect(view).toMatchObject({ number: 25, total: 25, question: null, result: 'B1' });
-    expect(await db.user.findUniqueOrThrow({ where: { id } })).toMatchObject({ cefr: 'B1', placement: 'DONE', level: 3 });
+    expect(await db.user.findUniqueOrThrow({ where: { id } })).toMatchObject({ cefr: 'B1', placement: 'DONE' });
     await expect(openPlacement(db, id, eco)).rejects.toMatchObject({ code: 'ALREADY_DONE' });
   });
   it('gives the lowest level to wrong answers and ignores a repeated answer', async () => {
@@ -168,7 +206,7 @@ it('a word game keeps its answer on the server, pays a won game and closes durin
   const lemma = (row.state as unknown as { words: { lemma: string }[] }).words[0]!.lemma;
   expect(JSON.stringify(game.view.answers ?? null)).not.toContain(lemma);
   await expect(actGame(db, w.student.id, game.id, lemma, eco)).rejects.toMatchObject({ code: 'NOT_FOUND' });
-  expect(await actGame(db, student.id, game.id, lemma, eco)).toMatchObject({ view: { done: true }, xp: 8, coins: 1 });
+  expect(await actGame(db, student.id, game.id, lemma, eco)).toMatchObject({ view: { done: true }, xp: 8, coins: eco.trio.perTask + eco.games.coinPerGame });
   await expect(actGame(db, student.id, game.id, lemma, eco)).rejects.toMatchObject({ code: 'NOT_FOUND' });
   const now = Date.now();
   await db.lessonSession.create({ data: { groupId: group.id, lessonId: lessons[0]!.id, startsAt: new Date(now - 1e6), endsAt: new Date(now + 1e6) } });

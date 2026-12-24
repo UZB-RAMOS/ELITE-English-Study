@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { CEFR_LEVELS, STEP_FOR_CEFR, nextLevel, placementResult, PLACEMENT_SKILLS, type Cefr, type EconomyConfig, type PlacementStep } from '@voyage/shared';
+import { CEFR_LEVELS, nextLevel, placementResult, PLACEMENT_SKILLS, type Cefr, type EconomyConfig, type PlacementStep } from '@voyage/shared';
 import { assertTeaches, type Staff } from './access';
 import { audit } from './audit';
 import type { Db, Tx } from './client';
@@ -24,8 +24,7 @@ const choose = async (tx: Tx, log: PlacementStep[]): Promise<string | null> => {
 const finish = async (tx: Tx, userId: string, attemptId: string, log: PlacementStep[], now: Date) => {
   const result = placementResult(log);
   await tx.placementAttempt.update({ where: { id: attemptId }, data: { log: log as object[], currentId: null, result, finishedAt: now } });
-  const { level } = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { level: true } });
-  await tx.user.update({ where: { id: userId }, data: { cefr: result, placement: 'DONE', level: Math.max(level, STEP_FOR_CEFR[result]) } });
+  await tx.user.update({ where: { id: userId }, data: { cefr: result, placement: 'DONE' } });
   return result;
 };
 const view = async (tx: Db | Tx, attempt: { currentId: string | null; log: unknown; result: Cefr | null }, config: EconomyConfig) => {
@@ -67,13 +66,13 @@ export const answerPlacement = (db: Db, userId: string, questionId: string, opti
 export const overrideLevel = (db: Db, staff: Staff, userId: string, change: { cefr: Cefr } | 'SKIP' | 'REPEAT') =>
   db.$transaction(async (tx) => {
     await assertTeaches(tx, staff, userId);
-    const before = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { cefr: true, placement: true, level: true } });
+    const before = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { cefr: true, placement: true } });
     const data =
       change === 'SKIP'
         ? { placement: 'SKIPPED' as const }
         : change === 'REPEAT'
           ? { placement: 'NEEDED' as const }
-          : { placement: 'DONE' as const, cefr: change.cefr, level: Math.max(before.level, STEP_FOR_CEFR[change.cefr]) };
+          : { placement: 'DONE' as const, cefr: change.cefr };
     await tx.placementAttempt.updateMany({ where: { userId, finishedAt: null }, data: { finishedAt: new Date(), currentId: null } });
     await tx.user.update({ where: { id: userId }, data });
     await audit(tx, { actorId: staff.id, action: 'PLACEMENT', targetType: 'User', targetId: userId, before, after: data });

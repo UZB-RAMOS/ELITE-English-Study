@@ -6,7 +6,7 @@ import { DomainError } from './errors';
 import { assertLessonOpen } from './learning';
 import { lockUser } from './ledger';
 import { notify } from './notifications';
-import { touchStreak } from './progress';
+import { pay, touchStreak } from './progress';
 
 export interface HomeworkInput {
   assignmentId: string;
@@ -49,20 +49,34 @@ export interface Review {
   rubric: Rubric;
   audioKey: string | null;
 }
-export const reviewHomework = (db: Db, staff: Staff, submissionId: string, review: Review) =>
+/** An accepted work pays its coins once, however often it was returned before. */
+export const reviewHomework = (db: Db, staff: Staff, submissionId: string, review: Review, config: EconomyConfig) =>
   db.$transaction(async (tx) => {
     const submission = await tx.homeworkSubmission.findFirst({
       where: { id: submissionId, user: studentScope(staff) },
-      select: { id: true, userId: true, assignment: { select: { titleUz: true, titleRu: true, titleEn: true, lessonId: true } } },
+      select: { id: true, userId: true, assignmentId: true, assignment: { select: { titleUz: true, titleRu: true, titleEn: true, lessonId: true } } },
     });
     if (!submission) throw new DomainError('NOT_ALLOWED');
+    const { userId, assignmentId } = submission;
+    await lockUser(tx, userId);
     const { state, comment, rubric, audioKey } = review;
     const data = { state, grade: state === 'GRADED' ? review.grade : null, comment, rubric, reviewedById: staff.id, ...(audioKey && { audioKey }) };
     const changed = await tx.homeworkSubmission.updateMany({ where: { id: submissionId, state: 'SUBMITTED' }, data });
     if (!changed.count) throw new DomainError('INVALID_STATE');
     await audit(tx, { actorId: staff.id, action: state, targetType: 'HomeworkSubmission', targetId: submissionId, after: data });
+    if (state === 'GRADED') {
+      const entry = {
+        userId,
+        reason: 'HOMEWORK' as const,
+        key: `homework:${assignmentId}:${userId}`,
+        sourceType: 'Assignment',
+        sourceId: assignmentId,
+        actorId: staff.id,
+      };
+      await pay(tx, entry, { coin: config.homework.coin, xp: 0 });
+    }
     const { lessonId, ...titles } = submission.assignment;
-    await notify(tx, { userId: submission.userId, type: 'HOMEWORK', params: { ...titles, state }, href: `/lessons/${lessonId}?tab=upload` });
+    await notify(tx, { userId, type: 'HOMEWORK', params: { ...titles, state }, href: `/lessons/${lessonId}?tab=upload` });
   });
 
 /** One list for "My work": assignments, writing and speaking tasks of the student's courses with their state. */

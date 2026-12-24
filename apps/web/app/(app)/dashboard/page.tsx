@@ -9,7 +9,7 @@ import { DailyTip, type TipNumber } from '@/components/features/daily-tip';
 import { TelegramBanner } from '@/components/features/telegram-link';
 import { TrioCard } from '@/components/features/trio-card';
 import { ClassBanner, CurrentLesson, DueCard, ExtraClassCard, GroupCard, MapCard, PremiumPromo, SeasonCard, Survey, WordsCard } from '@/components/home/cards';
-import { StepMap } from '@/components/home/step-map';
+import { SectionMap } from '@/components/home/section-map';
 import { NewsBanner } from '@/components/home/news-banner';
 import { CardBoundary, CardSkeleton } from '@/components/ui/card-boundary';
 import { getBlock } from '@/lib/blocks';
@@ -44,7 +44,7 @@ export default async function DashboardPage() {
           <Survey userId={id} />
         </Suspense>
       </CardBoundary>
-      {/* Phone: one column under the thumb. Tablet: pairs of cells. Laptop: the step beside the lesson and the class. Large screen: everything for today in one view. */}
+      {/* Phone: one column under the thumb. Tablet: pairs of cells. Laptop: the exercise beside the lesson and the class. Large screen: everything for today in one view. */}
       <div className="bento md:grid-flow-dense md:grid-cols-6 lg:grid-cols-12">
         <CardBoundary>
           <Suspense
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
               </div>
             }
           >
-            <StepMap userId={id} />
+            <SectionMap userId={id} cefr={user.cefr} />
           </Suspense>
         </CardBoundary>
         {card(<CurrentLesson userId={id} />, 'md:col-span-3 lg:col-span-5 2xl:col-span-3')}

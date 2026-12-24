@@ -50,7 +50,7 @@ const PERSON = {
   elementViews: true,
   wordReviews: { include: { word: { select: { lemma: true } } } },
   reviewSessions: true,
-  listeningAttempts: true,
+  practiceAttempts: true,
   recordings: true,
   writings: true,
   placementAttempts: true,

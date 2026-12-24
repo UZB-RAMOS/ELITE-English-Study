@@ -25,9 +25,9 @@ export const ICONS: Record<string, (ink: string) => string> = {
     `${path('M4-110q12 46 52 76t34 78q-12 60-90 60t-90-60q-8-44 26-80 6 26 22 30-4-70 46-104Z', c)}${path('M2 4q34 30 28 60-8 24-30 24t-30-24q-4-30 32-60Z', W)}`,
   'streak-month': (c) =>
     `${path('M-30-110q10 40 44 66t28 68q-10 50-76 50t-76-50q-6-38 22-68 6 22 18 26-2-60 40-92Z', c)}${path('M56-40q8 26 28 44t18 46q-8 34-50 34-18 0-30-8 30-30 22-66-2-28 12-50Z', c)}${path('M-34 4q28 24 22 48-6 18-24 18t-24-18q-2-24 26-48Z', W)}`,
-  'third-step': (c) =>
+  'twenty-tasks': (c) =>
     `${rect(-102, 40, 68, 50, c, 6)}${rect(-30, -6, 68, 96, c, 6)}${rect(42, -52, 68, 142, c, 6)}${star(76, -88, 26, c)}${line('M-86 66h36M-14 20h36M58-26h36', W, 9)}`,
-  'last-step': (c) => cap(c),
+  'all-sections': (c) => cap(c),
   'review-week': (c) =>
     `${rect(-60, -86, 130, 160, c, 14)}${rect(-86, -60, 130, 160, c, 14)}<rect x="-86" y="-60" width="130" height="160" rx="14" fill="none" stroke="${W}" stroke-width="7"/>${line('M-50 24q0-36 34-36t30 34M14-2v28h-28', W, 11)}`,
   'trio-ten': (c) =>

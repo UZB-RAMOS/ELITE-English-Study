@@ -186,7 +186,9 @@ export default async function LessonPage({ params, searchParams }: Props) {
                   {sent && sent.state !== 'SUBMITTED' && (
                     <ReviewView grade={sent.grade} comment={sent.comment} rubric={sent.rubric} reply={mediaUrl(sent.audioKey)} />
                   )}
-                  {sent?.state !== 'GRADED' && <UploadForm assignmentId={row.id} text={sent?.text ?? ''} link={sent?.link ?? ''} sent={Boolean(sent)} />}
+                  {sent?.state !== 'GRADED' && (
+                    <UploadForm assignmentId={row.id} text={sent?.text ?? ''} link={sent?.link ?? ''} sent={Boolean(sent)} limits={economyConfig.uploads} />
+                  )}
                 </article>
               );
             })}

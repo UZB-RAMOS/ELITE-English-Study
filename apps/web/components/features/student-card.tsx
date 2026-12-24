@@ -5,7 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import type { AchievementName } from '@/lib/message-keys';
 
-const STATS = ['lessons', 'wordsLearned', 'listening', 'speaking', 'writing', 'streakBest', 'battleWins', 'bestWpm'] as const;
+const STATS = ['lessons', 'wordsLearned', 'practice', 'speaking', 'writing', 'streakBest', 'battleWins', 'bestWpm'] as const;
 
 export async function Statistics({ userId }: { userId: string }) {
   const [t, metrics] = await Promise.all([getTranslations('profile'), getMetrics(db(), userId)]);

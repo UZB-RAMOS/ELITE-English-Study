@@ -14,6 +14,8 @@ import { SpeakingForm } from './speaking-form';
 import { RemarkedText } from './remarked-text';
 import { WritingForm } from './writing-form';
 
+/** The rules reach the forms as plain numbers: the file with the rules checks itself with a library that is too heavy for a page. */
+const { maxSeconds, keepDays } = economyConfig.recordings;
 type Task = Awaited<ReturnType<typeof getPractice>>;
 const load = (userId: string, kind: 'SPEAKING' | 'WRITING', slug: string) => getPractice(db(), userId, kind, slug, economyConfig);
 
@@ -30,7 +32,11 @@ export async function SpeakingTask({ userId, slug, task: given }: { userId: stri
   return (
     <div className="space-y-5">
       <Markdown text={pick(task, 'body', locale)} />
-      {flags.speaking ? <SpeakingForm slug={slug} seconds={task.seconds} /> : <p className="text-warning font-medium">{errors('FEATURE_OFF')}</p>}
+      {flags.speaking ? (
+        <SpeakingForm slug={slug} seconds={Math.min(task.seconds, maxSeconds)} keepDays={keepDays} />
+      ) : (
+        <p className="text-warning font-medium">{errors('FEATURE_OFF')}</p>
+      )}
       {task.recordings.length > 0 && (
         <section className="space-y-3">
           <h3 className="text-lg font-bold">{t('myVoices')}</h3>

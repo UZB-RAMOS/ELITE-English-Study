@@ -1,5 +1,4 @@
 'use client';
-import { economyConfig } from '@voyage/shared';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
@@ -10,7 +9,6 @@ import { uploadFile } from '@/lib/upload';
 import { useRequest } from '@/lib/use-request';
 
 const MB = 1024 * 1024;
-const { maxBytes, noteMax } = economyConfig.uploads;
 const size = (bytes: number) => (bytes / MB).toFixed(1).replace(/\.0$/, '');
 const ACCEPT = 'image/png,image/jpeg,image/webp,application/pdf,.docx,.pptx,.zip,audio/*,video/mp4,video/webm';
 
@@ -19,8 +17,9 @@ interface Props {
   text: string;
   link: string;
   sent: boolean;
+  limits: { maxBytes: number; noteMax: number };
 }
-export function UploadForm({ assignmentId, text, link, sent }: Props) {
+export function UploadForm({ assignmentId, text, link, sent, limits: { maxBytes, noteMax } }: Props) {
   const t = useTranslations('upload');
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);

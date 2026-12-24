@@ -9,7 +9,6 @@ export interface StudentLine {
   surname: string;
   name: string;
   cefr: string | null;
-  level: number;
   lessons: number;
   average: number | null;
   words: number;
@@ -27,7 +26,7 @@ export const getClassReport = async (db: Db, staff: Staff, groupId: string, now 
   if (!group) throw new DomainError('NOT_ALLOWED');
   const day = dayKey(now);
   const lines = await db.$queryRaw<StudentLine[]>`
-    SELECT u."id", u."surname", u."name", u."cefr"::text AS "cefr", u."level",
+    SELECT u."id", u."surname", u."name", u."cefr"::text AS "cefr",
       (SELECT count(*) FROM "LessonCompletion" c JOIN "Lesson" l ON l."id" = c."lessonId" JOIN "Module" m ON m."id" = l."moduleId"
         WHERE c."userId" = u."id" AND m."courseId" = ${group.courseId} AND c."percent" >= 60)::int AS "lessons",
       (SELECT round(avg(c."percent")) FROM "LessonCompletion" c WHERE c."userId" = u."id")::int AS "average",
@@ -53,7 +52,11 @@ export const getWeekReport = async (db: Db | Tx, userId: string, now = new Date(
     db.attendance.groupBy({ by: ['state'], where: { userId, session: { startsAt: { gte: since, lte: now } } }, _count: { _all: true } }),
     db.lessonCompletion.count({ where: { userId, updatedAt: { gte: since }, percent: { gte: 60 } } }),
     db.wordReview.count({ where: { userId, learnedAt: { gte: since } } }),
-    Promise.all([db.listeningAttempt.count({ where: recent }), db.recording.count({ where: recent }), db.writing.count({ where: recent })]),
+    Promise.all([
+      db.practiceAttempt.groupBy({ by: ['taskId'], where: { ...recent, percent: { gte: 60 } } }),
+      db.recording.count({ where: recent }),
+      db.writing.count({ where: recent }),
+    ]),
     db.ledgerEntry.aggregate({ where: { ...recent, currency: 'COIN', amount: { gt: 0 } }, _sum: { amount: true } }),
     db.ledgerEntry.aggregate({ where: { ...recent, currency: 'XP' }, _sum: { amount: true } }),
     db.streakState.findUnique({ where: { userId } }),
@@ -73,7 +76,7 @@ export const getWeekReport = async (db: Db | Tx, userId: string, now = new Date(
     excused: marked('EXCUSED'),
     lessons,
     words,
-    listening: practice[0],
+    quizzes: practice[0].length,
     speaking: practice[1],
     writing: practice[2],
     coins: coins._sum.amount ?? 0,
@@ -88,7 +91,7 @@ export const getChildren = (db: Db, parentId: string) =>
   db.parentLink.findMany({
     where: { parentId, child: { active: true } },
     orderBy: { createdAt: 'asc' },
-    select: { child: { select: { id: true, name: true, surname: true, level: true, cefr: true } } },
+    select: { child: { select: { id: true, name: true, surname: true, cefr: true } } },
   });
 export const getChildReport = async (db: Db, parentId: string, childId: string, now = new Date()) => {
   if (!(await db.parentLink.count({ where: { parentId, childId } }))) throw new DomainError('NOT_ALLOWED');

@@ -6,7 +6,6 @@ import { AdminPage } from '@/components/admin/shell';
 import { ActionButton } from '@/components/features/action-button';
 import { WeekReport } from '@/components/features/week-report';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
-import type { StepNumber } from '@/lib/steps';
 import { db } from '@/lib/db';
 import { requireUser, STAFF } from '@/lib/session';
 
@@ -15,11 +14,10 @@ export default async function StudentPage({ params }: PageProps<'/admin/students
   const [staff, { userId }, t] = [await requireUser(...STAFF), await params, await getTranslations('admin')];
   const person = await db().user.findFirst({
     where: { id: userId, role: 'STUDENT' },
-    select: { surname: true, name: true, login: true, cefr: true, placement: true, level: true },
+    select: { surname: true, name: true, login: true, cefr: true, placement: true },
   });
   if (!person || !(await canReadWork(db(), staff, userId))) return <NotFoundTile />;
-  const [steps, report, balances, usage] = await Promise.all([
-    getTranslations('steps'),
+  const [report, balances, usage] = await Promise.all([
     getWeekReport(db(), userId),
     getBalances(db(), userId),
     getTutorUsage(db(), [userId], new Date(new Date().getTime() - 7 * 86_400_000)),
@@ -28,7 +26,7 @@ export default async function StudentPage({ params }: PageProps<'/admin/students
   return (
     <AdminPage title={`${person.surname} ${person.name}`} back="/admin/groups">
       <p className="text-muted">
-        {person.login}. {t('balances', { coin: formatNumber(balances.COIN), xp: formatNumber(balances.XP), step: steps(`${person.level as StepNumber}`) })}
+        {person.login}. {t('balances', { coin: formatNumber(balances.COIN), xp: formatNumber(balances.XP) })}
       </p>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-3 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <section className="card space-y-3">

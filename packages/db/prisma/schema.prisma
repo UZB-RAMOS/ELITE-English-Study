@@ -40,6 +40,7 @@ enum LedgerReason {
   MODULE_GIFT
   SURVEY
   TEACHER
+  /// No longer paid or spent: the steps are gone, but the ledger keeps its history.
   LEVEL
   LEVEL_SKIP
   TRIO
@@ -53,6 +54,7 @@ enum LedgerReason {
   SEASON
   VOCABULARY
   PRACTICE
+  HOMEWORK
   GAME
   ADJUSTMENT
 }
@@ -236,7 +238,6 @@ model User {
   reduceMotion        Boolean              @default(false)
   mascot              Boolean              @default(true)
   mutedTypes          NotificationType[]   @default([])
-  level               Int                  @default(1)
   active              Boolean              @default(true)
   telegramId          String?              @unique
   lastSeenAt          DateTime?
@@ -255,7 +256,7 @@ model User {
   elementViews        ElementView[]
   wordReviews         WordReview[]
   reviewSessions      ReviewSession[]
-  listeningAttempts   ListeningAttempt[]
+  practiceAttempts    PracticeAttempt[]
   recordings          Recording[]
   writings            Writing[]
   placementAttempts   PlacementAttempt[]
@@ -1128,7 +1129,6 @@ model Product {
   price         Int
   stock         Int?
   preorder      Boolean     @default(false)
-  minLevel      Int         @default(1)
   active        Boolean     @default(true)
   purchases     Purchase[]
   createdAt     DateTime    @default(now())
@@ -1347,6 +1347,12 @@ enum PracticeKind {
   LISTENING
   SPEAKING
   WRITING
+  LETTERS
+  WORDS
+  READING
+  GRAMMAR
+  DIALOGUE
+  EXAM
 }
 
 enum BattleTrack {
@@ -1516,15 +1522,16 @@ model PracticeTask {
   bodyRu     String             @default("")
   bodyEn     String             @default("")
   audioKey   String?
+  /// The words of the recording, or the text to read.
   transcript String             @default("")
-  /// Listening: [{ prompt, options, answer }].
+  /// Every section except speaking and writing: [{ prompt, options, answer }].
   questions  Json               @default("[]")
   minWords   Int                @default(20)
   maxWords   Int                @default(150)
   seconds    Int                @default(60)
   active     Boolean            @default(true)
   sample     Boolean            @default(false)
-  attempts   ListeningAttempt[]
+  attempts   PracticeAttempt[]
   recordings Recording[]
   writings   Writing[]
   createdAt  DateTime           @default(now())
@@ -1533,7 +1540,8 @@ model PracticeTask {
   @@index([kind, active, level])
 }
 
-model ListeningAttempt {
+/// One try at the questions of a task, in any section that has questions.
+model PracticeAttempt {
   id        String       @id @default(cuid())
   taskId    String
   task      PracticeTask @relation(fields: [taskId], references: [id])

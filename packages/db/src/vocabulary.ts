@@ -90,7 +90,7 @@ export const answerCard = (db: Db, userId: string, wordId: string, answer: CardA
     if (left > 0) return { ...result, left };
     const source = { userId, reason: 'VOCABULARY' as const, sourceType: 'ReviewSession', sourceId: session.id };
     await postLedger(tx, { ...source, currency: 'COIN', amount: config.srs.sessionCoin, key: `words:${userId}:${day}` });
-    const xp = await postXp(tx, config, { ...source, amount: config.srs.sessionXp, key: `words-xp:${userId}:${day}` });
+    const xp = await postXp(tx, { ...source, amount: config.srs.sessionXp, key: `words-xp:${userId}:${day}` });
     const trio = await trioTask(tx, userId, 'WORDS', config, now);
     return { left: 0, finished: true, coins: config.srs.sessionCoin + trio.coins + trio.streakCoins, xp };
   });

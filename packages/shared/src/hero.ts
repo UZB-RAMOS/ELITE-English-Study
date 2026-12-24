@@ -8,26 +8,24 @@ export interface HeroItem extends Titles {
   slot: HeroSlot;
   place?: HeroPlace;
   price: number;
-  minLevel?: number;
   premium?: boolean;
 }
 type Names = [uz: string, ru: string, en: string];
 const item =
   (slot: HeroSlot, prefix: string) =>
-  (key: string, [titleUz, titleRu, titleEn]: Names, price: number, minLevel?: number): HeroItem => ({
+  (key: string, [titleUz, titleRu, titleEn]: Names, price: number): HeroItem => ({
     sku: `${prefix}-${key}`,
     slot,
     titleUz,
     titleRu,
     titleEn,
     price,
-    minLevel,
   });
 const character = item('CHARACTER', 'char');
 const frame = item('FRAME', 'frame');
 const background = item('BACKGROUND', 'bg');
-const outfit = (place: HeroPlace, key: string, names: Names, price: number, minLevel?: number): HeroItem => ({
-  ...item('OUTFIT', 'fit')(key, names, price, minLevel),
+const outfit = (place: HeroPlace, key: string, names: Names, price: number): HeroItem => ({
+  ...item('OUTFIT', 'fit')(key, names, price),
   place,
 });
 
@@ -37,32 +35,32 @@ export const HERO_ITEMS: HeroItem[] = [
   character('explorer', ['Izquvar', 'Исследователь', 'Explorer'], 0),
   character('guide', ['Yosh ustoz', 'Юный учитель', 'Young teacher'], 0),
   character('robot', ['Robot lugʻat', 'Робот-словарь', 'Dictionary robot'], 29),
-  character('owl', ['Dono boyoʻgʻli', 'Мудрая сова', 'Wise owl'], 39, 2),
-  character('cat', ['Yulduzli mushuk', 'Звёздный кот', 'Starry cat'], 79, 4),
+  character('owl', ['Dono boyoʻgʻli', 'Мудрая сова', 'Wise owl'], 39),
+  character('cat', ['Yulduzli mushuk', 'Звёздный кот', 'Starry cat'], 79),
   outfit('head', 'cap', ['Kepka', 'Кепка', 'Cap'], 19),
   outfit('head', 'beanie', ['Qishki shapka', 'Зимняя шапка', 'Beanie'], 19),
   outfit('head', 'doppi', ['Doʻppi', 'Тюбетейка', 'Doppi'], 29),
   outfit('head', 'headphones', ['Quloqchin', 'Наушники', 'Headphones'], 29),
   outfit('head', 'partyhat', ['Bayram qalpogʻi', 'Праздничный колпак', 'Party hat'], 19),
-  outfit('head', 'sunhat', ['Yozgi shlyapa', 'Летняя шляпа', 'Sun hat'], 39, 2),
-  outfit('head', 'crown', ['Toj', 'Корона', 'Crown'], 99, 5),
+  outfit('head', 'sunhat', ['Yozgi shlyapa', 'Летняя шляпа', 'Sun hat'], 39),
+  outfit('head', 'crown', ['Toj', 'Корона', 'Crown'], 99),
   outfit('face', 'glasses', ['Koʻzoynak', 'Очки', 'Glasses'], 19),
   outfit('face', 'sunglasses', ['Quyosh koʻzoynagi', 'Солнечные очки', 'Sunglasses'], 39),
   outfit('body', 'hoodie', ['Hudi', 'Худи', 'Hoodie'], 29),
   outfit('body', 'jacket', ['Teri kurtka', 'Кожаная куртка', 'Leather jacket'], 39),
-  outfit('body', 'raincoat', ['Yomgʻirpoʻsh', 'Дождевик', 'Raincoat'], 59, 3),
+  outfit('body', 'raincoat', ['Yomgʻirpoʻsh', 'Дождевик', 'Raincoat'], 59),
   outfit('body', 'scarf', ['Sharf', 'Шарф', 'Scarf'], 19),
   outfit('body', 'medal', ['Aʼlochi medali', 'Медаль отличника', 'Top student medal'], 49),
   outfit('back', 'backpack', ['Ryukzak', 'Рюкзак', 'Backpack'], 29),
   outfit('back', 'cape', ['Plash', 'Плащ', 'Cape'], 39),
-  outfit('back', 'balloons', ['Havo sharlari', 'Воздушные шары', 'Balloons'], 69, 4),
+  outfit('back', 'balloons', ['Havo sharlari', 'Воздушные шары', 'Balloons'], 69),
   outfit('hand', 'book', ['Lugʻat kitobi', 'Словарь', 'Dictionary'], 39),
   outfit('hand', 'flag', ['Bayroqcha', 'Флажок', 'Little flag'], 19),
   { ...outfit('back', 'star-cape', ['Yulduzli plash', 'Звёздный плащ', 'Star cape'], 0), premium: true },
   frame('plain', ['Oddiy ramka', 'Простая рамка', 'Plain frame'], 0),
   frame('ruler', ['Chizgʻich', 'Линейка', 'Ruler'], 39),
   frame('pencil', ['Qalam chizigʻi', 'Линия карандаша', 'Pencil line'], 49),
-  frame('gold', ['Oltin ramka', 'Золотая рамка', 'Gold frame'], 99, 5),
+  frame('gold', ['Oltin ramka', 'Золотая рамка', 'Gold frame'], 99),
   { ...frame('laurel', ['Premium ramka', 'Премиум-рамка', 'Premium frame'], 0), premium: true },
   background('sunset', ['Oltin shom', 'Золотой закат', 'Golden sunset'], 0),
   background('classroom', ['Sinfxona', 'Класс', 'Classroom'], 19),
@@ -70,7 +68,7 @@ export const HERO_ITEMS: HeroItem[] = [
   background('mountains', ['Togʻlar', 'Горы', 'Mountains'], 29),
   background('library', ['Kutubxona', 'Библиотека', 'Library'], 29),
   background('market', ['Bozor', 'Базар', 'Market'], 39),
-  background('city', ['Tungi shahar', 'Ночной город', 'Night city'], 149, 6),
+  background('city', ['Tungi shahar', 'Ночной город', 'Night city'], 149),
 ];
 const bySku = new Map(HERO_ITEMS.map((row) => [row.sku, row]));
 export const heroItem = (sku: string): HeroItem | undefined => bySku.get(sku);

@@ -1,9 +1,11 @@
+import { createHash } from 'node:crypto';
 import { CEFR_LEVELS, TASTER_AUDIO, tasterAudio, type BattleDifficulty, type BattleTrack } from '@voyage/shared';
 import type { Db, TypingMode } from '../../src';
 import { battleQuestions, emotes } from './battle';
 import { courses, type CourseSeed, type LessonSeed } from './courses';
 import { placementBank } from './placement';
 import { listening, speaking, writing } from './practice';
+import { quizzes } from './sections';
 import { bodies, descriptions, mixWords, placeAnswer, titles, type T3 } from './text';
 import { course as typingCourse, dictations, phrases, prix, races, stories, words as typingWords } from './typing';
 import { decks, parseWord, wordAudio } from './words';
@@ -128,6 +130,8 @@ export const seedContent = async (db: Db): Promise<string[]> => {
     const [prompt = '', ...options] = line.split('|');
     return { prompt, ...placeAnswer(options, turn) };
   };
+  /** The place of the right option looks random and is the same on every run, so no pattern of answers fits every task. */
+  const spread = (slug: string, lines: string[]) => lines.map((line, index) => split(line, createHash('sha256').update(`${slug}:${index}`).digest()[0]!));
   await db.placementQuestion.createMany({
     skipDuplicates: true,
     data: CEFR_LEVELS.flatMap((level) => {
@@ -139,43 +143,55 @@ export const seedContent = async (db: Db): Promise<string[]> => {
       ];
     }),
   });
-  if (!(await db.practiceTask.count({ where: { lessonId: null } })))
-    await db.practiceTask.createMany({
-      data: [
-        ...listening.map(({ slug, level, file, title, text, questions }, order) => ({
-          slug,
-          kind: 'LISTENING' as const,
-          level,
-          order,
-          ...titles(title),
-          audioKey: practiceAudio(file),
-          transcript: text,
-          questions: questions.map(split),
-          sample: true,
-        })),
-        ...speaking.map(({ slug, level, title, body, seconds }, order) => ({
-          slug,
-          kind: 'SPEAKING' as const,
-          level,
-          order,
-          ...titles(title),
-          ...bodies(body),
-          seconds,
-          sample: true,
-        })),
-        ...writing.map(({ slug, level, title, body, minWords, maxWords }, order) => ({
-          slug,
-          kind: 'WRITING' as const,
-          level,
-          order,
-          ...titles(title),
-          ...bodies(body),
-          minWords,
-          maxWords,
-          sample: true,
-        })),
-      ],
-    });
+  // New samples join an older database by their slug. A task that was edited or switched off in the panel stays as it is.
+  await db.practiceTask.createMany({
+    skipDuplicates: true,
+    data: [
+      ...quizzes.map(({ kind, slug, level, title, body, text, questions }, order) => ({
+        slug,
+        kind,
+        level,
+        order,
+        ...titles(title),
+        ...bodies(body),
+        transcript: text ?? '',
+        questions: spread(slug, questions),
+        sample: true,
+      })),
+      ...listening.map(({ slug, level, file, title, text, questions }, order) => ({
+        slug,
+        kind: 'LISTENING' as const,
+        level,
+        order,
+        ...titles(title),
+        audioKey: practiceAudio(file),
+        transcript: text,
+        questions: spread(slug, questions),
+        sample: true,
+      })),
+      ...speaking.map(({ slug, level, title, body, seconds }, order) => ({
+        slug,
+        kind: 'SPEAKING' as const,
+        level,
+        order,
+        ...titles(title),
+        ...bodies(body),
+        seconds,
+        sample: true,
+      })),
+      ...writing.map(({ slug, level, title, body, minWords, maxWords }, order) => ({
+        slug,
+        kind: 'WRITING' as const,
+        level,
+        order,
+        ...titles(title),
+        ...bodies(body),
+        minWords,
+        maxWords,
+        sample: true,
+      })),
+    ],
+  });
 
   if (!(await db.battleQuestion.count()))
     await db.battleQuestion.createMany({

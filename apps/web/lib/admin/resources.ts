@@ -1,5 +1,5 @@
 import type { Role } from '@voyage/db';
-import { CEFR_LEVELS, ELEMENT_TYPES, fitsWords, PRACTICE_KINDS, QUESTION_TYPES } from '@voyage/shared';
+import { CEFR_LEVELS, ELEMENT_TYPES, fitsWords, isQuizSection, PRACTICE_KINDS, QUESTION_TYPES, type PracticeKey } from '@voyage/shared';
 import { z } from 'zod';
 import type { SessionUser } from '@/lib/session';
 
@@ -58,7 +58,7 @@ const audio = (name = 'audioKey'): Field => ({
     .regex(/^(\/audio\/[\w./-]+|[\w-]+\/[\w-]+\.\w{2,5})$/)
     .max(300),
 });
-const listening = z
+const choices = z
   .array(
     z
       .object({ prompt: z.string().trim().min(1).max(300), options: z.array(z.string().trim().min(1).max(200)).min(2).max(4), answer: z.number().int().min(0) })
@@ -234,8 +234,8 @@ export const RESOURCES = {
     search: ['titleUz', 'titleRu', 'titleEn', 'slug'],
     check: ({ kind, questions, audioKey, minWords, maxWords }) => {
       if ((minWords as number) >= (maxWords as number)) return 'maxWords';
-      if (kind !== 'LISTENING') return null;
-      return audioKey ? ((questions as unknown[]).length ? null : 'questions') : 'audioKey';
+      if (kind === 'LISTENING' && !audioKey) return 'audioKey';
+      return isQuizSection(kind as PracticeKey) && !(questions as unknown[]).length ? 'questions' : null;
     },
     fields: [
       pick('kind', PRACTICE_KINDS),
@@ -247,7 +247,7 @@ export const RESOURCES = {
       ...three('body', 4000),
       audio(),
       area('transcript', { optional: true }),
-      { name: 'questions', type: 'json', schema: listening },
+      { name: 'questions', type: 'json', schema: choices },
       number('minWords', { min: 1, max: 1000 }),
       number('maxWords', { min: 2, max: 1500 }),
       number('seconds', { min: 10, max: 120 }),
@@ -378,7 +378,6 @@ export const RESOURCES = {
       number('price', { list: true, min: 1, max: 100_000 }),
       number('stock', { list: true, optional: true, max: 100_000 }),
       flag('preorder'),
-      number('minLevel', { min: 1, max: 10 }),
       flag('active'),
     ],
   },

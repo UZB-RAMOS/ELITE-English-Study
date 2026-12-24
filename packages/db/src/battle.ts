@@ -5,7 +5,7 @@ import { DomainError } from './errors';
 import type { Currency } from './generated/prisma/enums';
 import { getBalances, lockUser, postLedger } from './ledger';
 import { notify } from './notifications';
-import { postXp, trioTask } from './progress';
+import { pay, trioTask } from './progress';
 
 export interface PlayedQuestion {
   prompt: string;
@@ -55,7 +55,7 @@ export interface PlayerScore {
   left: boolean;
 }
 
-/** Ranks the players, pays bolts for the result and XP for right answers. Runs once per match: a repeat returns nothing new. */
+/** Ranks the players, pays bolts for the result, XP for right answers and a coin for a finished match. Runs once per match: a repeat returns nothing new. */
 export const finishMatch = async (
   db: Db,
   matchId: string,
@@ -91,12 +91,15 @@ export const finishMatch = async (
       });
       const entry = { userId: player.userId, reason: 'BATTLE' as const, sourceType: 'BattleMatch', sourceId: matchId };
       await postLedger(tx, { ...entry, amount: bolts, currency: 'BATTLE_BOLT', key: `battle:${matchId}:${player.userId}` });
-      // XP follows the bolts, so the daily limit of bolts also stops farming XP.
-      const xp = bolts
-        ? await postXp(tx, config, { ...entry, amount: player.correct * config.battle.xpPerAnswer, key: `battle-xp:${matchId}:${player.userId}` })
-        : 0;
-      if (!player.left && player.answered > 0) await trioTask(tx, player.userId, 'GAME', config, now);
-      list.push({ id: player.userId, rank, won, flawless, firstWin, bolts, xp });
+      // XP and the coin follow the bolts: nothing for a bot, for a player who left or did not answer, or above the daily limit.
+      const paid = await tx.ledgerEntry.count({ where: { ...today, currency: 'COIN', reason: 'BATTLE' } });
+      const prize = {
+        coin: bolts && paid < config.battle.paidMatchesPerDay ? config.battle.coinPerMatch : 0,
+        xp: bolts ? player.correct * config.battle.xpPerAnswer : 0,
+      };
+      const earnings = await pay(tx, { ...entry, key: `battle-xp:${matchId}:${player.userId}` }, prize);
+      const trio = !player.left && player.answered > 0 ? await trioTask(tx, player.userId, 'GAME', config, now) : { coins: 0, streakCoins: 0 };
+      list.push({ id: player.userId, rank, won, flawless, firstWin, bolts, xp: earnings.xp, coins: earnings.coins + trio.coins + trio.streakCoins });
     }
     return list;
   });

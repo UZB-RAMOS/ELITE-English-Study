@@ -53,22 +53,6 @@ export const quizGate = (viewed: number, total: number, config: EconomyConfig): 
   return { open: viewed >= needed, percent, missing: Math.max(0, needed - viewed) };
 };
 
-export const STEPS = 10;
-/** The highest step that this amount of XP opens. */
-export const stepForXp = (xp: number, config: EconomyConfig): number => config.levels.xp.findLastIndex((needed) => xp >= needed) + 1;
-/** Progress from the current step to the next one. A step bought with coins never shows a negative distance. */
-export const stepProgress = (level: number, xp: number, config: EconomyConfig) => {
-  const target = config.levels.xp[level];
-  if (target === undefined) return { last: true as const, percent: 100, missing: 0, target: null };
-  const from = Math.min(config.levels.xp[level - 1] ?? 0, xp);
-  return {
-    last: false as const,
-    percent: Math.min(100, Math.floor(((xp - from) / Math.max(1, target - from)) * 100)),
-    missing: Math.max(0, target - xp),
-    target,
-  };
-};
-
 export const prixPoints = (rank: number, config: EconomyConfig): number => (rank < 1 ? 0 : (config.prix.pointsByRank[rank - 1] ?? config.prix.pointsForFinish));
 
 export const battleBolts = (result: { won: boolean; flawless: boolean; firstWinToday: boolean; bot: boolean }, config: EconomyConfig): number => {

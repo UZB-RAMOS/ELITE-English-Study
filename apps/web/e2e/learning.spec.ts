@@ -156,6 +156,68 @@ test('a student records a voice after consent; only the own teachers may hear it
   expect((await stranger.request.get(source!.split('?')[0]!)).status()).toBe(404);
 });
 
+test('every section is open and holds its own tasks only', async ({ page }) => {
+  const problems = watchConsole(page);
+  await signIn(page, 'student10');
+  // The page is streamed, so the lists are read only after they have arrived.
+  const addresses = async (list: string) => {
+    const links = page.getByRole('list', { name: list, exact: true }).getByRole('link');
+    await expect(links.first()).toBeVisible();
+    return links.evaluateAll((all) => all.map((link) => link.getAttribute('href')!));
+  };
+  const doors = await addresses(uz.practice.all);
+  expect(doors).toEqual(['letters', 'words', 'listening', 'speaking', 'reading', 'writing', 'grammar', 'dialogue', 'exam'].map((name) => `/practice/${name}`));
+  for (const door of doors) {
+    await page.goto(door);
+    const title = (await page.getByRole('heading', { level: 1 }).textContent())!;
+    const tasks = await addresses(title);
+    expect(tasks.length, door).toBeGreaterThanOrEqual(5);
+    expect(tasks.filter((href) => !href.startsWith(`${door}/`))).toEqual([]);
+  }
+  expect(problems).toEqual([]);
+  // A listening task does not exist in the section of speaking, and there is no tenth section.
+  for (const path of ['/practice/speaking/at-the-library', '/practice/certificate']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: uz.common.notFound })).toBeVisible();
+  }
+});
+
+test('a finished task pays coins once and leads to the next one in the same section', async ({ page }) => {
+  const problems = watchConsole(page);
+  await signIn(page, 'student03');
+  await page.goto('/practice/letters/next-letter');
+  const answer = async (letters: string[]) => {
+    for (const [at, letter] of letters.entries()) await page.locator('main fieldset').nth(at).getByRole('radio', { name: letter, exact: true }).check();
+    await page.getByRole('button', { name: uz.practice.check }).click();
+  };
+  const score = page.getByText(/^Natija: \d+%$/);
+  const earned = page.locator('main').getByText(/^\+\d+ COIN, \+10 XP$/);
+  const next = page.getByRole('link', { name: uz.practice.next });
+  // The letters are in the question itself, so these answers are wrong for a reason and not by luck.
+  await expect(async () => {
+    await answer(['E', 'J', 'P', 'U', 'V']);
+    await expect(score).toHaveText('Natija: 0%', { timeout: 2_000 });
+  }).toPass();
+  await expect(earned).toHaveCount(0);
+  await expect(next).toHaveCount(0);
+
+  await page.getByRole('button', { name: uz.practice.again }).click();
+  await answer(['D', 'I', 'O', 'T', 'Z']);
+  await expect(score).toHaveText('Natija: 100%');
+  await expect(earned).toBeVisible();
+  await expect(page.getByText(uz.practice.rewarded)).toBeVisible();
+  await expect(next).toHaveAttribute('href', '/practice/letters/big-and-small');
+
+  // The same answers again earn nothing.
+  await page.getByRole('button', { name: uz.practice.again }).click();
+  await answer(['D', 'I', 'O', 'T', 'Z']);
+  await expect(score).toHaveText('Natija: 100%');
+  await expect(earned).toHaveCount(0);
+  await next.click();
+  await expect(page).toHaveURL(/\/practice\/letters\/big-and-small$/);
+  expect(problems).toEqual([]);
+});
+
 test('a question is checked on the server: a forged listening answer earns nothing twice', async ({ page }) => {
   await signIn(page, 'student10');
   await page.goto('/practice/listening/at-the-library');
@@ -167,5 +229,7 @@ test('a question is checked on the server: a forged listening answer earns nothi
   }).toPass();
   await check.click();
   await expect(page.getByText(/^Natija: \d+%/)).toBeVisible();
-  expect((await call(page, 'POST', '/api/practice/listening', { exerciseId: 'nothing', answers: {}, percent: 100 })).status).toBeGreaterThanOrEqual(400);
+  const forged = { kind: 'LISTENING', slug: 'at-the-library', answers: [0], percent: 100, coins: 1000 };
+  expect((await call(page, 'POST', '/api/practice/answers', forged)).status).toBeGreaterThanOrEqual(400);
+  expect((await call(page, 'POST', '/api/practice/answers', { ...forged, kind: 'SPEAKING' })).status).toBeGreaterThanOrEqual(400);
 });

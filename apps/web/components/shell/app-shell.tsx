@@ -1,5 +1,5 @@
 import { getBalances, getLoadouts, getPremium, getThemes, isStaff } from '@voyage/db';
-import { dayKey, dayNumber, formatShortDate } from '@voyage/shared';
+import { CEFR_NAMES, dayKey, dayNumber, formatShortDate } from '@voyage/shared';
 import { Crown } from 'lucide-react';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
@@ -101,7 +101,7 @@ export async function AppShell({ user, children }: { user: SessionUser; children
               <Notifications unread={unread} />
               <AccountMenu
                 name={`${user.name} ${user.surname}`}
-                detail={student ? t('common.level', { level: user.level }) : undefined}
+                detail={user.cefr ? CEFR_NAMES[user.cefr] : undefined}
                 student={student}
                 premium={student ? premiumText : undefined}
                 locale={locale}

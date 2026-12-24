@@ -31,14 +31,14 @@ export default async function GamesPage() {
     if (unfinished.has(game)) return t('status.continue');
     return row?.finished ? t('status.wins', { wins: row.wins, games: row.finished }) : t('status.new');
   };
-  const { xpPerGame: xp, paidGamesPerDay: count } = economyConfig.games;
+  const { xpPerGame: xp, coinPerGame: coins, paidGamesPerDay: count } = economyConfig.games;
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="page-title">{t('title')}</h1>
         <PlayTime minutes={minutes} counting={false} />
       </div>
-      <p className="max-w-prose">{t('intro', { xp, count })}</p>
+      <p className="max-w-prose">{t('intro', { xp, coins, count })}</p>
       <p className={`card flex items-start gap-3 ${lock ? 'border-warning!' : ''}`} role={lock ? 'status' : undefined}>
         <LockKeyhole className="text-warning size-5 shrink-0" aria-hidden="true" />
         {lock ? t('lockedUntil', { time: formatTime(lock) }) : t('classRule')}

@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { economyConfig as eco } from '@voyage/shared';
+import { economyConfig as eco, PRACTICE_KINDS } from '@voyage/shared';
 import { afterAll, beforeAll, expect, inject, it } from 'vitest';
 import { seedContent } from '../prisma/content';
 import { battleQuestions } from '../prisma/content/battle';
+import { listening } from '../prisma/content/practice';
+import { quizzes } from '../prisma/content/sections';
 import { decks, parseWord } from '../prisma/content/words';
 import {
   buyEmote,
@@ -43,21 +45,39 @@ it('every sample question has four different options, every word fits its exampl
     expect(battleQuestions.KIDS.HARD.find((line) => line.startsWith(`${prompt}|`))!.split('|')[1]).toBe(options[answer]);
 });
 
-it('pays bolts for the result and XP for right answers once, doubles the first win and gives nothing for a bot or leaving', async () => {
+it('every section has sample tasks with clear questions, and the right options follow no common pattern', async () => {
+  const lines = [...quizzes, ...listening].flatMap(({ slug, questions }) => questions.map((line) => ({ slug, parts: line.split('|') })));
+  expect(lines.filter(({ parts }) => parts.length !== 5 || new Set(parts.slice(1)).size !== 4 || parts.some((part) => !part.trim()))).toEqual([]);
+  const tasks = await db.practiceTask.findMany({ where: { lessonId: null } });
+  expect(new Set(tasks.map((task) => task.slug)).size).toBe(quizzes.length + listening.length + 16);
+  for (const kind of PRACTICE_KINDS) expect(tasks.filter((task) => task.kind === kind).length, kind).toBeGreaterThanOrEqual(5);
+  const keys = tasks.map((task) => (task.questions as { answer: number }[]).slice(0, 4).map((row) => row.answer)).filter((key) => key.length === 4);
+  const best = Math.max(
+    ...Array.from({ length: 256 }, (_, n) => [0, 1, 2, 3].map((at) => (n >> (at * 2)) & 3)).map(
+      (guess) => keys.filter((key) => key.filter((answer, at) => answer === guess[at]).length >= 3).length,
+    ),
+  );
+  expect(best).toBeLessThan(keys.length / 4);
+});
+
+it('pays bolts, XP and a coin once, doubles the first win and gives nothing for a bot or leaving', async () => {
   const [a, b] = [await user(), await user()];
   const first = await startMatch(db, { ...setup, userIds: [a.id, b.id] });
   const results = await finishMatch(db, first, [score(a.id, 10), score(b.id, 4)], null, 10, eco);
-  expect(results.map(({ rank, won, flawless, firstWin, bolts, xp }) => ({ rank, won, flawless, firstWin, bolts, xp }))).toEqual([
-    { rank: 1, won: true, flawless: true, firstWin: true, bolts: 40, xp: 10 },
-    { rank: 2, won: false, flawless: false, firstWin: false, bolts: 3, xp: 4 },
+  expect(results.map(({ id: _, ...row }) => row)).toEqual([
+    { rank: 1, won: true, flawless: true, firstWin: true, bolts: 40, xp: 10, coins: 2 },
+    { rank: 2, won: false, flawless: false, firstWin: false, bolts: 3, xp: 4, coins: 2 },
   ]);
   await expect(finishMatch(db, first, [score(a.id, 10), score(b.id, 4)], null, 10, eco)).rejects.toMatchObject({ code: 'ALREADY_DONE' });
   const second = await startMatch(db, { ...setup, userIds: [a.id, b.id] });
   const again = await finishMatch(db, second, [score(a.id, 3), score(b.id, 0, { left: true, score: 5000 })], null, 10, eco);
-  expect(again.map((row) => row.bolts)).toEqual([15, 0]);
+  expect(again.map((row) => [row.bolts, row.coins])).toEqual([
+    [15, 1],
+    [0, 0],
+  ]);
   const practice = await startMatch(db, { ...setup, bot: true, userIds: [a.id] });
-  expect((await finishMatch(db, practice, [score(a.id, 10)], 100, 10, eco))[0]).toMatchObject({ won: true, bolts: 0, xp: 0 });
-  expect(await getBalances(db, a.id)).toMatchObject({ BATTLE_BOLT: 55, XP: 13, COIN: eco.trio.perTask });
+  expect((await finishMatch(db, practice, [score(a.id, 10)], 100, 10, eco))[0]).toMatchObject({ won: true, bolts: 0, xp: 0, coins: 0 });
+  expect(await getBalances(db, a.id)).toMatchObject({ BATTLE_BOLT: 55, XP: 13, COIN: eco.trio.perTask + 2 * eco.battle.coinPerMatch });
   expect(await getBattleStats(db, a.id)).toMatchObject({ wins: 2, games: 2, streak: 2, wonToday: true });
   expect((await getBattleTable(db, null)).find((row) => row.userId === b.id)).toMatchObject({ wins: 0, games: 2, bolts: 3 });
   expect(await findBalanceMismatches(db)).toEqual([]);
@@ -70,6 +90,13 @@ it('stops paying at the daily limit', async () => {
   for (let i = 0; i < 2; i += 1)
     bolts.push((await finishMatch(db, await startMatch(db, { ...setup, userIds: [a.id, b.id] }), [score(a.id, 2), score(b.id, 1)], null, 10, small))[0]!.bolts);
   expect(bolts).toEqual([20, 0]);
+});
+it('pays a coin for the first matches of a day only, so two friends cannot farm', async () => {
+  const [a, b] = [await user(), await user()];
+  const few = { ...eco, battle: { ...eco.battle, paidMatchesPerDay: 2 } };
+  for (let i = 0; i < 4; i += 1)
+    await finishMatch(db, await startMatch(db, { ...setup, userIds: [a.id, b.id] }), [score(a.id, 2), score(b.id, 1)], null, 10, few);
+  expect((await getBalances(db, a.id)).COIN).toBe(eco.trio.perTask + 2 * eco.battle.coinPerMatch);
 });
 
 it('an emotion is bought once with the right currency; slots accept only owned ones', async () => {
@@ -96,7 +123,7 @@ it('a live quiz is built from a deck and pays every player', async () => {
   }
   const [a, b] = [await user(), await user()];
   await finishTable(db, 'live-quiz', [a.id, b.id], [a.id], eco);
-  expect(await getBalances(db, b.id)).toMatchObject({ XP: 8, COIN: 1 });
+  expect(await getBalances(db, b.id)).toMatchObject({ XP: 8, COIN: eco.trio.perTask + eco.games.coinPerGame });
 });
 
 it('content moves between schools as one file: a dry run writes nothing, a second import changes nothing', async () => {

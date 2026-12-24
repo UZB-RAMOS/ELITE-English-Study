@@ -29,15 +29,20 @@ export const gradeQuiz = (questions: GradedQuestion[], answers: Answers) => {
   return { correct, total: questions.length, percent: questions.length ? Math.round((correct / questions.length) * 100) : 0 };
 };
 
-/** Words: the flashcard session. Practice: a listening, speaking or writing task. Game: a battle, a typing run or a word game. */
+/** Words: the flashcard session. Practice: one task of any section. Game: a battle, a typing run or a word game. */
 export const TRIO_TASKS = ['WORDS', 'PRACTICE', 'GAME'] as const;
 export type TrioTask = (typeof TRIO_TASKS)[number];
 
 /** The fixed order of lesson tabs. */
 export const ELEMENT_TYPES = ['THEORY', 'MATERIALS', 'AUDIO', 'QUIZ', 'SPEAKING', 'WRITING', 'PROJECT', 'UPLOAD'] as const;
 export type ElementKind = (typeof ELEMENT_TYPES)[number];
-export const PRACTICE_KINDS = ['LISTENING', 'SPEAKING', 'WRITING'] as const;
+/** The open sections in their fixed order; it is also the number of their picture. A section holds tasks of its own kind only. */
+export const PRACTICE_KINDS = ['LETTERS', 'WORDS', 'LISTENING', 'SPEAKING', 'READING', 'WRITING', 'GRAMMAR', 'DIALOGUE', 'EXAM'] as const;
 export type PracticeKey = (typeof PRACTICE_KINDS)[number];
+/** Sections whose tasks are questions with one right option. A voice and a text go to the teacher instead. */
+export type QuizSection = Exclude<PracticeKey, 'SPEAKING' | 'WRITING'>;
+export const isQuizSection = (kind: PracticeKey): kind is QuizSection => kind !== 'SPEAKING' && kind !== 'WRITING';
+export const QUIZ_SECTIONS = PRACTICE_KINDS.filter(isQuizSection);
 export const RUBRIC = ['grammar', 'vocabulary', 'fluency', 'task'] as const;
 export type RubricKey = (typeof RUBRIC)[number];
 

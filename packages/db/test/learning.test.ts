@@ -7,12 +7,10 @@ import {
   finishReadingLesson,
   getBalances,
   getCourseProgress,
-  getLevelStatus,
   getMyWork,
   giftCoins,
   markAttendance,
   reviewHomework,
-  skipLevel,
   submitHomework,
   submitQuiz,
   submitSurvey,
@@ -90,20 +88,6 @@ describe('lessons', () => {
   });
 });
 
-describe('levels', () => {
-  it('opens the next step by XP, or for coins with a ledger entry', async () => {
-    await read(0);
-    await quiz(0, 5);
-    expect(await getLevelStatus(db, w.student.id, eco)).toMatchObject({ level: 1, missing: 60, target: 100 });
-    await expect(skipLevel(db, w.student.id, 3, eco)).rejects.toMatchObject({ code: 'INVALID_STATE' });
-    const both = await Promise.allSettled([skipLevel(db, w.student.id, 2, eco), skipLevel(db, w.student.id, 2, eco)]);
-    expect(both).toEqual([2, 2].map((level) => ({ status: 'fulfilled', value: { level } }))); // A double click is charged once.
-    expect(await coin()).toBe(15 - eco.levels.skipPrice);
-    expect(await db.ledgerEntry.count({ where: { userId: w.student.id, reason: 'LEVEL_SKIP' } })).toBe(1);
-    await expect(skipLevel(db, w.student.id, 3, eco)).rejects.toMatchObject({ code: 'INSUFFICIENT_BALANCE' });
-  });
-});
-
 describe('class time', () => {
   const session = () =>
     db.lessonSession.create({
@@ -163,9 +147,15 @@ describe('homework', () => {
     await expect(send({ text: 'x'.repeat(257) })).rejects.toMatchObject({ code: 'WORD_LIMIT' });
     const review = { state: 'GRADED' as const, grade: 90, comment: 'Good', rubric: { grammar: 4 }, audioKey: null };
     const stranger: Staff = { id: (await user('TEACHER')).id, role: 'TEACHER', branchId: w.home.id };
-    await expect(reviewHomework(db, stranger, again.id, review)).rejects.toMatchObject({ code: 'NOT_ALLOWED' });
-    await reviewHomework(db, w.staff, again.id, review);
-    await expect(reviewHomework(db, w.staff, again.id, review)).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    const before = await coin();
+    await expect(reviewHomework(db, stranger, again.id, review, eco)).rejects.toMatchObject({ code: 'NOT_ALLOWED' });
+    await reviewHomework(db, w.staff, again.id, { ...review, state: 'RETURNED', grade: null }, eco);
+    expect(await coin()).toBe(before); // Only an accepted work is paid.
+    await send();
+    const twice = await Promise.allSettled([1, 2].map(() => reviewHomework(db, w.staff, again.id, review, eco)));
+    expect(twice.map((row) => row.status).toSorted()).toEqual(['fulfilled', 'rejected']);
+    expect(await coin()).toBe(before + eco.homework.coin);
+    await expect(reviewHomework(db, w.staff, again.id, review, eco)).rejects.toMatchObject({ code: 'INVALID_STATE' });
     await expect(send()).rejects.toMatchObject({ code: 'INVALID_STATE' });
     expect(await getMyWork(db, w.student.id)).toMatchObject([{ kind: 'UPLOAD', state: 'GRADED', grade: 90, fileKey: 'b' }]);
   });

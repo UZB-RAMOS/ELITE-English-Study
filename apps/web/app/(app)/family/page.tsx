@@ -3,7 +3,6 @@ import { CEFR_NAMES } from '@voyage/shared';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { WeekReport } from '@/components/features/week-report';
-import type { StepNumber } from '@/lib/steps';
 import { Empty } from '@/components/ui/empty';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
@@ -13,7 +12,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({ title: (await 
 
 /** A parent sees only the children that the school linked to this account. */
 export default async function FamilyPage({ searchParams }: PageProps<'/family'>) {
-  const [user, query, t, steps] = [await requireUser('PARENT'), await searchParams, await getTranslations(), await getTranslations('steps')];
+  const [user, query, t] = [await requireUser('PARENT'), await searchParams, await getTranslations()];
   const children = (await getChildren(db(), user.id)).map((row) => row.child);
   const child = children.find((item) => item.id === query.child) ?? children[0];
   const report = child && (await getChildReport(db(), user.id, child.id));
@@ -33,10 +32,11 @@ export default async function FamilyPage({ searchParams }: PageProps<'/family'>)
             <h2 className="text-xl font-bold">
               {child.name} {child.surname}
             </h2>
-            <p>
-              {steps(`${child.level as StepNumber}`)}
-              {child.cefr && `, ${CEFR_NAMES[child.cefr]}`}
-            </p>
+            {child.cefr && (
+              <p>
+                {t('profile.cefr')}: {CEFR_NAMES[child.cefr]}
+              </p>
+            )}
           </div>
           <WeekReport report={report} />
         </section>

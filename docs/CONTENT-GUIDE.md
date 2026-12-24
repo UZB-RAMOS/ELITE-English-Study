@@ -40,9 +40,10 @@ O‘quvchiga har kuni ko‘pi bilan 30 ta kartochka chiqadi; so‘z 1, 2, 4, 8, 
 - Har bir audio uchun matnini (transkript) yozing: eshitmaydigan yoki quloqchinsiz o‘quvchi ham darsni o‘tsin.
 - Hozirgi audiolar Windows ovozida yozilgan namuna. Haqiqiy diktor yozuvini xuddi shu fayl nomi bilan `apps/web/public/audio/` ga qo‘ysangiz, almashadi (ro‘yxati: [ASSETS.md](ASSETS.md)).
 
-## Gapirish va yozish topshiriqlari
+## Mashqlar
 
-- **Maʼlumotlar → Mashqlar**: tinglash, gapirish va yozish mashqlari. Yozish uchun so‘z chegarasini bering.
+- **Maʼlumotlar → Mashqlar**: to‘qqizta bo‘limning hamma mashqi shu yerda. Mashq turi (`kind`) uning qaysi bo‘limda chiqishini belgilaydi: tinglash mashqi faqat “Tinglash”da, gapirish mashqi faqat “Gapirish”da ko‘rinadi. Yozish uchun so‘z chegarasini bering.
+- Hamma bo‘lim ochiq. O‘quvchi har bir mashq uchun bir marta COIN oladi: savolli mashqda kamida 60% to‘g‘ri javob bo‘lsa, ovoz yoki matnda esa yuborilgan zahoti.
 - O‘quvchi ovozini yuborgach, uni **Oʻqitish → Ishlarni tekshirish** bo‘limida eshitasiz. Demo baho “demo” deb belgilangan; siz qo‘ygan baho doim ustun.
 - Yozma ishga qator-qator izoh qoldirasiz. Sun’iy intellekt maslahati faqat yordam, bahoni siz qo‘yasiz.
 

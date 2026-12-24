@@ -1,16 +1,16 @@
-import { countWords, type EconomyConfig, type PracticeKey } from '@voyage/shared';
+import { CEFR_LEVELS, countWords, FIRST_LEVEL, PRACTICE_KINDS, type Cefr, type EconomyConfig, type PracticeKey, type QuizSection } from '@voyage/shared';
 import { canReadWork, studentScope, type Staff } from './access';
 import { audit } from './audit';
 import type { Db, Tx } from './client';
 import { DomainError } from './errors';
-import type { PracticeTask } from './generated/prisma/client';
+import type { PracticeTask, Prisma } from './generated/prisma/client';
 import type { Rubric } from './homework';
 import { assertLessonOpen } from './learning';
 import { lockUser } from './ledger';
 import { notify } from './notifications';
-import { postXp, trioTask } from './progress';
+import { pay, trioTask } from './progress';
 
-export interface ListeningQuestion {
+export interface PracticeQuestion {
   prompt: string;
   options: string[];
   answer: number;
@@ -20,7 +20,7 @@ export interface Remark {
   to: number;
   note: string;
 }
-export const questionsOf = (task: { questions: unknown }) => task.questions as ListeningQuestion[];
+export const questionsOf = (task: { questions: unknown }) => task.questions as PracticeQuestion[];
 
 const findTask = async (tx: Db | Tx, userId: string, slug: string, kind: PracticeKey, config: EconomyConfig): Promise<PracticeTask> => {
   const task = await tx.practiceTask.findFirst({ where: { slug, kind, active: true } });
@@ -28,61 +28,96 @@ const findTask = async (tx: Db | Tx, userId: string, slug: string, kind: Practic
   if (task.lessonId) await assertLessonOpen(tx, userId, task.lessonId, config);
   return task;
 };
-/** XP once per task, ever. The daily task counts again on every day. */
-const reward = async (tx: Tx, userId: string, task: PracticeTask, amount: number, config: EconomyConfig, now: Date) => {
-  const source = { sourceType: 'PracticeTask', sourceId: task.id };
-  const xp = await postXp(tx, config, { userId, amount, reason: 'PRACTICE', key: `practice:${task.id}:${userId}`, ...source });
+/** Coins and XP once per task, ever. The daily task counts again on every day. */
+const reward = async (tx: Tx, userId: string, task: PracticeTask, config: EconomyConfig, now: Date) => {
+  const entry = { userId, reason: 'PRACTICE' as const, key: `practice:${task.id}:${userId}`, sourceType: 'PracticeTask', sourceId: task.id };
+  const { xp, coins } = await pay(tx, entry, config.practice.rewards[task.kind]);
   const trio = await trioTask(tx, userId, 'PRACTICE', config, now);
-  return { xp, coins: trio.coins + trio.streakCoins };
+  return { xp, coins: coins + trio.coins + trio.streakCoins };
 };
 
-/** The free tasks of the hub; tasks that belong to a lesson are opened from that lesson. */
-export const listPractice = async (db: Db, userId: string, kind: PracticeKey) => {
-  const rows = await db.practiceTask.findMany({
-    where: { kind, active: true, lessonId: null },
-    orderBy: [{ level: 'asc' }, { order: 'asc' }],
-    include: {
-      attempts: { where: { userId }, orderBy: { percent: 'desc' }, take: 1 },
-      recordings: { where: { userId }, orderBy: { createdAt: 'desc' }, take: 1 },
-      writings: { where: { userId } },
-    },
-  });
+const mine = (userId: string) =>
+  ({
+    attempts: { where: { userId }, orderBy: { percent: 'desc' }, take: 1, select: { percent: true } },
+    recordings: { where: { userId }, orderBy: { createdAt: 'desc' }, take: 1, select: { teacherScore: true } },
+    writings: { where: { userId }, select: { grade: true } },
+  }) satisfies Prisma.PracticeTaskInclude;
+type Tries = { attempts: { percent: number }[]; recordings: unknown[]; writings: unknown[] };
+/** Questions are done when they are passed, a voice or a text when it was sent. */
+const isDone = (task: Tries, config: EconomyConfig) =>
+  (task.attempts[0]?.percent ?? -1) >= config.practice.passPercent || task.recordings.length + task.writings.length > 0;
+const FREE = { active: true, lessonId: null };
+const ORDER = [{ level: 'asc' }, { order: 'asc' }] satisfies Prisma.PracticeTaskOrderByWithRelationInput[];
+
+/** The free tasks of one section and of no other; tasks that belong to a lesson are opened from that lesson. */
+export const listPractice = async (db: Db, userId: string, kind: PracticeKey, config: EconomyConfig) => {
+  const rows = await db.practiceTask.findMany({ where: { ...FREE, kind }, orderBy: ORDER, include: mine(userId) });
   return rows.map((task) => ({
     slug: task.slug,
     level: task.level,
     titleUz: task.titleUz,
     titleRu: task.titleRu,
     titleEn: task.titleEn,
+    questions: questionsOf(task).length,
     seconds: task.seconds,
     minWords: task.minWords,
     maxWords: task.maxWords,
     sample: task.sample,
-    done: task.attempts.length + task.recordings.length + task.writings.length > 0,
+    done: isDone(task, config),
     result: task.attempts[0]?.percent ?? task.recordings[0]?.teacherScore ?? task.writings[0]?.grade ?? null,
   }));
 };
+export type PracticeRow = Awaited<ReturnType<typeof listPractice>>[number];
+
+/** The unfinished task nearest to the student's level of English. */
+export const nearestTask = <T extends { level: Cefr; done: boolean }>(tasks: T[], cefr: Cefr | null) => {
+  const distance = ({ level }: T) => Math.abs(CEFR_LEVELS.indexOf(level) - CEFR_LEVELS.indexOf(cefr ?? FIRST_LEVEL));
+  const next = tasks.filter((task) => !task.done).toSorted((a, b) => distance(a) - distance(b))[0];
+  return next && { ...next, distance: distance(next) };
+};
+
+/** Every section with the student's progress and the open task that suits their level best. Nothing is ever locked. */
+export const getSections = async (db: Db, userId: string, cefr: Cefr | null, config: EconomyConfig) => {
+  const select = { kind: true, slug: true, level: true, titleUz: true, titleRu: true, titleEn: true, ...mine(userId) };
+  const tasks = await db.practiceTask.findMany({ where: FREE, orderBy: ORDER, select });
+  return PRACTICE_KINDS.map((kind) => {
+    const all = tasks
+      .filter((task) => task.kind === kind)
+      .map((task) => {
+        const { slug, level, titleUz, titleRu, titleEn } = task;
+        return { slug, level, titleUz, titleRu, titleEn, done: isDone(task, config) };
+      });
+    return { kind, total: all.length, done: all.filter((task) => task.done).length, next: nearestTask(all, cefr) ?? null };
+  });
+};
+export type Section = Awaited<ReturnType<typeof getSections>>[number];
+/** What to do now: a task of the right level from the section with the least done. Null when everything is finished. */
+export const suggestSection = (sections: Section[]): Section | null =>
+  sections.filter((section) => section.next).toSorted((a, b) => a.next!.distance - b.next!.distance || a.done - b.done)[0] ?? null;
+
 /** One task for its page. The right answers stay on the server. */
 export const getPractice = async (db: Db, userId: string, kind: PracticeKey, slug: string, config: EconomyConfig) => {
   const task = await findTask(db, userId, slug, kind, config);
   const [attempt, recordings, writing] = await Promise.all([
-    db.listeningAttempt.findFirst({ where: { taskId: task.id, userId }, orderBy: { percent: 'desc' } }),
+    db.practiceAttempt.findFirst({ where: { taskId: task.id, userId }, orderBy: { percent: 'desc' } }),
     db.recording.findMany({ where: { taskId: task.id, userId }, orderBy: { createdAt: 'desc' }, take: 5 }),
     db.writing.findUnique({ where: { userId_taskId: { userId, taskId: task.id } } }),
   ]);
   return { ...task, questions: questionsOf(task).map(({ prompt, options }) => ({ prompt, options })), best: attempt?.percent ?? null, recordings, writing };
 };
 
-export const submitListening = (db: Db, userId: string, slug: string, answers: number[], config: EconomyConfig, now = new Date()) =>
+/** Checks the answers of one task. The section comes with the request, so a task cannot be sent under another one. */
+export const submitAnswers = (db: Db, userId: string, kind: QuizSection, slug: string, answers: number[], config: EconomyConfig, now = new Date()) =>
   db.$transaction(async (tx) => {
     await lockUser(tx, userId);
-    const task = await findTask(tx, userId, slug, 'LISTENING', config);
+    const task = await findTask(tx, userId, slug, kind, config);
     const questions = questionsOf(task);
     if (answers.length !== questions.length || !questions.length) throw new DomainError('INVALID_STATE');
     const right = questions.map((question, index) => question.answer === answers[index]);
     const percent = Math.round((right.filter(Boolean).length / questions.length) * 100);
-    await tx.listeningAttempt.create({ data: { taskId: task.id, userId, answers, percent } });
+    await tx.practiceAttempt.create({ data: { taskId: task.id, userId, answers, percent } });
     const passed = percent >= config.practice.passPercent;
-    const earned = passed ? await reward(tx, userId, task, config.practice.listeningXp, config, now) : { xp: 0, coins: 0 };
+    const earned = passed ? await reward(tx, userId, task, config, now) : { xp: 0, coins: 0 };
     return { percent, passed, right, ...earned };
   });
 
@@ -115,7 +150,7 @@ export const saveRecording = (db: Db, userId: string, input: RecordingInput, con
         createdAt: now,
       },
     });
-    return { id, score: input.score, ...(await reward(tx, userId, task, config.practice.speakingXp, config, now)) };
+    return { id, score: input.score, ...(await reward(tx, userId, task, config, now)) };
   });
 
 export interface RecordingReview {
@@ -146,7 +181,7 @@ export const saveWriting = (db: Db, userId: string, slug: string, text: string, 
     if ((await tx.writing.findUnique({ where }))?.state === 'GRADED') throw new DomainError('INVALID_STATE');
     const data = { text, words, state: 'SUBMITTED' as const, remarks: [], hint: '' };
     const { id } = await tx.writing.upsert({ where, create: { userId, taskId: task.id, ...data }, update: data });
-    return { id, words, ...(await reward(tx, userId, task, config.practice.writingXp, config, now)) };
+    return { id, words, ...(await reward(tx, userId, task, config, now)) };
   });
 export interface WritingReview {
   state: 'GRADED' | 'RETURNED';

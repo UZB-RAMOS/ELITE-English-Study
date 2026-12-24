@@ -5,7 +5,7 @@ export const seedCatalog = async (db: Db) => {
   await db.product.createMany({
     skipDuplicates: true,
     data: [
-      ...HERO_ITEMS.filter((item) => item.price > 0).map(({ sku, slot, titleUz, titleRu, titleEn, price, minLevel = 1 }) => ({
+      ...HERO_ITEMS.filter((item) => item.price > 0).map(({ sku, slot, titleUz, titleRu, titleEn, price }) => ({
         sku,
         kind: 'HERO_ITEM' as const,
         slot,
@@ -14,7 +14,6 @@ export const seedCatalog = async (db: Db) => {
         titleEn,
         art: sku,
         price,
-        minLevel,
       })),
       ...STYLE_ITEMS.map((item) => ({ ...item, kind: 'STYLE' as const, art: item.sku })),
       {

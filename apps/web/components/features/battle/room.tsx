@@ -170,6 +170,7 @@ function Results({ view, me, send }: Pick<Props, 'view' | 'me' | 'send'>) {
           <p className="text-muted">{t('botNote')}</p>
         ) : (
           <>
+            {mine.coins > 0 && <span className="bg-surface-2 text-coin rounded-control px-4 py-2 font-bold tabular-nums">+{mine.coins} COIN</span>}
             <span className="bg-surface-2 rounded-control px-4 py-2 font-bold tabular-nums">+{mine.bolts} ⚡</span>
             <span className="bg-surface-2 rounded-control px-4 py-2 font-bold tabular-nums">
               +{mine.xp} {t('xp')}

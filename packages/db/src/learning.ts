@@ -111,7 +111,7 @@ const completeLesson = async (tx: Tx, userId: string, lesson: OpenLesson, percen
   let coins = Math.min(lessonCoins(percent, own) - lessonCoins(before ?? 0, own), await coinsLeftToday(tx, userId, 'LESSON', config.dailyCaps.lesson, now));
   const source = { userId, reason: 'LESSON' as const, sourceType: 'Lesson', sourceId: lesson.id };
   await postLedger(tx, { ...source, currency: 'COIN', amount: coins, key: `lesson:${lesson.id}:${userId}:${percent}` });
-  const xp = await postXp(tx, config, {
+  const xp = await postXp(tx, {
     ...source,
     amount: lessonXp(percent, own) - lessonXp(before ?? 0, own),
     key: `lesson-xp:${lesson.id}:${userId}:${percent}`,

@@ -23,7 +23,7 @@ import { DomainError } from './errors';
 import { Prisma } from './generated/prisma/client';
 import type { TypingMode } from './generated/prisma/enums';
 import { lockUser } from './ledger';
-import { postXp, trioTask } from './progress';
+import { pay, trioTask } from './progress';
 
 /** A started run. The web app signs it, so the text, the limit and the start time cannot be changed by the browser. */
 export interface TypingRun {
@@ -215,19 +215,11 @@ export const finishRun = async (db: Db, run: TypingRun, log: Keystroke[], config
         data: { bestWpm: metrics.wpm },
       });
     const paid = await tx.ledgerEntry.count({ where: { userId, currency: 'XP', sourceType: 'TypingResult', createdAt: { gte: dayStart(now) } } });
-    const xp =
-      paid < config.typing.paidRunsPerDay
-        ? await postXp(tx, config, {
-            userId,
-            amount: config.typing.xpPerRun,
-            reason: 'GAME',
-            key: `typing:${run.id}`,
-            sourceType: 'TypingResult',
-            sourceId: run.id,
-          })
-        : 0;
+    const entry = { userId, reason: 'GAME' as const, key: `typing:${run.id}`, sourceType: 'TypingResult', sourceId: run.id };
+    const prize = { coin: config.typing.coinPerRun, xp: config.typing.xpPerRun };
+    const earned = paid < config.typing.paidRunsPerDay ? await pay(tx, entry, prize) : { coins: 0, xp: 0 };
     const trio = await trioTask(tx, userId, 'GAME', config, now);
-    return { ...report, coins: trio.coins + trio.streakCoins, xp };
+    return { ...report, coins: earned.coins + trio.coins + trio.streakCoins, xp: earned.xp };
   });
 };
 

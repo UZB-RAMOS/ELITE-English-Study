@@ -12,7 +12,6 @@ export interface BoardScope {
 export interface RatingRow {
   userId: string;
   name: string;
-  level: number;
   score: number;
   extra: number;
   rank: number;
@@ -46,7 +45,7 @@ const ranked = (board: Board, scope: BoardScope) => {
         ? Prisma.sql`AND EXISTS (SELECT 1 FROM "Enrollment" e WHERE e."userId" = u."id" AND e."active" AND e."groupId" = ${scope.groupId ?? ''})`
         : Prisma.empty;
   return Prisma.sql`
-    SELECT u."id" AS "userId", u."publicName" AS "name", u."level", b.score::int AS score, b.extra::int AS extra,
+    SELECT u."id" AS "userId", u."publicName" AS "name", b.score::int AS score, b.extra::int AS extra,
            (row_number() OVER (ORDER BY b.score DESC, b.at ASC, u."id"))::int AS rank
     FROM (${source(board, scope)}) b JOIN "User" u ON u."id" = b."userId"
     WHERE u."role" = 'STUDENT' AND u."active" ${within}`;

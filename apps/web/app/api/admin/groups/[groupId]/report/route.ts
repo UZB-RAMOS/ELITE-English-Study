@@ -4,7 +4,7 @@ import { api } from '@/lib/api';
 import { db } from '@/lib/db';
 import { STAFF } from '@/lib/session';
 
-const COLUMNS = ['surname', 'name', 'cefr', 'level', 'lessons', 'average', 'words', 'dueWords', 'missed', 'waiting', 'attendance', 'streak'];
+const COLUMNS = ['surname', 'name', 'cefr', 'lessons', 'average', 'words', 'dueWords', 'missed', 'waiting', 'attendance', 'streak'];
 export const GET = api({ roles: STAFF }, async ({ user, params }) => {
   const { group, lines } = await getClassReport(db(), user, params.groupId!);
   return new Response(

@@ -1,5 +1,4 @@
 import { adjustBalance, Currency } from '@voyage/db';
-import { economyConfig } from '@voyage/shared';
 import { z } from 'zod';
 import { api } from '@/lib/api';
 import { db } from '@/lib/db';
@@ -17,6 +16,6 @@ const body = z.object({
   requestKey: z.uuid(),
 });
 export const POST = api({ body, roles: ['SUPER_ADMIN'] }, async ({ user, body: input }) => {
-  await adjustBalance(db(), user, input, economyConfig);
+  await adjustBalance(db(), user, input);
   return null;
 });

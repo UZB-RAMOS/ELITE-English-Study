@@ -25,6 +25,4 @@ export const placementResult = (log: PlacementStep[]): Cefr =>
     const answers = log.filter((step) => step.level === level);
     return answers.length >= 3 && answers.filter((step) => step.correct).length / answers.length >= 0.6;
   }) ?? 'PRE_A1';
-/** ASSUMPTION: the level opens this step of the stairs, so an advanced student does not start from the first one. */
-export const STEP_FOR_CEFR: Record<Cefr, number> = { PRE_A1: 1, A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
 export const CEFR_NAMES: Record<Cefr, string> = { PRE_A1: 'Pre-A1', A1: 'A1', A2: 'A2', B1: 'B1', B2: 'B2', C1: 'C1' };

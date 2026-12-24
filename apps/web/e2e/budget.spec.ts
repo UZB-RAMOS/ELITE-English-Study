@@ -7,6 +7,8 @@ const ROUTES = [
   '/dashboard',
   '/courses',
   '/practice',
+  '/practice/listening',
+  '/practice/letters/next-letter',
   '/practice/flashcards',
   '/battle',
   '/typing',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  PRACTICE_KINDS,
   advanceStreak,
   battleBolts,
   canonicalUz,
@@ -13,8 +14,6 @@ import {
   formatShortDate,
   formatTime,
   lessonCoins,
-  stepForXp,
-  stepProgress,
   lessonXp,
   pick,
   publicNameOf,
@@ -108,11 +107,10 @@ describe('economy rules', () => {
     expect(testGate(lessons, 2, 50)).toEqual({ open: false, blockedBy: 'a' });
     expect(testGate([{ ...lessons[0]!, bestPercent: 50 }, ...lessons.slice(1)], 2, 50)).toEqual({ open: true });
   });
-  it('opens steps by XP and never shows a negative distance after a skip', () => {
-    expect([0, 99, 100, 789, 790, 99_999].map((xp) => stepForXp(xp, eco))).toEqual([1, 1, 2, 4, 5, 10]);
-    expect(stepProgress(1, 50, eco)).toMatchObject({ percent: 50, missing: 50, target: 100 });
-    expect(stepProgress(4, 20, eco)).toMatchObject({ percent: 0, missing: 770 });
-    expect(stepProgress(10, 9_000, eco)).toMatchObject({ last: true, missing: 0 });
+  it('pays coins for a task of every section and has no price for opening one', () => {
+    expect(Object.keys(eco.practice.rewards)).toEqual([...PRACTICE_KINDS]);
+    expect(Object.values(eco.practice.rewards).every(({ coin }) => coin > 0)).toBe(true);
+    expect(eco).not.toHaveProperty('levels');
   });
   it('opens the quiz after half of the other elements', () => {
     expect([quizGate(0, 0, eco).open, quizGate(1, 4, eco).open, quizGate(2, 4, eco).open, quizGate(1, 3, eco).open]).toEqual([true, false, true, false]);

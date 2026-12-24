@@ -2,7 +2,7 @@ import type { getWeekReport } from '@voyage/db';
 import { formatNumber, formatShortDate, titleOf } from '@voyage/shared';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-const NUMBERS = ['activeDays', 'present', 'absent', 'lessons', 'words', 'listening', 'speaking', 'writing', 'coins', 'xp', 'streak'] as const;
+const NUMBERS = ['activeDays', 'present', 'absent', 'lessons', 'words', 'quizzes', 'speaking', 'writing', 'coins', 'xp', 'streak'] as const;
 
 /** Seven days of one student. The parent page and the staff card show the same numbers. */
 export async function WeekReport({ report }: { report: Awaited<ReturnType<typeof getWeekReport>> }) {

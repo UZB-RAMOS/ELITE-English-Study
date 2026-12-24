@@ -3,7 +3,6 @@ export type DomainCode =
   | 'OUT_OF_STOCK'
   | 'ALREADY_OWNED'
   | 'LEVEL_TOO_LOW'
-  | 'LAST_LEVEL'
   | 'MONTHLY_LIMIT'
   | 'NOT_FOUND'
   | 'INVALID_STATE'

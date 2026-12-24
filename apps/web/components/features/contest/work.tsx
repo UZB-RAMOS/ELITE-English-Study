@@ -1,4 +1,4 @@
-import { formatLongDate, formatTime, titleOf } from '@voyage/shared';
+import { economyConfig, formatLongDate, formatTime, titleOf } from '@voyage/shared';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ContestView } from '@/lib/contest';
@@ -30,6 +30,7 @@ export async function ContestWork({ view: { contest, seat, team } }: { view: Con
             contestId={contest.id}
             kind={contest.kind}
             captain={seat.captain}
+            recordings={economyConfig.recordings}
             saved={
               work && {
                 title: work.title,

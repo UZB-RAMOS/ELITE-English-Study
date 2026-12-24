@@ -103,8 +103,9 @@ for (const [device, args] of [
     const library = watchLibrary(page);
     if (!args.length) await page.addInitScript(() => Reflect.deleteProperty(HTMLCanvasElement.prototype, 'transferControlToOffscreen'));
     await page.goto('/');
-    await expect(page.locator('[data-model]').first()).toHaveAttribute('data-model', 'picture');
+    // The picture stands there from the first moment; the decision itself may take a while when the processor also draws for other tests.
     await expect(page.locator('img[src*="book.webp"]').first()).toBeVisible();
+    await expect(page.locator('[data-model]').first()).toHaveAttribute('data-model', 'picture', { timeout: 20_000 });
     await page.getByRole('button', { name: uz.steps['9'], exact: true }).click();
     await expect(page.locator('img[src*="step-09"]').first()).toBeVisible();
     expect(await library()).toBe(false);
@@ -162,6 +163,6 @@ test('a phone keeps its own width on the pages with 3D', async ({ browser }) => 
     expect(await fitsWidth(page), path).toBe(true);
   }
   await signIn(page, 'student06');
-  await expect(page.getByRole('list', { name: uz.home.map })).toBeVisible();
+  await expect(page.getByRole('list', { name: uz.practice.all })).toBeVisible();
   expect(await page.evaluate(() => innerWidth)).toBe(390);
 });

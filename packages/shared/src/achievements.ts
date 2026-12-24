@@ -1,3 +1,5 @@
+import { PRACTICE_KINDS } from './learning';
+
 export const ACHIEVEMENT_CATEGORIES = ['LEARNER', 'EXPLORER', 'PLAYER'] as const;
 export type AchievementCategory = (typeof ACHIEVEMENT_CATEGORIES)[number];
 export type AchievementMetric =
@@ -11,7 +13,8 @@ export type AchievementMetric =
   | 'speaking'
   | 'writing'
   | 'streakBest'
-  | 'step'
+  | 'practice'
+  | 'sections'
   | 'trioDays'
   | 'surveys'
   | 'events'
@@ -49,8 +52,8 @@ export const ACHIEVEMENTS: AchievementSeed[] = [
     ['always-here', 'attended', 10],
     ['streak-week', 'streakBest', 7],
     ['streak-month', 'streakBest', 30],
-    ['third-step', 'step', 3],
-    ['last-step', 'step', 10],
+    ['twenty-tasks', 'practice', 20],
+    ['all-sections', 'sections', PRACTICE_KINDS.length],
     ['review-week', 'reviewDays', 7],
     ['trio-ten', 'trioDays', 10],
   ]),

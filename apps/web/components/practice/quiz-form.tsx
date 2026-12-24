@@ -1,9 +1,10 @@
 'use client';
-import { Check, X } from 'lucide-react';
+import type { QuizSection } from '@voyage/shared';
+import { Check, Coins, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import type { POST } from '@/app/api/practice/listening/route';
+import type { POST } from '@/app/api/practice/answers/route';
 import { FormError } from '@/components/ui/form-error';
 import { callRoute } from '@/lib/client-api';
 import { toast } from '@/lib/toast';
@@ -16,16 +17,24 @@ interface Result {
   xp: number;
   coins: number;
 }
-export function ListeningForm({ slug, questions }: { slug: string; questions: { prompt: string; options: string[] }[] }) {
+interface Props {
+  kind: QuizSection;
+  slug: string;
+  questions: { prompt: string; options: string[] }[];
+  passPercent: number;
+}
+/** The questions of one task from any section with right and wrong answers. The server checks them and says what was earned. */
+export function QuizForm({ kind, slug, questions, passPercent }: Props) {
   const t = useTranslations('practice');
   const router = useRouter();
   const [answers, setAnswers] = useState<number[]>(() => questions.map(() => -1));
   const { pending, result, run, clear } = useRequest<Result>();
   const done = result?.ok ? result.data : null;
   const send = async () => {
-    const answer = await run(() => callRoute<typeof POST>('/api/practice/listening', { slug, answers }));
+    const answer = await run(() => callRoute<typeof POST>('/api/practice/answers', { kind, slug, answers }));
     if (!answer.ok) return;
-    if (answer.data.xp) toast(t('reward', { xp: answer.data.xp }));
+    const { coins, xp } = answer.data;
+    if (coins) toast(t('reward', { coins, xp }));
     router.refresh();
   };
   const again = () => {
@@ -63,9 +72,20 @@ export function ListeningForm({ slug, questions }: { slug: string; questions: { 
         </fieldset>
       ))}
       <FormError result={result} />
-      <p role="status" className="text-xl font-bold empty:hidden">
-        {done && t('score', { percent: done.percent })}
-      </p>
+      <div role="status" className="space-y-1 empty:hidden">
+        {done && (
+          <>
+            <p className="text-xl font-bold">{t('score', { percent: done.percent })}</p>
+            {done.coins > 0 && (
+              <p className="flex items-center gap-2 text-2xl font-bold tabular-nums">
+                <Coins className="text-coin size-7" aria-hidden="true" />
+                {t('reward', { coins: done.coins, xp: done.xp })}
+              </p>
+            )}
+            {!done.passed && <p>{t('notYet', { percent: passPercent })}</p>}
+          </>
+        )}
+      </div>
       {done ? (
         <button type="button" className="btn btn-secondary" onClick={again}>
           {t('again')}

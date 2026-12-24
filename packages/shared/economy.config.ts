@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PRACTICE_KINDS } from './src/learning';
 
 /** Every reward, price and limit of the platform. It changes through code review; staff see it read-only. */
 const int = z.number().int().nonnegative();
@@ -11,10 +12,10 @@ export const economySchema = z.object({
   channelCoin: int,
   trio: z.object({ perTask: int, bonusAll: int, tasks: positive }),
   streak: z.object({ tiers: z.array(z.object({ fromDay: positive, coin: int })), shieldPrice: int, shieldMonthlyLimit: int }),
-  levels: z.object({ xp: z.array(int).length(10), allowCoinLevelSkip: z.boolean(), skipPrice: int }),
   season: z.object({ prizes: z.array(int), days: positive }),
   srs: z.object({ boxes: z.array(positive).min(1), dailyCap: positive, learnedAfter: positive, sessionCoin: int, sessionXp: int }),
-  practice: z.object({ listeningXp: int, speakingXp: int, writingXp: int, passPercent: int.max(100) }),
+  practice: z.object({ passPercent: int.max(100), rewards: z.record(z.enum(PRACTICE_KINDS), z.object({ coin: int, xp: int })) }),
+  homework: z.object({ coin: int }),
   placement: z.object({ questions: positive }),
   battle: z.object({
     win: int,
@@ -26,6 +27,8 @@ export const economySchema = z.object({
     secondsPerQuestion: positive,
     queueSeconds: int,
     dailyBolts: int,
+    coinPerMatch: int,
+    paidMatchesPerDay: int,
   }),
   typing: z.object({
     stories: z.array(z.object({ key: z.string(), wpm: int })),
@@ -34,11 +37,12 @@ export const economySchema = z.object({
     courseMinWpm: int,
     ghostBots: z.array(int),
     xpPerRun: int,
+    coinPerRun: int,
     paidRunsPerDay: int,
     topRefreshMinutes: positive,
   }),
   prix: z.object({ stages: int, attemptsPerDay: int, pointsByRank: z.array(int), pointsForFinish: int }),
-  games: z.object({ xpPerGame: int, paidGamesPerDay: int }),
+  games: z.object({ xpPerGame: int, coinPerGame: int, paidGamesPerDay: int }),
   /** Highest amount of coins one student can get from one source in a day. Other sources are limited by their own rules. */
   dailyCaps: z.object({ lesson: int, teacher: int }),
   blog: z.object({ postsPerDay: int, imagesPerPost: int, commentMax: int, heldPosts: int, reportsToHide: positive }),
@@ -68,11 +72,25 @@ export const economyConfig: EconomyConfig = {
     shieldPrice: 80,
     shieldMonthlyLimit: 2,
   },
-  /** Total XP that opens step 1 to 10. */
-  levels: { xp: [0, 100, 250, 450, 790, 1200, 1800, 2600, 3600, 5000], allowCoinLevelSkip: true, skipPrice: 10 },
   season: { prizes: [300, 200, 70], days: 30 },
   srs: { boxes: [1, 2, 4, 8, 16], dailyCap: 30, learnedAfter: 3, sessionCoin: 2, sessionXp: 20 },
-  practice: { listeningXp: 15, speakingXp: 15, writingXp: 20, passPercent: 60 },
+  /** Paid once per task: for a passed quiz, or for a voice or a text that was sent. Everything in the sections is open, coins never unlock study. */
+  practice: {
+    passPercent: 60,
+    rewards: {
+      LETTERS: { coin: 5, xp: 10 },
+      WORDS: { coin: 5, xp: 10 },
+      LISTENING: { coin: 5, xp: 15 },
+      SPEAKING: { coin: 5, xp: 15 },
+      READING: { coin: 5, xp: 15 },
+      WRITING: { coin: 5, xp: 20 },
+      GRAMMAR: { coin: 5, xp: 15 },
+      DIALOGUE: { coin: 5, xp: 15 },
+      EXAM: { coin: 10, xp: 30 },
+    },
+  },
+  /** Paid once per work, when the teacher accepts it. */
+  homework: { coin: 5 },
   placement: { questions: 25 },
   battle: {
     win: 15,
@@ -84,6 +102,8 @@ export const economyConfig: EconomyConfig = {
     secondsPerQuestion: 10,
     queueSeconds: 30,
     dailyBolts: 300,
+    coinPerMatch: 1,
+    paidMatchesPerDay: 5,
   },
   typing: {
     stories: [
@@ -101,11 +121,12 @@ export const economyConfig: EconomyConfig = {
     courseMinWpm: 10,
     ghostBots: [20, 35, 50],
     xpPerRun: 5,
+    coinPerRun: 1,
     paidRunsPerDay: 5,
     topRefreshMinutes: 6,
   },
   prix: { stages: 52, attemptsPerDay: 3, pointsByRank: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], pointsForFinish: 1 },
-  games: { xpPerGame: 8, paidGamesPerDay: 5 },
+  games: { xpPerGame: 8, coinPerGame: 1, paidGamesPerDay: 5 },
   dailyCaps: { lesson: 200, teacher: 100 },
   blog: { postsPerDay: 5, imagesPerPost: 4, commentMax: 100, heldPosts: 3, reportsToHide: 1 },
   contest: { prizes: [200, 150, 100] },

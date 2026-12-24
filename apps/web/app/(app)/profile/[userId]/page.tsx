@@ -7,7 +7,6 @@ import { getTranslations } from 'next-intl/server';
 import { Badges, Statistics } from '@/components/features/student-card';
 import { Hero } from '@/components/hero/hero';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
-import type { StepNumber } from '@/lib/steps';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/session';
 
@@ -19,12 +18,11 @@ export default async function ProfilePage({ params }: PageProps<'/profile/[userI
   if (viewer.id === userId) redirect('/profile');
   const user = await db().user.findFirst({
     where: { id: userId, active: true, role: 'STUDENT' },
-    select: { publicName: true, publicProfile: true, bio: true, level: true, cefr: true },
+    select: { publicName: true, publicProfile: true, bio: true, cefr: true },
   });
   if (!user) return <NotFoundTile />;
-  const [t, steps, badge, loadouts, premium] = await Promise.all([
+  const [t, badge, loadouts, premium] = await Promise.all([
     getTranslations('profile'),
-    getTranslations('steps'),
     getTranslations('premium'),
     getLoadouts(db(), [userId]),
     isPremium(db(), userId),
@@ -40,10 +38,11 @@ export default async function ProfilePage({ params }: PageProps<'/profile/[userI
             {badge('chip')}
           </p>
         )}
-        <p>
-          {t('step')}: <strong>{steps(`${user.level as StepNumber}`)}</strong>
-          {user.publicProfile && user.cefr && `, ${CEFR_NAMES[user.cefr]}`}
-        </p>
+        {user.publicProfile && user.cefr && (
+          <p>
+            {t('cefr')}: <strong>{CEFR_NAMES[user.cefr]}</strong>
+          </p>
+        )}
         {user.publicProfile && <p className="text-muted text-balance empty:hidden">{user.bio}</p>}
       </section>
       <div className="space-y-3">

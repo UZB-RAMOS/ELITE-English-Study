@@ -1,4 +1,5 @@
 import { reviewHomework, reviewRecording, reviewWriting } from '@voyage/db';
+import { economyConfig } from '@voyage/shared';
 import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { db } from '@/lib/db';
@@ -21,7 +22,7 @@ const body = z
 /** The grade of a teacher always wins over an automatic one. Each service checks that the student belongs to this teacher. */
 export const POST = api({ body, roles: STAFF }, async ({ user, body: { kind, id, state, grade, comment, rubric, remarks, replyKey } }) => {
   if (replyKey && !ownsFile(user.id, replyKey)) throw new ApiError('NOT_FOUND');
-  if (kind === 'homework') await reviewHomework(db(), user, id, { state, grade, comment, rubric, audioKey: replyKey });
+  if (kind === 'homework') await reviewHomework(db(), user, id, { state, grade, comment, rubric, audioKey: replyKey }, economyConfig);
   else if (kind === 'writing') await reviewWriting(db(), user, id, { state, grade, comment, rubric, remarks, replyKey });
   else await reviewRecording(db(), user, id, { score: grade!, comment, rubric, replyKey });
   return null;

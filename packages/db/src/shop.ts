@@ -38,8 +38,6 @@ export const buyProduct = (db: Db, input: BuyInput, config: EconomyConfig) =>
 
     const product = await tx.product.findFirst({ where: { id: productId, active: true } });
     if (!product) throw new DomainError('NOT_FOUND');
-    const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { level: true } });
-    if (user.level < product.minLevel) throw new DomainError('LEVEL_TOO_LOW');
 
     const isShield = product.sku === SHIELD_SKU;
     const price = isShield ? config.streak.shieldPrice : product.price;

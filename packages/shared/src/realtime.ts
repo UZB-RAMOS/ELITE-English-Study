@@ -73,6 +73,7 @@ export interface BattleResult {
   firstWin: boolean;
   bolts: number;
   xp: number;
+  coins: number;
 }
 export type BattlePhase = 'LOBBY' | 'COUNTDOWN' | 'QUESTION' | 'REVEAL' | 'DONE';
 export interface BattleView {

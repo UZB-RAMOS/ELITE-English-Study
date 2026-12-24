@@ -19,7 +19,8 @@ export function WritingForm({ slug, min, max, text: saved }: { slug: string; min
   const send = async () => {
     const answer = await run(() => callRoute<typeof POST>('/api/practice/writing', { slug, text }));
     if (!answer.ok) return;
-    if (answer.data.xp) toast(t('reward', { xp: answer.data.xp }));
+    const { coins, xp } = answer.data;
+    if (coins) toast(t('reward', { coins, xp }));
     router.refresh();
   };
   return (

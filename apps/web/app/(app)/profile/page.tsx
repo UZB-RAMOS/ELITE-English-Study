@@ -10,7 +10,6 @@ import { HeroEditor } from '@/components/features/hero-editor';
 import { Badges, Statistics } from '@/components/features/student-card';
 import { PrivacyForm } from '@/components/features/privacy-form';
 import { Hero } from '@/components/hero/hero';
-import type { StepNumber } from '@/lib/steps';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
 import { requireStudent, type SessionUser } from '@/lib/session';
@@ -33,9 +32,8 @@ export default async function OwnProfilePage({ searchParams }: PageProps<'/profi
 }
 
 async function CardPage({ user }: { user: SessionUser }) {
-  const [t, steps, loadouts, account] = await Promise.all([
+  const [t, loadouts, account] = await Promise.all([
     getTranslations('profile'),
-    getTranslations('steps'),
     getLoadouts(db(), [user.id]),
     db().user.findUniqueOrThrow({
       where: { id: user.id },
@@ -48,7 +46,6 @@ async function CardPage({ user }: { user: SessionUser }) {
     }),
   ]);
   const facts: [string, string][] = [
-    [t('step'), steps(`${user.level as StepNumber}`)],
     [t('cefr'), user.cefr ? CEFR_NAMES[user.cefr] : t('noCefr')],
     [t('group'), account.enrollments.map(({ group }) => group.code).join(', ') || '—'],
     [t('branch'), account.branch?.name ?? '—'],

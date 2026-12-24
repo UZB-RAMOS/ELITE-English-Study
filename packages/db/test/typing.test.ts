@@ -36,7 +36,13 @@ it('a timed run must last its whole time, pays XP for the first five runs and co
   const first = await start(id, { mode: 'PHRASES', key: 'friends' }, DAY);
   const log = human(first.text.slice(0, 60), 250);
   await expect(finishRun(db, first, log, eco, new Date(DAY.getTime() + 20_000))).rejects.toMatchObject({ code: 'TOO_EARLY' });
-  expect(await finishRun(db, first, log, eco, after(first, log))).toMatchObject({ counted: true, flagged: false, record: true, coins: 1, xp: 5 });
+  expect(await finishRun(db, first, log, eco, after(first, log))).toMatchObject({
+    counted: true,
+    flagged: false,
+    record: true,
+    coins: eco.trio.perTask + eco.typing.coinPerRun,
+    xp: 5,
+  });
   await expect(finishRun(db, first, log, eco, after(first, log))).rejects.toMatchObject({ code: 'ALREADY_DONE' });
   const xp = [];
   for (let i = 0; i < 5; i += 1) {

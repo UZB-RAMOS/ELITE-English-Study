@@ -1,5 +1,5 @@
 'use client';
-import { economyConfig, LINK_HOSTS, MAX_IMAGES } from '@voyage/shared';
+import { LINK_HOSTS, MAX_IMAGES } from '@voyage/shared';
 import { ImagePlus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -24,8 +24,9 @@ interface Props {
   kind: 'SPEAKING' | 'SPELLING_BEE' | 'DEBATE' | 'VIDEO';
   captain: boolean;
   saved: Saved | null;
+  recordings: { maxSeconds: number; keepDays: number };
 }
-export function SubmissionForm({ contestId, kind, captain, saved }: Props) {
+export function SubmissionForm({ contestId, kind, captain, saved, recordings }: Props) {
   const t = useTranslations('contest');
   const practice = useTranslations('practice');
   const router = useRouter();
@@ -85,9 +86,9 @@ export function SubmissionForm({ contestId, kind, captain, saved }: Props) {
           {saved?.audio && !voice && <AudioPlayer src={saved.audio} />}
           <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="accent-primary mt-1 size-5 shrink-0" />
-            <span className="text-sm">{practice('consent', { days: economyConfig.recordings.keepDays })}</span>
+            <span className="text-sm">{practice('consent', { days: recordings.keepDays })}</span>
           </label>
-          <Recorder maxSeconds={economyConfig.recordings.maxSeconds} disabled={!consent || pending} onChange={setVoice} />
+          <Recorder maxSeconds={recordings.maxSeconds} disabled={!consent || pending} onChange={setVoice} />
         </fieldset>
       )}
       <fieldset className="space-y-2">

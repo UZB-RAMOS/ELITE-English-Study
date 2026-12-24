@@ -7,7 +7,6 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { ActionButton } from '@/components/features/action-button';
 import { BuyButton } from '@/components/features/buy-button';
 import { ProductArt } from '@/components/features/shop-art';
-import type { StepNumber } from '@/lib/steps';
 import { Empty } from '@/components/ui/empty';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
@@ -41,9 +40,8 @@ export default async function ShopPage({ searchParams }: PageProps<'/shop'>) {
 async function Shelf({ user, section, slot }: { user: SessionUser; section: 'hero' | 'style' | 'digital'; slot: HeroSlot }) {
   const monthStart = new Date(`${dayKey(new Date()).slice(0, 7)}-01T00:00:00+05:00`);
   const hero = section === 'hero';
-  const [t, steps, locale, products, balances, owned, bought, loadouts, streak, shields] = await Promise.all([
+  const [t, locale, products, balances, owned, bought, loadouts, streak, shields] = await Promise.all([
     getTranslations('shop'),
-    getTranslations('steps'),
     getLocale(),
     db().product.findMany({
       where: { active: true, ...(hero ? { kind: 'HERO_ITEM', slot } : { kind: section === 'style' ? 'STYLE' : { in: ['DIGITAL', 'PHYSICAL'] } }) },
@@ -86,14 +84,7 @@ async function Shelf({ user, section, slot }: { user: SessionUser; section: 'her
         const title = titleOf(product, locale);
         const shield = product.sku === SHIELD_SKU;
         const soldOut = product.stock === 0 && !product.preorder;
-        const locked = product.minLevel > user.level;
-        const blocked = soldOut
-          ? t('soldOut')
-          : locked
-            ? t('needLevel', { step: steps(`${product.minLevel as StepNumber}`) })
-            : shield && shields >= shieldMonthlyLimit
-              ? t('monthLimit')
-              : null;
+        const blocked = soldOut ? t('soldOut') : shield && shields >= shieldMonthlyLimit ? t('monthLimit') : null;
         return (
           <li key={product.id} className={card}>
             <ProductArt kind={product.kind} art={product.art} loadout={loadout} className="w-full" />

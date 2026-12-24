@@ -3,9 +3,14 @@ import type { Db } from './client';
 
 type Metrics = Record<AchievementMetric, number>;
 
-/** One round trip: every metric is a scalar subquery on an index that starts with the user. */
+/** One round trip: every metric is a scalar subquery on an index that starts with the user. A quiz is done at 60 percent, a voice or a text when it is sent. */
 export const getMetrics = async (db: Db, userId: string): Promise<Metrics> => {
   const [row] = await db.$queryRaw<Metrics[]>`
+    WITH "done" AS (
+      SELECT "taskId" FROM "PracticeAttempt" WHERE "userId" = ${userId} AND "percent" >= 60
+      UNION SELECT "taskId" FROM "Recording" WHERE "userId" = ${userId}
+      UNION SELECT "taskId" FROM "Writing" WHERE "userId" = ${userId}
+    )
     SELECT
       (SELECT count(*) FROM "LessonCompletion" WHERE "userId" = ${userId} AND "percent" >= 60)::int AS "lessons",
       (SELECT count(*) FROM "HomeworkSubmission" WHERE "userId" = ${userId})::int AS "homework",
@@ -13,11 +18,12 @@ export const getMetrics = async (db: Db, userId: string): Promise<Metrics> => {
       (SELECT count(*) FROM "Attendance" WHERE "userId" = ${userId} AND "state" = 'PRESENT')::int AS "attended",
       (SELECT count(*) FROM "WordReview" WHERE "userId" = ${userId} AND "learnedAt" IS NOT NULL)::int AS "wordsLearned",
       (SELECT count(*) FROM "ReviewSession" WHERE "userId" = ${userId} AND "finishedAt" IS NOT NULL)::int AS "reviewDays",
-      (SELECT count(DISTINCT "taskId") FROM "ListeningAttempt" WHERE "userId" = ${userId} AND "percent" >= 60)::int AS "listening",
+      (SELECT count(*) FROM "done" d JOIN "PracticeTask" t ON t."id" = d."taskId" AND t."kind" = 'LISTENING')::int AS "listening",
       (SELECT count(DISTINCT "taskId") FROM "Recording" WHERE "userId" = ${userId})::int AS "speaking",
       (SELECT count(*) FROM "Writing" WHERE "userId" = ${userId})::int AS "writing",
       COALESCE((SELECT "best" FROM "StreakState" WHERE "userId" = ${userId}), 0)::int AS "streakBest",
-      (SELECT "level" FROM "User" WHERE "id" = ${userId})::int AS "step",
+      (SELECT count(*) FROM "done")::int AS "practice",
+      (SELECT count(DISTINCT t."kind") FROM "done" d JOIN "PracticeTask" t ON t."id" = d."taskId")::int AS "sections",
       (SELECT count(DISTINCT "day") FROM "DailyTrioProgress" WHERE "userId" = ${userId})::int AS "trioDays",
       (SELECT count(*) FROM "SurveyResponse" WHERE "userId" = ${userId})::int AS "surveys",
       (SELECT count(*) FROM "EventRegistration" WHERE "userId" = ${userId} AND "attended")::int AS "events",

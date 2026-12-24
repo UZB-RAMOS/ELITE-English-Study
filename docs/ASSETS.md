@@ -29,7 +29,7 @@ The logo came as a picture of 640×640 (`apps/web/scripts/art/logo/original.jpg`
 | `public/brand/emblem.webp`                                                                  | Emblem in gold                                                     | 1000×1000, transparent | studio |
 | `public/brand/og-image.png`                                                                 | Preview in messengers                                              | 1200×630               | studio |
 | `public/brand/book.webp`, `book-oops.webp`, `stairs.webp`                                   | Open book with a word; stairs of the levels                        | 1000×1000, transparent | studio |
-| `public/steps/step-01.webp` … `step-10.webp`                                                | Ten steps                                                          | 1200×1200, transparent | studio |
+| `public/steps/step-01.webp` … `step-10.webp`                                                | Nine sections and the certificate                                  | 1200×1200, transparent | studio |
 | `public/mascot/fox-{happy,thinking,cheer,sad,sleep,wave}.webp`                              | Fox poses                                                          | 720×720, transparent   | studio |
 | `public/mascot/fox-{pose}-loop.webp`                                                        | The same poses in motion, two seconds, played twice                | 320×320, transparent   | studio |
 | `public/hero/{character}/{plain,garment}.webp`, `-s.webp`                                   | Six heroes and their clothes in layers                             | 600×720 and 240×288    | studio |
@@ -51,4 +51,4 @@ Badges have one file per key; the keys are in `packages/shared/src/achievements.
 
 ## Audio
 
-79 WAV files in `public/audio/{landing,lessons,practice,typing,words}` are **SAMPLE** recordings made with a Windows voice (`pnpm speech`). They are only for testing. Before the launch the school records a real speaker under the same names; `pnpm speech` never overwrites an existing file. Without a file the site reads the text with the browser's voice, and every recording has a transcript.
+83 WAV files in `public/audio/{landing,lessons,practice,typing,words}` are **SAMPLE** recordings made with a Windows voice (`pnpm speech`). They are only for testing. Before the launch the school records a real speaker under the same names; `pnpm speech` never overwrites an existing file. Without a file the site reads the text with the browser's voice, and every recording has a transcript.

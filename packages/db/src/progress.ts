@@ -1,7 +1,6 @@
-import { advanceStreak, stepForXp, stepProgress, STEPS, dayKey, trioReward, type EconomyConfig, type TrioTask } from '@voyage/shared';
+import { advanceStreak, dayKey, trioReward, type EconomyConfig, type TrioTask } from '@voyage/shared';
 import type { Db, Tx } from './client';
-import { DomainError } from './errors';
-import { getBalances, lockUser, postLedger } from './ledger';
+import { lockUser, postLedger, type LedgerInput } from './ledger';
 import { notify } from './notifications';
 
 /** Any qualifying action counts the day once. The user must be locked. Returns the coins of the day. */
@@ -45,58 +44,11 @@ export const completeTrioTask = (db: Db, userId: string, task: TrioTask, config:
     return trioTask(tx, userId, task, config, now);
   });
 
-export const getLevelStatus = async (db: Db | Tx, userId: string, config: EconomyConfig) => {
-  const [{ level }, balances] = await Promise.all([db.user.findUniqueOrThrow({ where: { id: userId }, select: { level: true } }), getBalances(db, userId)]);
-  return { level, xp: balances.XP, ...stepProgress(level, balances.XP, config) };
-};
-
-const arrive = async (tx: Tx, userId: string, level: number) => {
-  await tx.user.update({ where: { id: userId }, data: { level } });
-  await notify(tx, { userId, type: 'LESSON', params: { state: 'STEP', step: level }, href: '/dashboard', key: `step:${userId}:${level}` });
-};
-/** Call after XP changes, with the user locked. A step is never taken away. Returns the current one. */
-export const raiseLevel = async (tx: Tx, userId: string, config: EconomyConfig): Promise<number> => {
-  const { level } = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { level: true } });
-  const earned = stepForXp((await getBalances(tx, userId)).XP, config);
-  if (earned <= level) return level;
-  await arrive(tx, userId, earned);
-  return earned;
-};
-/** `target` is the step the student saw in the dialog, so a repeated request cannot buy two. */
-export const skipLevel = (db: Db, userId: string, target: number, config: EconomyConfig) =>
-  db.$transaction(async (tx) => {
-    if (!config.levels.allowCoinLevelSkip) throw new DomainError('NOT_ALLOWED');
-    await lockUser(tx, userId);
-    const { level } = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { level: true } });
-    if (target <= level) return { level };
-    if (level >= STEPS) throw new DomainError('LAST_LEVEL');
-    if (target !== level + 1) throw new DomainError('INVALID_STATE');
-    await postLedger(tx, {
-      userId,
-      currency: 'COIN',
-      amount: -config.levels.skipPrice,
-      reason: 'LEVEL_SKIP',
-      key: `level-skip:${userId}:${target}`,
-      sourceType: 'Step',
-      sourceId: String(target),
-    });
-    await arrive(tx, userId, target);
-    return { level: target };
-  });
-/** XP with the step that it may open. Returns the amount that was really added. */
-export const postXp = async (
-  tx: Tx,
-  config: EconomyConfig,
-  entry: {
-    userId: string;
-    amount: number;
-    reason: 'LESSON' | 'VOCABULARY' | 'PRACTICE' | 'GAME' | 'BATTLE';
-    key: string;
-    sourceType?: string;
-    sourceId?: string;
-  },
-): Promise<number> => {
-  if (!(await postLedger(tx, { ...entry, currency: 'XP' }))) return 0;
-  await raiseLevel(tx, entry.userId, config);
-  return entry.amount;
-};
+/** XP counts for the ratings and the season. Returns the amount that was really added. */
+export const postXp = async (tx: Tx, entry: Omit<LedgerInput, 'currency'>): Promise<number> =>
+  (await postLedger(tx, { ...entry, currency: 'XP' })) ? entry.amount : 0;
+/** Coins and XP for one finished thing. Returns what was really added, so a repeat reports nothing. */
+export const pay = async (tx: Tx, entry: Omit<LedgerInput, 'currency' | 'amount'>, { coin, xp }: { coin: number; xp: number }) => ({
+  coins: (await postLedger(tx, { ...entry, currency: 'COIN', amount: coin, key: `${entry.key}:coin` })) ? coin : 0,
+  xp: await postXp(tx, { ...entry, amount: xp }),
+});

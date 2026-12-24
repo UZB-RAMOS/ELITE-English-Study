@@ -162,7 +162,7 @@ def theme_neon():
 
 BADGES = {
     "LEARNER": "first-lesson ten-lessons first-homework perfect-quiz first-words word-collector good-listener brave-voice writer".split(),
-    "EXPLORER": "always-here streak-week streak-month third-step last-step review-week trio-ten".split(),
+    "EXPLORER": "always-here streak-week streak-month twenty-tasks all-sections review-week trio-ten".split(),
     "PLAYER": "first-win ten-wins flawless first-game ten-games first-typing fast-fingers contest-entry".split(),
 }
 

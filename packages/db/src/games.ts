@@ -5,7 +5,7 @@ import { playWords, startWords, viewWords, type WordState, type WordView } from 
 import type { Db, Tx } from './client';
 import { DomainError } from './errors';
 import { lockUser } from './ledger';
-import { postXp, trioTask } from './progress';
+import { pay, trioTask } from './progress';
 import { learnable } from './vocabulary';
 
 /** End of the lesson the student should be in right now. Games stay closed until then. */
@@ -53,13 +53,14 @@ export const startGame = async (db: Db, userId: string, game: WordGameKey, local
   });
 };
 
-/** XP for the first games of a day that were not lost; every finished game counts as the daily task. */
+/** Coins and XP for the first games of a day that were not lost; every finished game counts as the daily task. */
 const payGame = async (tx: Tx, userId: string, sessionId: string, won: boolean, config: EconomyConfig, now: Date) => {
   const paid = await tx.ledgerEntry.count({ where: { userId, currency: 'XP', sourceType: 'GameSession', createdAt: { gte: dayStart(now) } } });
-  const entry = { userId, amount: config.games.xpPerGame, reason: 'GAME' as const, key: `game:${sessionId}:${userId}` };
-  const xp = won && paid < config.games.paidGamesPerDay ? await postXp(tx, config, { ...entry, sourceType: 'GameSession', sourceId: sessionId }) : 0;
+  const entry = { userId, reason: 'GAME' as const, key: `game:${sessionId}:${userId}`, sourceType: 'GameSession', sourceId: sessionId };
+  const prize = { coin: config.games.coinPerGame, xp: config.games.xpPerGame };
+  const { xp, coins } = won && paid < config.games.paidGamesPerDay ? await pay(tx, entry, prize) : { xp: 0, coins: 0 };
   const trio = await trioTask(tx, userId, 'GAME', config, now);
-  return { xp, coins: trio.coins + trio.streakCoins };
+  return { xp, coins: coins + trio.coins + trio.streakCoins };
 };
 export const actGame = async (db: Db, userId: string, sessionId: string, action: string, config: EconomyConfig, now = new Date()) => {
   await assertFree(db, userId, now);

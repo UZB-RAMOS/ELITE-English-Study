@@ -21,7 +21,6 @@ export const findSessionUser = async (db: Db, token: string, secret: string) => 
           placement: true,
           cefr: true,
           mode: true,
-          level: true,
           branchId: true,
           active: true,
           theme: true,

@@ -6,10 +6,10 @@ import { buyProduct, cancelPurchase, createDb, DomainError, findBalanceMismatche
 const db = createDb(inject('isolatedUrl'));
 afterAll(() => db.$disconnect());
 
-const newUser = (level = 1) => {
+const newUser = () => {
   const login = randomUUID();
   return db.user.create({
-    data: { login, loginKey: login, passwordHash: 'x', surname: 'Demo', name: 'Student', nameKey: 'demo student', publicName: 'Student D.', level },
+    data: { login, loginKey: login, passwordHash: 'x', surname: 'Demo', name: 'Student', nameKey: 'demo student', publicName: 'Student D.' },
   });
 };
 const give = (userId: string, amount: number, key: string = randomUUID()) =>
@@ -19,7 +19,6 @@ interface ProductInput {
   stock?: number | null;
   kind?: 'PHYSICAL' | 'HERO_ITEM' | 'DIGITAL';
   preorder?: boolean;
-  minLevel?: number;
 }
 const newProduct = (data: ProductInput) =>
   db.product.create({ data: { sku: randomUUID(), kind: 'PHYSICAL', titleUz: 'Demo', titleRu: 'Demo', titleEn: 'Demo', art: 'box', ...data } });
@@ -113,10 +112,8 @@ describe('shop', () => {
     expect(await stock(product.id)).toBe(0);
   });
 
-  it('enforces level and single ownership of hero items', async () => {
+  it('sells a hero item once', async () => {
     await give(userId, 100);
-    const locked = await newProduct({ kind: 'HERO_ITEM', price: 10, minLevel: 5 });
-    await expect(buy(locked.id)).rejects.toMatchObject({ code: 'LEVEL_TOO_LOW' });
     const item = await newProduct({ kind: 'HERO_ITEM', price: 10 });
     expect(codes(await Promise.allSettled([buy(item.id), buy(item.id)]))).toEqual(['ALREADY_OWNED', 'OK']);
   });

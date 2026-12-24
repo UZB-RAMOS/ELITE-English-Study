@@ -84,7 +84,7 @@ describe('accounts', () => {
 it('orders move forward once and only inside the branch', async () => {
   const student = await user('STUDENT', home.id);
   const adjust = (staff: Staff, amount: number, requestKey: string) =>
-    adjustBalance(db, staff, { login: student.login, currency: 'COIN', amount, note: 'test', requestKey }, eco);
+    adjustBalance(db, staff, { login: student.login, currency: 'COIN', amount, note: 'test', requestKey });
   await adjust(admin, 50, 'a');
   await adjust(admin, 50, 'a');
   expect((await getBalances(db, student.id)).COIN).toBe(50);
@@ -148,7 +148,7 @@ describe('privacy', () => {
   });
   it('data can be exported and erased only by the owner or a super admin, and the ledger survives', async () => {
     const { student, lessons, staff } = await school();
-    await adjustBalance(db, admin, { login: student.login, currency: 'COIN', amount: 9, note: 'x', requestKey: 'e' }, eco);
+    await adjustBalance(db, admin, { login: student.login, currency: 'COIN', amount: 9, note: 'x', requestKey: 'e' });
     await db.homeworkSubmission.create({ data: { assignmentId: lessons[1]!.assignments[0]!.id, userId: student.id, text: 'private', fileKey: 'f1' } });
     const own = await exportPerson(db, { id: student.id, role: 'STUDENT', branchId: null }, student.id);
     expect(JSON.stringify(own)).not.toContain('passwordHash');
