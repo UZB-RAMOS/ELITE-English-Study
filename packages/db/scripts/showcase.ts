@@ -347,7 +347,8 @@ admin.pathname = '/postgres';
 const client = new Client({ connectionString: admin.href });
 await client.connect();
 /** Raise the number when the school changes, so a school that was already built today is built again. */
-const stamp = `${dayKey(new Date())} v3`;
+// The day begins at six in the morning: a school built just after midnight would show a day in which nothing has happened yet.
+const stamp = `${dayKey(new Date(Date.now() - 6 * HOUR))} v3`;
 const { rows } = await client.query<{ comment: string | null }>("SELECT shobj_description(oid, 'pg_database') AS comment FROM pg_database WHERE datname = $1", [
   name,
 ]);

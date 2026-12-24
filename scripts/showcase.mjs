@@ -5,6 +5,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import net from 'node:net';
 import path from 'node:path';
 
@@ -26,6 +27,9 @@ const env = {
   STORAGE_DRIVER: 'local',
   STORAGE_DIR: inRoot('.data/uploads-showcase'),
   SAMPLE_DATA: '1',
+  // Nothing here should look for the internet.
+  CHECKPOINT_DISABLE: '1',
+  NEXT_TELEMETRY_DISABLED: '1',
   // Parts that only pretend stay switched off, so nobody takes a placeholder for a finished thing.
   PAYMENT_PROVIDER: '',
   LLM_PROVIDER: '',
@@ -49,6 +53,34 @@ const isOpen = (port) =>
     socket.once('connect', () => resolve(true) || socket.destroy());
     socket.once('error', () => resolve(false));
   });
+/** The port opens before the database can work: after a hard stop it first repairs itself and turns every question away. */
+const { Client } = createRequire(inRoot('packages/db/package.json'))('pg');
+const databaseWorks = async () => {
+  const client = new Client({ connectionString: Object.assign(new URL(base), { pathname: '/postgres' }).href, connectionTimeoutMillis: 5000 });
+  client.on('error', () => {});
+  return client
+    .connect()
+    .then(() => client.query('SELECT 1'))
+    .then(() => true)
+    .catch(() => false)
+    .finally(() => client.end().catch(() => {}));
+};
+/**
+ * A hard stop can leave a worker of PostgreSQL behind: it holds the port, answers nobody and keeps a new server from starting. Such workers are
+ * ended here, only those of this project and only when their server is gone. They are found by the command line: one that was stopped
+ * while it was being born has no path yet.
+ */
+const clearOrphans = () => {
+  if (process.platform !== 'win32') return;
+  const query = `Get-CimInstance Win32_Process -Filter "Name='postgres.exe'" | Where-Object { "$($_.CommandLine)".Replace('/', '\\').IndexOf($env:PROJECT, [StringComparison]::OrdinalIgnoreCase) -ge 0 } | ForEach-Object { $_.ProcessId }`;
+  const { stdout } = spawnSync('powershell', ['-NoProfile', '-Command', query], { env: { ...process.env, PROJECT: root }, encoding: 'utf8' });
+  const ours = (stdout ?? '').split(/\s+/).filter(Boolean).map(Number);
+  const file = inRoot('.data/pg-voyage/postmaster.pid');
+  const server = existsSync(file) ? Number(readFileSync(file, 'utf8').split('\n')[0]) : 0;
+  if (!ours.length || ours.includes(server)) return;
+  note(`left by a database that is gone: ${ours.join(', ')}`);
+  for (const pid of ours) spawnSync('taskkill', ['/PID', String(pid), '/F']);
+};
 const until = async (what, seconds, ready) => {
   for (let i = 0; i < seconds * 4; i += 1) {
     if (await ready()) return;
@@ -110,13 +142,12 @@ try {
     await sleep(3000);
   }
   writeFileSync(pidFile, String(process.pid));
-  const port = Number(base.port || 5432);
-  if (!(await isOpen(port))) {
+  if (!(await databaseWorks())) {
     say('1/3  Baza ishga tushyapti...');
-    start('db', 'packages/db', ['node_modules/tsx/dist/cli.mjs', 'scripts/dev-db.ts']);
-    await until('Baza', 60, () => isOpen(port));
-    await sleep(1000);
+    clearOrphans();
+    if (!(await isOpen(Number(base.port || 5432)))) start('db', 'packages/db', ['node_modules/tsx/dist/cli.mjs', 'scripts/dev-db.ts']);
   }
+  await until('Baza', 120, databaseWorks);
   say('2/3  Bugungi maʼlumotlar tayyorlanyapti (kuniga bir marta, yarim daqiqacha)...');
   const built = school();
   writeFileSync(inRoot('logs/showcase-school.log'), `${built.stdout}\n${built.stderr}`);
@@ -147,6 +178,8 @@ try {
   await openWindows();
   console.log(`\n  Tayyor: ${home}`);
   say('Bu oynani yopmang: yopsangiz, sayt ham toʻxtaydi. Kichraytirib qoʻying.\n');
+  // The site writes its own name on the window.
+  process.title = 'ELITE sayti (bu oynani yopmang)';
   note('ready');
 } catch (error) {
   note(`failed: ${error.stack}`);
