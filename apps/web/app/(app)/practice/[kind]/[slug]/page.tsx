@@ -35,7 +35,7 @@ export default async function PracticeTaskPage({ params }: Props) {
   const found = await load(name, slug);
   if (!found) return <NotFoundTile />;
   const { user, kind, task } = found;
-  const [t, locale] = [await getTranslations('practice'), await getLocale()];
+  const [t, quiz, locale] = [await getTranslations('practice'), await getTranslations('quiz'), await getLocale()];
   const sound = mediaUrl(task.audioKey);
   return (
     <div className="max-w-3xl space-y-3">
@@ -55,7 +55,7 @@ export default async function PracticeTaskPage({ params }: Props) {
           <>
             <Markdown text={pick(task, 'body', locale)} />
             {sound && <AudioPlayer src={sound} transcript={task.transcript} />}
-            {task.best !== null && <p className="text-success font-semibold">{t('score', { percent: task.best })}</p>}
+            {task.best !== null && <p className="text-success font-semibold">{quiz('best', { percent: task.best })}</p>}
             <ListeningForm slug={slug} questions={task.questions} />
           </>
         )}
