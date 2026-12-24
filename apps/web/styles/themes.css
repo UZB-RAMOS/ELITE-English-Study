@@ -1,0 +1,180 @@
+/*
+ * One token system. A theme is `data-theme`, light or dark is `data-mode`; nothing else in the app knows about colours.
+ * `node scripts/contrast.ts` checks every pair of all eight palettes against WCAG AA.
+ * --sun fills the one action a page is about and is never used for text. --stamp is the ink of the student card.
+ * The five posters at the end are solid grounds for bento tiles and for the 3D models, all from the logo. They are the same in every theme.
+ */
+:root {
+  color-scheme: light dark;
+}
+[data-mode='LIGHT'] {
+  color-scheme: light;
+}
+[data-mode='DARK'] {
+  color-scheme: dark;
+}
+/*
+ * ELITE is the default and wears the colours of the school's logo, measured on the original picture: its warm black (#161213) and its
+ * gold (#b78e61 to #efc68c). Neutrals are mixed from the same two, so nothing on the page is a cold grey. Gold marks the way.
+ */
+:root,
+[data-theme='ELITE'] {
+  --bg: light-dark(#f3ede3, #070505);
+  --surface: light-dark(#fffdf9, #161213);
+  --surface-2: light-dark(#e9dfcf, #292122);
+  --border: light-dark(#dccfba, #382f2f);
+  --border-strong: light-dark(#7e6d58, #9b8a76);
+  --text: light-dark(#161213, #fdf6ea);
+  --text-muted: light-dark(#574a3e, #c9bba7);
+  --primary: light-dark(#161213, #f3dcb5);
+  --primary-contrast: light-dark(#f6e3c1, #161213);
+  --accent: light-dark(#774b18, #e8bb7e);
+  --accent-contrast: light-dark(#fffaf0, #161213);
+  --sun: light-dark(#dfb06c, #dfb06c);
+  --sun-contrast: light-dark(#161213, #161213);
+  --stamp: light-dark(#8a4119, #f0a777);
+  --success: light-dark(#2c5c33, #a3d39b);
+  --warning: light-dark(#7a4600, #f7c566);
+  --danger: light-dark(#a3231a, #ff9d8b);
+  --danger-contrast: light-dark(#ffffff, #2b0705);
+  --coin: light-dark(#734c0c, #efc68c);
+  --xp: light-dark(#4d5715, #cbd28c);
+  --bolt: light-dark(#853547, #f2b0b4);
+  --focus-ring: light-dark(#774b18, #f6d79f);
+  --radius: 24px;
+  --radius-sm: 12px;
+  --border-width: 0px;
+  --shadow: none;
+  --press: 2px;
+}
+[data-theme='ESKI'] {
+  --bg: light-dark(#eef1f6, #141a26);
+  --surface: light-dark(#ffffff, #1d2535);
+  --surface-2: light-dark(#e2e8f2, #293348);
+  --border: light-dark(#c8d1e0, #3a4660);
+  --border-strong: light-dark(#64718c, #8494b6);
+  --text: light-dark(#152036, #eef2fa);
+  --text-muted: light-dark(#475470, #b1bed6);
+  --primary: light-dark(#1d4f91, #8fbcff);
+  --primary-contrast: light-dark(#ffffff, #07182f);
+  --accent: light-dark(#774b18, #f0c284);
+  --accent-contrast: light-dark(#ffffff, #1d1408);
+  --sun: light-dark(#e2b26c, #e2b26c);
+  --sun-contrast: light-dark(#1d1408, #1d1408);
+  --stamp: light-dark(#a8261f, #ff958a);
+  --success: light-dark(#1a6337, #7cdda0);
+  --warning: light-dark(#7a4b00, #f5c462);
+  --danger: light-dark(#a8261f, #ff958a);
+  --danger-contrast: light-dark(#ffffff, #2b0505);
+  --coin: light-dark(#735000, #ffd063);
+  --xp: light-dark(#155a7c, #8bd5f5);
+  --bolt: light-dark(#5f3c9c, #cdb5ff);
+  --focus-ring: light-dark(#774b18, #f6d79f);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --border-width: 1px;
+  --shadow: none;
+  --press: 0px;
+}
+[data-theme='PIXEL'] {
+  --bg: light-dark(#d9e8c4, #1b1030);
+  --surface: light-dark(#f3fae4, #281a45);
+  --surface-2: light-dark(#cfe0b6, #35245a);
+  --border: light-dark(#16240f, #9d86d6);
+  --border-strong: light-dark(#16240f, #cbb8ff);
+  --text: light-dark(#101c0a, #fff6e0);
+  --text-muted: light-dark(#34482a, #d3c6ee);
+  --primary: light-dark(#23501a, #ffd23f);
+  --primary-contrast: light-dark(#ffffff, #1b1030);
+  --accent: light-dark(#7c1c55, #4fe0bd);
+  --accent-contrast: light-dark(#ffffff, #062219);
+  --sun: light-dark(#f0bc62, #f0bc62);
+  --sun-contrast: light-dark(#1d1408, #1d1408);
+  --stamp: light-dark(#8c1c1c, #ff9c99);
+  --success: light-dark(#1b5122, #8ae98d);
+  --warning: light-dark(#5e3d00, #ffc06c);
+  --danger: light-dark(#8c1c1c, #ff9c99);
+  --danger-contrast: light-dark(#ffffff, #2b0505);
+  --coin: light-dark(#5e4000, #ffd23f);
+  --xp: light-dark(#17406f, #9bd8ff);
+  --bolt: light-dark(#4f2a86, #dcc2ff);
+  --focus-ring: light-dark(#7c1c55, #ffffff);
+  --radius: 0px;
+  --radius-sm: 0px;
+  --border-width: 3px;
+  --shadow: 5px 5px 0 0 light-dark(#16240f, #0c0618);
+  --press: 3px;
+}
+[data-theme='NEON'] {
+  --bg: light-dark(#f1f1fc, #08070f);
+  --surface: light-dark(#ffffff, #12111f);
+  --surface-2: light-dark(#e4e3f8, #1e1c33);
+  --border: light-dark(#c9c6ec, #37345c);
+  --border-strong: light-dark(#6c67a6, #827cc0);
+  --text: light-dark(#150f33, #f3f2ff);
+  --text-muted: light-dark(#4d4676, #b8b4dc);
+  --primary: light-dark(#5518c4, #2ce6ff);
+  --primary-contrast: light-dark(#ffffff, #021418);
+  --accent: light-dark(#a80d68, #ff74c4);
+  --accent-contrast: light-dark(#ffffff, #2a0219);
+  --sun: light-dark(#f4c778, #f4c778);
+  --sun-contrast: light-dark(#1d1408, #1d1408);
+  --stamp: light-dark(#a80d68, #ff74c4);
+  --success: light-dark(#0c6144, #5df2a0);
+  --warning: light-dark(#7a4600, #ffd166);
+  --danger: light-dark(#b0183a, #ff8aa0);
+  --danger-contrast: light-dark(#ffffff, #2b0308);
+  --coin: light-dark(#734e00, #ffd24a);
+  --xp: light-dark(#0f5796, #86d0ff);
+  --bolt: light-dark(#6a21b8, #c9a6ff);
+  --focus-ring: light-dark(#a80d68, #2ce6ff);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --border-width: 1px;
+  --shadow: 0 0 22px -12px var(--primary);
+  --press: 1px;
+}
+/* The reader asked the system for more contrast: quiet text, lines and focus become as strong as the theme allows. */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --text-muted: var(--text);
+    --border: var(--border-strong);
+    --border-width: 2px;
+    --focus-ring: var(--text);
+  }
+}
+/*
+ * Posters. --tile is the ground, --on-tile the ink on it, --tile-deep water and pressed parts, --tile-accent the one coloured part of a
+ * model. Plain colours only: the 3D scenes read them from the page.
+ */
+.poster-gold {
+  --tile: #dfb06c;
+  --on-tile: #161213;
+  --tile-deep: #c8934a;
+  --tile-accent: #161213;
+}
+.poster-bronze {
+  --tile: #6f4a29;
+  --on-tile: #fff6e6;
+  --tile-deep: #523519;
+  --tile-accent: #f0c88f;
+}
+.poster-cream {
+  --tile: #f3e2c4;
+  --on-tile: #161213;
+  --tile-deep: #e0c596;
+  --tile-accent: #b8782e;
+}
+.poster-umber {
+  --tile: #3d2a1d;
+  --on-tile: #fff6e6;
+  --tile-deep: #573d2a;
+  --tile-accent: #dfb06c;
+}
+.poster-ink {
+  --tile: #1c1718;
+  --on-tile: #fff6e6;
+  --tile-deep: #392f2f;
+  --tile-accent: #dfb06c;
+}

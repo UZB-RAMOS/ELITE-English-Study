@@ -1,0 +1,34 @@
+{
+  "name": "elite-english-study-centre",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "dev": "pnpm --parallel --filter @voyage/web --filter @voyage/realtime dev",
+    "build": "pnpm --filter @voyage/web --filter @voyage/realtime build",
+    "lint": "pnpm -r --if-present run lint",
+    "art": "pnpm --filter @voyage/web art",
+    "art:3d": "pnpm --filter @voyage/web art:3d",
+    "speech": "pnpm --filter @voyage/db speech",
+    "db:dev": "pnpm --filter @voyage/db dev",
+    "db:migrate": "pnpm --filter @voyage/db migrate",
+    "db:seed": "pnpm --filter @voyage/db seed",
+    "i18n:check": "pnpm --filter @voyage/web i18n:check",
+    "contrast": "pnpm --filter @voyage/web contrast",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "pnpm --filter @voyage/web e2e",
+    "telegram:webhook": "pnpm --filter @voyage/web telegram:webhook"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "prettier": "3.10.3",
+    "typescript": "~6.0.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,1720 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  PARENT
+  TEACHER
+  BRANCH_ADMIN
+  SUPER_ADMIN
+}
+
+enum ThemeKey {
+  ELITE
+  ESKI
+  PIXEL
+  NEON
+}
+
+enum LocaleKey {
+  uz
+  ru
+  en
+}
+
+enum Currency {
+  COIN
+  XP
+  BATTLE_BOLT
+}
+
+enum LedgerReason {
+  ATTENDANCE
+  LESSON
+  MODULE_GIFT
+  SURVEY
+  TEACHER
+  LEVEL
+  LEVEL_SKIP
+  TRIO
+  STREAK
+  CHANNEL
+  PURCHASE
+  REFUND
+  EMOTE
+  BATTLE
+  CONTEST
+  SEASON
+  VOCABULARY
+  PRACTICE
+  GAME
+  ADJUSTMENT
+}
+
+enum AttendanceState {
+  PRESENT
+  ABSENT
+  EXCUSED
+}
+
+enum QuestionType {
+  SINGLE
+  MULTIPLE
+  SHORT
+  ORDER
+}
+
+enum SubmissionState {
+  SUBMITTED
+  RETURNED
+  GRADED
+}
+
+enum ProductKind {
+  HERO_ITEM
+  STYLE
+  PHYSICAL
+  DIGITAL
+}
+
+enum HeroSlot {
+  CHARACTER
+  OUTFIT
+  FRAME
+  BACKGROUND
+}
+
+enum PurchaseState {
+  ACCEPTED
+  READY
+  HANDED_OVER
+  CANCELLED
+}
+
+enum PaymentState {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentType {
+  TUITION
+  PREMIUM
+}
+
+enum Track {
+  KIDS
+  GENERAL
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum MatchState {
+  LOBBY
+  RUNNING
+  FINISHED
+  ABANDONED
+}
+
+enum TypingMode {
+  STORY
+  WORDS
+  PHRASES
+  DICTATION
+  COURSE
+  RACE
+  GRAND_PRIX
+}
+
+enum ModerationState {
+  PENDING
+  VISIBLE
+  HIDDEN
+}
+
+enum ReportState {
+  OPEN
+  UPHELD
+  DISMISSED
+}
+
+enum ContestPhase {
+  REGISTRATION
+  EVENT_DAY
+  VOTING
+  RESULTS
+}
+
+enum InviteState {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum EventKind {
+  SPEAKING_CLUB
+  MOVIE_CLUB
+  GRAMMAR_CLINIC
+  OTHER
+}
+
+enum NotificationType {
+  LESSON
+  HOMEWORK
+  STREAK
+  COIN
+  TUITION
+  SEASON
+  SURVEY
+  EVENT
+  CONTEST
+  ORDER
+  MODERATION
+  BATTLE
+  BROADCAST
+}
+
+enum BookingState {
+  REQUESTED
+  APPROVED
+  DECLINED
+  CANCELLED
+  DONE
+}
+
+model Branch {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  address      String?
+  users        User[]
+  groups       Group[]
+  events       Event[]
+  clubs        Club[]
+  teams        Team[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  /// Days of the month when students with a debt are reminded.
+  reminderDays Int[]    @default([1, 6, 11])
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  login               String
+  loginKey            String               @unique
+  phone               String?              @unique
+  passwordHash        String
+  mustChangePassword  Boolean              @default(false)
+  role                Role                 @default(STUDENT)
+  surname             String
+  name                String
+  nameKey             String
+  bio                 String               @default("")
+  /// The only name other students ever see. Kept in step with the real name, the chosen mode and the nickname.
+  publicName          String
+  nameMode            NameMode             @default(INITIAL)
+  nickname            String?
+  publicProfile       Boolean              @default(true)
+  parentConsentAt     DateTime?
+  cefr                CefrLevel?
+  placement           PlacementState       @default(NEEDED)
+  mode                ThemeMode            @default(SYSTEM)
+  branchId            String?
+  branch              Branch?              @relation(fields: [branchId], references: [id])
+  locale              LocaleKey            @default(uz)
+  theme               ThemeKey             @default(ELITE)
+  reduceMotion        Boolean              @default(false)
+  mascot              Boolean              @default(true)
+  mutedTypes          NotificationType[]   @default([])
+  level               Int                  @default(1)
+  active              Boolean              @default(true)
+  telegramId          String?              @unique
+  lastSeenAt          DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  sessions            Session[]
+  telegramLinks       TelegramLink[]
+  enrollments         Enrollment[]
+  attendances         Attendance[]
+  lessonCompletions   LessonCompletion[]
+  quizAttempts        QuizAttempt[]
+  homeworkSubmissions HomeworkSubmission[]
+  surveyResponses     SurveyResponse[]
+  extraClasses        ExtraClass[]         @relation("ExtraClassStudent")
+  handledClasses      ExtraClass[]         @relation("ExtraClassTeacher")
+  elementViews        ElementView[]
+  wordReviews         WordReview[]
+  reviewSessions      ReviewSession[]
+  listeningAttempts   ListeningAttempt[]
+  recordings          Recording[]
+  writings            Writing[]
+  placementAttempts   PlacementAttempt[]
+  seasonResults       SeasonResult[]
+  dataRequests        DataRequest[]
+  children            ParentLink[]         @relation("Parent")
+  parents             ParentLink[]         @relation("Child")
+  wallets             Wallet[]
+  ledgerEntrys        LedgerEntry[]
+  streakState         StreakState?
+  dailyTrioProgresss  DailyTrioProgress[]
+  themeUnlocks        ThemeUnlock[]
+  typingResults       TypingResult[]
+  prixResults         PrixResult[]
+  battleParticipants  BattleParticipant[]
+  userEmotes          UserEmote[]
+  gameSessions        GameSession[]
+  playDays            PlayDay[]
+  posts               Post[]
+  comments            Comment[]
+  likes               Like[]
+  reports             Report[]
+  teamMembers         TeamMember[]
+  teamInvitations     TeamInvitation[]
+  soloProfiles        SoloProfile[]
+  votes               Vote[]
+  certificates        Certificate[]
+  eventRegistrations  EventRegistration[]
+  clubRegistrations   ClubRegistration[]
+  purchases           Purchase[]
+  heroLoadout         HeroLoadout?
+  payments            Payment[]
+  subscription        Subscription?
+  notifications       Notification[]
+  bugReports          BugReport[]
+  aiMessages          AiMessage[]
+  userAchievements    UserAchievement[]
+  taughtGroups        Group[]              @relation("GroupTeacher")
+
+  @@index([nameKey])
+  @@index([role, active])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  userAgent String   @default("")
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model TelegramLink {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Course {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  track         Track
+  level         CefrLevel
+  descriptionUz String    @default("")
+  descriptionRu String    @default("")
+  descriptionEn String    @default("")
+  cover         String    @default("a1")
+  sample        Boolean   @default(false)
+  modules       Module[]
+  groups        Group[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Group {
+  id          String          @id @default(cuid())
+  code        String          @unique
+  courseId    String
+  course      Course          @relation(fields: [courseId], references: [id])
+  branchId    String
+  branch      Branch          @relation(fields: [branchId], references: [id])
+  teacherId   String?
+  teacher     User?           @relation("GroupTeacher", fields: [teacherId], references: [id])
+  weekdays    Int[]           @default([])
+  startTime   String
+  minutes     Int             @default(90)
+  monthlySom  Int
+  enrollments Enrollment[]
+  sessions    LessonSession[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  groupId   String
+  group     Group    @relation(fields: [groupId], references: [id])
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, groupId])
+}
+
+model Module {
+  id        String   @id @default(cuid())
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+  order     Int
+  titleUz   String
+  titleRu   String
+  titleEn   String
+  giftCoin  Int      @default(10)
+  lessons   Lesson[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courseId, order])
+}
+
+model Lesson {
+  id          String             @id @default(cuid())
+  moduleId    String
+  module      Module             @relation(fields: [moduleId], references: [id])
+  order       Int
+  block       Int                @default(1)
+  titleUz     String
+  titleRu     String
+  titleEn     String
+  sample      Boolean            @default(false)
+  maxCoins    Int?
+  xp          Int?
+  elements    LessonElement[]
+  quiz        Quiz?
+  practice    PracticeTask[]
+  assignments Assignment[]
+  sessions    LessonSession[]
+  completions LessonCompletion[]
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([moduleId, order])
+}
+
+model LessonSession {
+  id         String           @id @default(cuid())
+  groupId    String
+  group      Group            @relation(fields: [groupId], references: [id])
+  lessonId   String
+  lesson     Lesson           @relation(fields: [lessonId], references: [id])
+  startsAt   DateTime
+  endsAt     DateTime
+  attendance Attendance[]
+  surveys    SurveyResponse[]
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@unique([groupId, startsAt])
+  @@index([startsAt])
+}
+
+model Attendance {
+  id         String          @id @default(cuid())
+  sessionId  String
+  session    LessonSession   @relation(fields: [sessionId], references: [id])
+  userId     String
+  user       User            @relation(fields: [userId], references: [id])
+  state      AttendanceState
+  coin       Int             @default(0)
+  /// Null while only the student has checked in; a teacher confirms or corrects it.
+  markedById String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+}
+
+model LessonCompletion {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  percent   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lessonId])
+  @@index([lessonId])
+}
+
+model Quiz {
+  id           String        @id @default(cuid())
+  lessonId     String        @unique
+  lesson       Lesson        @relation(fields: [lessonId], references: [id])
+  secondsLimit Int?
+  maxAttempts  Int?
+  /// Percent needed to pass. Null: the value of the economy config.
+  passPercent  Int?
+  questions    Question[]
+  attempts     QuizAttempt[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Question {
+  id            String       @id @default(cuid())
+  quizId        String
+  quiz          Quiz         @relation(fields: [quizId], references: [id])
+  order         Int
+  type          QuestionType
+  prompt        String
+  options       String[]     @default([])
+  answers       String[]     @default([])
+  explanationUz String       @default("")
+  explanationRu String       @default("")
+  explanationEn String       @default("")
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@unique([quizId, order])
+}
+
+model QuizAttempt {
+  id          String    @id @default(cuid())
+  quizId      String
+  quiz        Quiz      @relation(fields: [quizId], references: [id])
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  answers     Json      @default("{}")
+  percent     Int?
+  submittedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId, quizId])
+}
+
+model Assignment {
+  id          String               @id @default(cuid())
+  lessonId    String
+  lesson      Lesson               @relation(fields: [lessonId], references: [id])
+  titleUz     String
+  titleRu     String
+  titleEn     String
+  /// PROJECT or UPLOAD: the tab of the lesson it belongs to.
+  type        ElementType          @default(UPLOAD)
+  bodyUz      String               @default("")
+  bodyRu      String               @default("")
+  bodyEn      String               @default("")
+  dueAt       DateTime?
+  submissions HomeworkSubmission[]
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+}
+
+model HomeworkSubmission {
+  id           String          @id @default(cuid())
+  assignmentId String
+  assignment   Assignment      @relation(fields: [assignmentId], references: [id])
+  userId       String
+  user         User            @relation(fields: [userId], references: [id])
+  state        SubmissionState @default(SUBMITTED)
+  text         String          @default("")
+  link         String?
+  fileKey      String?
+  grade        Int?
+  comment      String          @default("")
+  fileName     String?
+  rubric       Json?
+  audioKey     String?
+  submittedAt  DateTime        @default(now())
+  reviewedById String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([assignmentId, userId])
+  @@index([state])
+}
+
+model SurveyResponse {
+  id          String        @id @default(cuid())
+  sessionId   String
+  session     LessonSession @relation(fields: [sessionId], references: [id])
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+  stars       Int
+  understood  Boolean
+  interesting Boolean
+  comment     String        @default("")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([sessionId, userId])
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  currency  Currency
+  balance   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, currency])
+  @@index([currency, balance])
+}
+
+model LedgerEntry {
+  id         String       @id @default(cuid())
+  userId     String
+  user       User         @relation(fields: [userId], references: [id])
+  currency   Currency
+  amount     Int
+  reason     LedgerReason
+  sourceType String?
+  sourceId   String?
+  note       String       @default("")
+  actorId    String?
+  key        String       @unique
+  createdAt  DateTime     @default(now())
+
+  @@index([userId, currency, createdAt])
+  @@index([currency, createdAt])
+}
+
+model StreakState {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  count     Int      @default(0)
+  best      Int      @default(0)
+  lastDay   String?
+  shields   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DailyTrioProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  day       String
+  task      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, day, task])
+}
+
+model ThemeUnlock {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  theme     ThemeKey
+  seen      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, theme])
+}
+
+model TypingText {
+  id        String         @id @default(cuid())
+  mode      TypingMode
+  locale    String
+  key       String
+  body      String
+  /// Dictation only.
+  audioKey  String?
+  results   TypingResult[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([mode, key])
+}
+
+model TypingResult {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  mode        TypingMode
+  textId      String?
+  text        TypingText? @relation(fields: [textId], references: [id])
+  day         String
+  wpm         Float
+  rawWpm      Float
+  accuracy    Float
+  consistency Float
+  ms          Int
+  log         Json
+  flags       String[]    @default([])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([mode, day, wpm])
+  @@index([userId, wpm])
+}
+
+model PrixSeason {
+  id        String      @id @default(cuid())
+  year      Int         @unique
+  stages    PrixStage[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model PrixStage {
+  id        String       @id @default(cuid())
+  seasonId  String
+  season    PrixSeason   @relation(fields: [seasonId], references: [id])
+  number    Int
+  day       String       @unique
+  body      String
+  settled   Boolean      @default(false)
+  results   PrixResult[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([seasonId, number])
+}
+
+model PrixResult {
+  id        String    @id @default(cuid())
+  stageId   String
+  stage     PrixStage @relation(fields: [stageId], references: [id])
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  attempts  Int       @default(0)
+  bestWpm   Float     @default(0)
+  points    Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([stageId, userId])
+}
+
+model BattleQuestion {
+  id         String      @id @default(cuid())
+  track      BattleTrack
+  difficulty Difficulty
+  prompt     String
+  options    String[]    @default([])
+  answer     Int
+  active     Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([track, difficulty, active])
+}
+
+model BattleMatch {
+  id           String              @id @default(cuid())
+  code         String?             @unique
+  track        BattleTrack
+  difficulty   Difficulty
+  seats        Int                 @default(2)
+  bot          Boolean             @default(false)
+  state        MatchState          @default(LOBBY)
+  finishedAt   DateTime?
+  participants BattleParticipant[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+}
+
+model BattleParticipant {
+  id        String      @id @default(cuid())
+  matchId   String
+  match     BattleMatch @relation(fields: [matchId], references: [id])
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  score     Int         @default(0)
+  correct   Int         @default(0)
+  rank      Int?
+  won       Boolean     @default(false)
+  flawless  Boolean     @default(false)
+  bolts     Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([matchId, userId])
+  @@index([userId, won])
+}
+
+model Emote {
+  id        String      @id @default(cuid())
+  key       String      @unique
+  currency  Currency?
+  price     Int         @default(0)
+  owners    UserEmote[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model UserEmote {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  emoteId   String
+  emote     Emote    @relation(fields: [emoteId], references: [id])
+  slot      Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, emoteId])
+  @@unique([userId, slot])
+}
+
+model PlayDay {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  day        String
+  minutes    Int      @default(0)
+  lastPingAt DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, day])
+}
+
+model GameSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  game      String
+  state     Json
+  score     Int      @default(0)
+  finished  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, game])
+}
+
+model Post {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id])
+  /// An answer to the theme of the week.
+  themed    Boolean         @default(false)
+  title     String          @default("")
+  body      String
+  link      String?
+  state     ModerationState @default(PENDING)
+  likeCount Int             @default(0)
+  media     PostMedia[]
+  comments  Comment[]
+  likes     Like[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([state, createdAt])
+  @@index([userId, createdAt])
+}
+
+model PostMedia {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  order     Int
+  fileKey   String
+  mime      String
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([postId, order])
+}
+
+model Comment {
+  id        String          @id @default(cuid())
+  postId    String
+  post      Post            @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id])
+  parentId  String?
+  parent    Comment?        @relation("Replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]       @relation("Replies")
+  body      String
+  state     ModerationState @default(VISIBLE)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([postId, createdAt])
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([postId, userId])
+}
+
+model Report {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  targetType  String
+  targetId    String
+  reason      String
+  state       ReportState @default(OPEN)
+  handledById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@unique([userId, targetType, targetId])
+  @@index([state])
+}
+
+model Contest {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  kind          ContestKind
+  minTeam       Int            @default(1)
+  maxTeam       Int            @default(1)
+  prizes        Int[]          @default([])
+  sample        Boolean        @default(false)
+  descriptionUz String         @default("")
+  descriptionRu String         @default("")
+  descriptionEn String         @default("")
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  startsAt      DateTime
+  endsAt        DateTime
+  phase         ContestPhase   @default(REGISTRATION)
+  topics        ContestTopic[]
+  teams         Team[]
+  solos         SoloProfile[]
+  votes         Vote[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model ContestTopic {
+  id            String    @id @default(cuid())
+  eventId       String
+  event         Contest   @relation(fields: [eventId], references: [id])
+  order         Int
+  level         CefrLevel @default(A2)
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  descriptionUz String    @default("")
+  descriptionRu String    @default("")
+  descriptionEn String    @default("")
+  teams         Team[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([eventId, order])
+}
+
+model Team {
+  id          String             @id @default(cuid())
+  eventId     String
+  event       Contest            @relation(fields: [eventId], references: [id])
+  branchId    String
+  branch      Branch             @relation(fields: [branchId], references: [id])
+  topicId     String?
+  topic       ContestTopic?      @relation(fields: [topicId], references: [id])
+  name        String
+  nameKey     String
+  motto       String             @default("")
+  inviteCode  String             @unique
+  solo        Boolean            @default(false)
+  confirmed   Boolean            @default(false)
+  score       Float?
+  place       Int?
+  members     TeamMember[]
+  invitations TeamInvitation[]
+  submission  ContestSubmission?
+  votes       Vote[]
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([eventId, nameKey])
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id])
+  eventId   String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String
+  captain   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([eventId, userId])
+}
+
+model TeamInvitation {
+  id        String      @id @default(cuid())
+  teamId    String
+  team      Team        @relation(fields: [teamId], references: [id])
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  role      String
+  state     InviteState @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([teamId, userId])
+}
+
+model SoloProfile {
+  id        String    @id @default(cuid())
+  eventId   String
+  event     Contest   @relation(fields: [eventId], references: [id])
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  role      String
+  level     CefrLevel @default(A1)
+  notes     String    @default("")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([eventId, userId])
+}
+
+model ContestSubmission {
+  id          String    @id @default(cuid())
+  teamId      String    @unique
+  team        Team      @relation(fields: [teamId], references: [id])
+  title       String
+  description String
+  /// A video or a document on an allowed host.
+  link        String?
+  audioKey    String?
+  audioMime   String?
+  images      String[]  @default([])
+  version     Int       @default(1)
+  history     Json      @default("[]")
+  submittedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Vote {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Contest  @relation(fields: [eventId], references: [id])
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([eventId, userId])
+}
+
+model Certificate {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  code      String   @unique
+  title     String
+  body      String
+  issuedAt  DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id            String              @id @default(cuid())
+  kind          EventKind
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  descriptionUz String              @default("")
+  descriptionRu String              @default("")
+  descriptionEn String              @default("")
+  sample        Boolean             @default(false)
+  remindedAt    DateTime?
+  branchId      String?
+  branch        Branch?             @relation(fields: [branchId], references: [id])
+  startsAt      DateTime
+  capacity      Int?
+  registrations EventRegistration[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([startsAt])
+}
+
+model EventRegistration {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  attended  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([eventId, userId])
+}
+
+model Club {
+  id            String             @id @default(cuid())
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  kind          EventKind          @default(SPEAKING_CLUB)
+  sample        Boolean            @default(false)
+  teacherName   String
+  branchId      String
+  branch        Branch             @relation(fields: [branchId], references: [id])
+  weekday       Int
+  startTime     String
+  place         String
+  priceSom      Int                @default(0)
+  capacity      Int
+  registrations ClubRegistration[]
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
+
+model ClubRegistration {
+  id        String   @id @default(cuid())
+  clubId    String
+  club      Club     @relation(fields: [clubId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([clubId, userId])
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  sku           String      @unique
+  kind          ProductKind
+  slot          HeroSlot?
+  titleUz       String
+  titleRu       String
+  titleEn       String
+  descriptionUz String      @default("")
+  descriptionRu String      @default("")
+  descriptionEn String      @default("")
+  art           String
+  price         Int
+  stock         Int?
+  preorder      Boolean     @default(false)
+  minLevel      Int         @default(1)
+  active        Boolean     @default(true)
+  purchases     Purchase[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([kind, active])
+}
+
+model Purchase {
+  id         String        @id @default(cuid())
+  code       String        @unique
+  requestKey String        @unique
+  userId     String
+  user       User          @relation(fields: [userId], references: [id])
+  productId  String
+  product    Product       @relation(fields: [productId], references: [id])
+  price      Int
+  preorder   Boolean       @default(false)
+  state      PurchaseState @default(ACCEPTED)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([state])
+}
+
+model HeroLoadout {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id])
+  characterSku  String
+  outfitSkus    String[] @default([])
+  backgroundSku String
+  frameSku      String   @default("frame-plain")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Payment {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id])
+  type        PaymentType
+  /// Premium plan key of the economy config.
+  plan        String?
+  closeReason String?
+  provider    String
+  providerRef String?          @unique
+  requestKey  String           @unique
+  amountSom   Int
+  state       PaymentState     @default(PENDING)
+  receiptNo   String?          @unique
+  paidAt      DateTime?
+  webhooks    PaymentWebhook[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model PaymentWebhook {
+  id        String   @id @default(cuid())
+  paymentId String?
+  payment   Payment? @relation(fields: [paymentId], references: [id])
+  provider  String
+  eventKey  String
+  payload   String
+  outcome   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, eventKey])
+}
+
+model Subscription {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  activeUntil DateTime
+  cancelled   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id])
+  type      NotificationType
+  params    Json             @default("{}")
+  href      String?
+  readAt    DateTime?
+  /// When it was handed to Telegram. Null: not sent.
+  sentAt    DateTime?
+  key       String?          @unique
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@index([sentAt, createdAt])
+}
+
+/// Latest posts of the school channel, received by the bot.
+model ChannelPost {
+  id        String   @id @default(cuid())
+  messageId Int      @unique
+  text      String
+  postedAt  DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BugReport {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  category    String
+  description String
+  context     Json
+  fileKey     String?
+  state       ReportState @default(OPEN)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model AiMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  fromUser  Boolean
+  demo      Boolean  @default(false)
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model Achievement {
+  id        String            @id @default(cuid())
+  key       String            @unique
+  category  String
+  metric    String
+  target    Int
+  order     Int
+  owners    UserAchievement[]
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model UserAchievement {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id])
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@unique([userId, achievementId])
+}
+
+model ContentBlock {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  body      String   @default("")
+  bodyRu    String   @default("")
+  bodyEn    String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  targetType String
+  targetId   String
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
+}
+
+enum ThemeMode {
+  SYSTEM
+  LIGHT
+  DARK
+}
+
+enum CefrLevel {
+  PRE_A1
+  A1
+  A2
+  B1
+  B2
+  C1
+}
+
+enum ElementType {
+  THEORY
+  MATERIALS
+  AUDIO
+  QUIZ
+  SPEAKING
+  WRITING
+  PROJECT
+  UPLOAD
+}
+
+enum PracticeKind {
+  LISTENING
+  SPEAKING
+  WRITING
+}
+
+enum BattleTrack {
+  VOCABULARY
+  GRAMMAR
+  KIDS
+}
+
+enum ContestKind {
+  SPEAKING
+  SPELLING_BEE
+  DEBATE
+  VIDEO
+}
+
+enum PlacementState {
+  NEEDED
+  DONE
+  SKIPPED
+}
+
+enum PlacementSkill {
+  GRAMMAR
+  VOCABULARY
+  READING
+}
+
+enum DataRequestKind {
+  EXPORT
+  DELETE
+}
+
+enum DataRequestState {
+  OPEN
+  DONE
+  DECLINED
+}
+
+enum NameMode {
+  INITIAL
+  INITIALS
+  NICKNAME
+}
+
+/// One typed step of a lesson. The order of types is fixed by the specification, `order` sorts inside it.
+model LessonElement {
+  id         String        @id @default(cuid())
+  lessonId   String
+  lesson     Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  order      Int
+  type       ElementType
+  titleUz    String
+  titleRu    String
+  titleEn    String
+  bodyUz     String        @default("")
+  bodyRu     String        @default("")
+  bodyEn     String        @default("")
+  /// Audio of an AUDIO element: a file under public/audio or an uploaded key.
+  audioKey   String?
+  transcript String        @default("")
+  views      ElementView[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@unique([lessonId, order])
+}
+
+model ElementView {
+  id        String        @id @default(cuid())
+  elementId String
+  element   LessonElement @relation(fields: [elementId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation(fields: [userId], references: [id])
+  createdAt DateTime      @default(now())
+
+  @@unique([userId, elementId])
+  @@index([elementId])
+}
+
+model Deck {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  titleUz   String
+  titleRu   String
+  titleEn   String
+  level     CefrLevel
+  track     Track     @default(GENERAL)
+  active    Boolean   @default(true)
+  sample    Boolean   @default(false)
+  words     Word[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Word {
+  id           String       @id @default(cuid())
+  deckId       String
+  deck         Deck         @relation(fields: [deckId], references: [id])
+  order        Int          @default(0)
+  lemma        String
+  ipa          String
+  partOfSpeech String
+  meaningUz    String
+  meaningRu    String
+  example      String
+  audioKey     String?
+  imageKey     String?
+  level        CefrLevel
+  active       Boolean      @default(true)
+  sample       Boolean      @default(false)
+  reviews      WordReview[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@unique([deckId, lemma])
+  @@index([level, active])
+}
+
+/// Leitner state of one word for one student.
+model WordReview {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  wordId    String
+  word      Word      @relation(fields: [wordId], references: [id])
+  box       Int       @default(1)
+  dueDay    String
+  lastDay   String
+  /// Review days in a row answered "I know".
+  streak    Int       @default(0)
+  learnedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([userId, wordId])
+  @@index([userId, dueDay])
+}
+
+/// The words of one student for one day, fixed when the session starts, so the daily cap cannot be passed.
+model ReviewSession {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  day        String
+  wordIds    String[]
+  answers    Json      @default("{}")
+  finishedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([userId, day])
+}
+
+model PracticeTask {
+  id         String             @id @default(cuid())
+  slug       String             @unique
+  kind       PracticeKind
+  level      CefrLevel
+  order      Int                @default(0)
+  /// Set when the task is the SPEAKING or WRITING step of a lesson.
+  lessonId   String?
+  lesson     Lesson?            @relation(fields: [lessonId], references: [id])
+  titleUz    String
+  titleRu    String
+  titleEn    String
+  bodyUz     String             @default("")
+  bodyRu     String             @default("")
+  bodyEn     String             @default("")
+  audioKey   String?
+  transcript String             @default("")
+  /// Listening: [{ prompt, options, answer }].
+  questions  Json               @default("[]")
+  minWords   Int                @default(20)
+  maxWords   Int                @default(150)
+  seconds    Int                @default(60)
+  active     Boolean            @default(true)
+  sample     Boolean            @default(false)
+  attempts   ListeningAttempt[]
+  recordings Recording[]
+  writings   Writing[]
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  @@index([kind, active, level])
+}
+
+model ListeningAttempt {
+  id        String       @id @default(cuid())
+  taskId    String
+  task      PracticeTask @relation(fields: [taskId], references: [id])
+  userId    String
+  user      User         @relation(fields: [userId], references: [id])
+  answers   Int[]
+  percent   Int
+  createdAt DateTime     @default(now())
+
+  @@index([userId, taskId])
+}
+
+/// A student's voice. Visible to the student, their teachers and admins. The file is deleted after `expiresAt`, the grade stays.
+model Recording {
+  id           String       @id @default(cuid())
+  taskId       String
+  task         PracticeTask @relation(fields: [taskId], references: [id])
+  userId       String
+  user         User         @relation(fields: [userId], references: [id])
+  fileKey      String?
+  mime         String
+  seconds      Int
+  consentAt    DateTime
+  /// From the SpeechProvider. `demo` marks a score of the mock provider.
+  autoScore    Int?
+  demo         Boolean      @default(false)
+  teacherScore Int?
+  rubric       Json?
+  comment      String       @default("")
+  replyKey     String?
+  reviewedById String?
+  reviewedAt   DateTime?
+  expiresAt    DateTime
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([userId, taskId])
+  @@index([expiresAt])
+}
+
+model Writing {
+  id           String          @id @default(cuid())
+  taskId       String
+  task         PracticeTask    @relation(fields: [taskId], references: [id])
+  userId       String
+  user         User            @relation(fields: [userId], references: [id])
+  text         String
+  words        Int
+  state        SubmissionState @default(SUBMITTED)
+  grade        Int?
+  rubric       Json?
+  comment      String          @default("")
+  /// Remarks of the teacher on parts of the text: [{ from, to, note }].
+  remarks      Json            @default("[]")
+  replyKey     String?
+  /// Optional hint of the language model. It never replaces the grade.
+  hint         String          @default("")
+  hintDemo     Boolean         @default(false)
+  reviewedById String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([userId, taskId])
+  @@index([state])
+}
+
+model PlacementQuestion {
+  id        String         @id @default(cuid())
+  level     CefrLevel
+  skill     PlacementSkill
+  passage   String         @default("")
+  prompt    String
+  options   String[]
+  answer    Int
+  active    Boolean        @default(true)
+  sample    Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([level, prompt])
+}
+
+/// One run of the adaptive test. `log` holds [{ questionId, level, correct }]; the next question is always chosen by the server.
+model PlacementAttempt {
+  id         String     @id @default(cuid())
+  userId     String
+  user       User       @relation(fields: [userId], references: [id])
+  log        Json       @default("[]")
+  currentId  String?
+  result     CefrLevel?
+  finishedAt DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([userId, finishedAt])
+}
+
+model Season {
+  id        String         @id @default(cuid())
+  number    Int            @unique
+  titleUz   String
+  titleRu   String
+  titleEn   String
+  startsAt  DateTime
+  endsAt    DateTime
+  prizes    Int[]
+  closedAt  DateTime?
+  sample    Boolean        @default(false)
+  results   SeasonResult[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([endsAt])
+}
+
+model SeasonResult {
+  id        String   @id @default(cuid())
+  seasonId  String
+  season    Season   @relation(fields: [seasonId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rank      Int
+  xp        Int
+  prize     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([seasonId, userId])
+}
+
+model ExtraClass {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation("ExtraClassStudent", fields: [userId], references: [id])
+  topic     String
+  startsAt  DateTime
+  state     BookingState @default(REQUESTED)
+  teacherId String?
+  teacher   User?        @relation("ExtraClassTeacher", fields: [teacherId], references: [id])
+  reply     String       @default("")
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([userId, startsAt])
+  @@index([state, startsAt])
+}
+
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DataRequest {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id])
+  kind        DataRequestKind
+  state       DataRequestState @default(OPEN)
+  handledById String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([state])
+}
+
+/// Read-only access of a parent to the weekly report of a child.
+model ParentLink {
+  id        String   @id @default(cuid())
+  parentId  String
+  parent    User     @relation("Parent", fields: [parentId], references: [id])
+  childId   String
+  child     User     @relation("Child", fields: [childId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([parentId, childId])
+}
+
+/// Once-an-hour or once-a-day background work. The key holds the period, so a job runs once per period on all instances.
+model JobRun {
+  key       String   @id
+  report    Json?
+  createdAt DateTime @default(now())
+}

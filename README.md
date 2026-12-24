@@ -1,0 +1,99 @@
+# ELITE English Study Centre
+
+![Bosh sahifa: 3D kitob va HELLO harflari](docs/images/landing.webp)
+
+Ingliz tili o‘quv markazi uchun sayt va ilova: o‘quvchi, ustoz, ota-ona va administratsiya bitta joyda ishlaydi. O‘zbek, rus va ingliz tillarida, telefon, planshet, noutbuk va katta ekranda. Rasmlar Blender’da yasalgan, bosh sahifadagi 3D modellar jonli. Demo loginlar: [docs/DEMO-AKKAUNTLAR.md](docs/DEMO-AKKAUNTLAR.md).
+
+| O‘quvchi sahifasi                       | Reyting                             | Administrator oynasi            |
+| --------------------------------------- | ----------------------------------- | ------------------------------- |
+| ![O‘quvchi](docs/images/dashboard.webp) | ![Reyting](docs/images/rating.webp) | ![Qabul](docs/images/desk.webp) |
+
+A gamified English course for students of about 7 to 18, their teachers and the staff of a school. A visitor takes a whole mini-lesson on the front page before signing up. A student climbs ten steps, from letters to the certificate: lessons, homework and practice bring XP and coins, words come back on the right day, and achievements are badges on the student card. Uzbek (default), Russian and English; four designs, each light and dark; phones, tablets, laptops and large screens each have their own layout, and the site can be installed as an app.
+
+The name and the Telegram account of the school live in one place: `packages/shared/brand.ts`. The logo is the school's own (`apps/web/scripts/art/logo/original.jpg`); its drawn parts are in `apps/web/scripts/art/logo.ts`, `components/three/emblem-shape.ts` and `components/brand.tsx`.
+
+## Run it on your computer
+
+You need Node.js 24 or newer. PostgreSQL comes with the packages, so nothing else has to be installed. Five commands:
+
+```powershell
+npm install --global pnpm@12.30.1
+```
+
+```powershell
+pnpm install
+```
+
+```powershell
+node scripts/setup-env.mjs
+```
+
+```powershell
+pnpm db:dev
+```
+
+Leave that window open (PostgreSQL on port 54329). In a second window:
+
+```powershell
+pnpm db:migrate; pnpm db:seed; pnpm dev
+```
+
+Open http://localhost:3100.
+
+### Demo accounts
+
+All people and prices in the demo data are fictional and marked SAMPLE. The password of every account is `voyage-demo-2026`. The seed refuses to run with `NODE_ENV=production`; never use these accounts on a public server.
+
+| Login                     | Role                                                          |
+| ------------------------- | ------------------------------------------------------------- |
+| `student01` … `student11` | Students                                                      |
+| `student12`               | A new student: signs in to the placement test                 |
+| `teacher`, `teacher2`     | Teachers                                                      |
+| `parent`                  | Parent of `student01` (reads only)                            |
+| `manager`                 | Branch administrator: starts at the front desk, `/admin/desk` |
+| `admin`                   | Super administrator: starts at the admin panel, `/admin`      |
+
+## With Docker
+
+```powershell
+node scripts/setup-env.mjs; docker compose up --build
+```
+
+Starts PostgreSQL, Redis, MinIO, the site and the realtime service. Demo data: `docker compose --profile demo run --rm seed`. **Not verified:** the development computer has no Docker, so this file was written but never started.
+
+## Commands
+
+| Command                                | What it does                                                       |
+| -------------------------------------- | ------------------------------------------------------------------ |
+| `pnpm dev`, `pnpm build`               | Site (3100) and realtime service (4100)                            |
+| `pnpm typecheck`, `pnpm lint`          | Types and code rules                                               |
+| `pnpm test`                            | Rules, database, realtime and web units; starts its own PostgreSQL |
+| `pnpm e2e`                             | Browser tests on the production build (`pnpm build` first)         |
+| `pnpm i18n:check`, `pnpm contrast`     | Texts in three languages; colours of the four designs              |
+| `pnpm db:dev`, `db:migrate`, `db:seed` | Local database, schema, demo data                                  |
+| `pnpm --filter @voyage/db admin`       | Creates the first administrator of a real school                   |
+| `pnpm art:3d`                          | Builds and photographs all pictures again (Blender 5.3)            |
+| `pnpm speech`                          | Records the sample audio (Windows)                                 |
+| `pnpm telegram:webhook`                | Connects the Telegram bot, once, after its settings are filled in  |
+
+One browser file: `pnpm e2e play`. Browser tests use a separate database whose name ends in `_e2e`. Lighthouse: `npx @lhci/cli autorun` after `pnpm build`.
+
+## What the tests cover
+
+| Level    | Where                  | What                                                                                                                                                 |
+| -------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rules    | `packages/shared/test` | Word repetition, streak, levels, typing judge, `normalizeUz`, dates and numbers, moderation                                                          |
+| Database | `packages/db/test`     | Every function that changes data, on a real PostgreSQL: parallel and repeated requests, limits, the rights of each role                              |
+| Realtime | `apps/realtime/test`   | Socket clients play whole matches; reconnect, timeouts, flood                                                                                        |
+| Browser  | `apps/web/e2e`         | Whole flows of visitors, students and staff; every page at six widths and in four looks with axe; console errors; at most 200 KB of first JavaScript |
+
+## Going live
+
+1. Set `APP_URL`, `DATABASE_URL`, `SESSION_SECRET`, storage and `REALTIME_URL` in the environment. `APP_URL` is fixed at build time.
+2. `pnpm db:migrate`, then `pnpm --filter @voyage/db admin`.
+3. Replace the samples: terms, privacy text, courses, prices, pictures (docs/ASSETS.md) and audio.
+4. Leave `PAYMENT_PROVIDER` empty until a real provider is connected: the test provider refuses to start on a public address.
+
+## Documents
+
+[Architecture](docs/ARCHITECTURE.md), [assumptions](docs/ASSUMPTIONS.md), [pictures and audio](docs/ASSETS.md), [economy](docs/ECONOMY.md), [security and personal data](docs/SECURITY.md), [content guide for teachers (Uzbek)](docs/CONTENT-GUIDE.md), [final report](docs/REPORT.md).

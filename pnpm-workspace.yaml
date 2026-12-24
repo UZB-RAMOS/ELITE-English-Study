@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  esbuild: true
+  '@embedded-postgres/windows-x64': true
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/linux-arm64': true
+  '@embedded-postgres/darwin-x64': true
+  '@embedded-postgres/darwin-arm64': true
+  '@parcel/watcher': false
+  '@swc/core': false
+# Fixed versions of indirect packages with a published vulnerability. Remove a line when its parent asks for a newer one itself.
+overrides:
+  effect@3: 3.22.6
+  mysql2@3: 3.27.0

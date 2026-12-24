@@ -1,0 +1,28 @@
+{
+  "name": "@voyage/realtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --packages=external --alias:@voyage/db=../../packages/db/src --alias:@voyage/shared=../../packages/shared/src --outfile=dist/main.js",
+    "start": "node dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@voyage/db": "workspace:*",
+    "@voyage/shared": "workspace:*",
+    "pg": "^8",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "socket.io-client": "4.8.4",
+    "tsx": "^4"
+  }
+}

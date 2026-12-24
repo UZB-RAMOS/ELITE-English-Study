@@ -1,0 +1,33 @@
+{
+  "name": "@voyage/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "postinstall": "prisma generate",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "dev": "tsx scripts/dev-db.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "prisma db seed",
+    "speech": "tsx scripts/speech.ts",
+    "admin": "tsx scripts/create-admin.ts"
+  },
+  "dependencies": {
+    "@voyage/shared": "workspace:*",
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8"
+  },
+  "devDependencies": {
+    "@types/pg": "^8",
+    "embedded-postgres": "18.7.0-beta.19",
+    "prisma": "7.10.1",
+    "tsx": "^4"
+  }
+}

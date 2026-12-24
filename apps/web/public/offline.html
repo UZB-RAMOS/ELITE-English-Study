@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Internet yoʻq</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: light-dark(#f3ede3, #070505);
+        color: light-dark(#161213, #fdf6ea);
+        font:
+          500 18px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 28rem;
+        padding: 24px;
+      }
+      img {
+        width: min(280px, 80vw);
+        height: auto;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      p {
+        color: light-dark(#574a3e, #c9bba7);
+        margin: 8px 0;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      a {
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: #dfb06c;
+        color: #161213;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid light-dark(#774b18, #f6d79f);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/empty/offline.webp" alt="" width="280" height="210" />
+      <h1>Internet yoʻq</h1>
+      <p>Ulanishni tekshirib, sahifani qayta oching. Bugungi kartochkalar saqlangan boʻlishi mumkin.</p>
+      <p lang="ru">Нет интернета. Проверьте соединение и откройте страницу снова.</p>
+      <p lang="en">You are offline. Check the connection and open the page again.</p>
+      <nav>
+        <a href="">Qayta urinish</a>
+        <a href="/practice/flashcards">Kartochkalar</a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/golos-text';
+@import '@fontsource-variable/noto-sans';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/noto-sans-mono';
+@import '@fontsource/tiny5';
+@import '../styles/themes.css';
+
+/* Golos Text and Nunito have no phonetic signs and no good ʻ and ʼ. Two small pieces of Noto Sans lend them (scripts/fonts.py). */
+@font-face {
+  font-family: 'Letters';
+  src: url('../styles/fonts/uzbek.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+02BB-02BC;
+}
+@font-face {
+  font-family: 'Letters';
+  src: url('../styles/fonts/phonetic.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+014B, U+0250-02AF, U+02C8, U+02CC, U+02D0-02D1;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-sun: var(--sun);
+  --color-sun-contrast: var(--sun-contrast);
+  --color-stamp: var(--stamp);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-coin: var(--coin);
+  --color-xp: var(--xp);
+  --color-bolt: var(--bolt);
+  --font-sans: var(--body-font);
+  --font-mono: 'Noto Sans Mono Variable', ui-monospace, monospace;
+  --font-display: var(--display-font);
+  --radius-card: var(--radius);
+  --radius-control: var(--radius-sm);
+  --shadow-card: var(--shadow);
+  --color-tile: var(--tile);
+  --color-on-tile: var(--on-tile);
+  --color-tile-deep: var(--tile-deep);
+}
+/*
+ * Font names live only here. ELITE speaks with one grotesque, Golos Text, in every size. The other looks keep Noto Sans for text
+ * and Nunito for headings. Noto Sans also draws the phonetic letters that the others lack.
+ */
+:root,
+[data-theme='ELITE'] {
+  --body-font: 'Letters', 'Golos Text Variable', 'Noto Sans Variable', system-ui, sans-serif;
+  --display-font: var(--body-font);
+}
+[data-theme='ELITE'] {
+  --font-weight-semibold: 560;
+  --font-weight-bold: 620;
+  --font-weight-extrabold: 650;
+  --tracking-head: -0.03em;
+  --quiet-fill: transparent;
+  --quiet-line: 1.5px solid currentcolor;
+}
+[data-theme='ESKI'],
+[data-theme='PIXEL'],
+[data-theme='NEON'] {
+  --body-font: 'Letters', 'Noto Sans Variable', system-ui, sans-serif;
+  --display-font: 'Letters', 'Nunito Variable', 'Noto Sans Variable', system-ui, sans-serif;
+}
+[data-theme='ESKI'] {
+  --display-font: var(--body-font);
+}
+[data-theme='PIXEL'] {
+  --display-font: 'Tiny5', 'Noto Sans Variable', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans text-base antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display-font);
+    letter-spacing: var(--tracking-head, normal);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  /* Tiles and words fly in from the sides, so nothing may widen the page. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+@layer components {
+  .card {
+    @apply bg-surface border-border rounded-card shadow-card p-4 sm:p-5 lg:p-6;
+    border-width: var(--border-width);
+    border-style: solid;
+  }
+  /* A cell of the bento grid. A poster class next to it turns it into a solid colour, and everything inside follows. */
+  .tile {
+    @apply bg-surface text-text rounded-card relative isolate overflow-clip p-5 sm:p-6 lg:p-7;
+    border: var(--border-width) solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  [class*='poster-'] {
+    --text: var(--on-tile);
+    --text-muted: var(--on-tile);
+    --accent: var(--on-tile);
+    --surface-2: var(--tile-deep);
+    --border: var(--tile-deep);
+    --border-strong: var(--on-tile);
+    --focus-ring: var(--on-tile);
+    color: var(--on-tile);
+    background-color: var(--tile);
+    transition: background-color 700ms ease;
+  }
+  .bento {
+    @apply grid grid-cols-[minmax(0,1fr)] gap-3;
+  }
+  /* The heading of a page, then the two sizes of the landing page. */
+  .page-title {
+    font-size: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+    line-height: 1.02;
+    @apply pt-2 pb-3 font-bold;
+  }
+  /* The first line of the site fills its tile on a phone and a tablet, and half of the tile on a laptop. The tile is as wide as the window minus its edges. */
+  .display-hero {
+    font-size: clamp(2.25rem, 14vw - 0.6rem, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    @apply font-bold;
+  }
+  @media (min-width: 48rem) {
+    .display-hero {
+      font-size: calc(10.5vw - 0.5rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .display-hero {
+      font-size: calc(7.4vw - 0.4rem);
+    }
+  }
+  @media (min-width: 96rem) {
+    .display-hero {
+      font-size: min(9vw - 2.75rem, 6.75rem);
+    }
+  }
+  .display-2 {
+    font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    @apply font-bold;
+  }
+  /* A card with two sides that turns over in space. */
+  .flip {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: perspective(1600px);
+  }
+  .flip[data-open] {
+    transform: perspective(1600px) rotateY(180deg);
+  }
+  .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+  .btn {
+    @apply rounded-control inline-flex min-h-11 items-center justify-center gap-2 px-5 font-semibold transition-transform duration-120 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(var(--press));
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-contrast;
+  }
+  /* One per page: the thing the student came to do. */
+  .btn-sun {
+    @apply bg-sun text-sun-contrast font-bold;
+  }
+  /* The button of a poster tile: the ink of the poster turned around. */
+  .btn-poster {
+    background: var(--on-tile);
+    color: var(--tile);
+  }
+  .btn-secondary {
+    @apply text-text;
+    background: var(--quiet-fill, var(--surface-2));
+    border: var(--quiet-line, 1px solid var(--border-strong));
+  }
+  .field {
+    @apply bg-surface-2 border-border-strong rounded-control min-h-11 w-full border px-3 text-base;
+  }
+  /* The one large field on a poster tile takes the colours of its button. */
+  .field-poster {
+    background: var(--on-tile);
+    color: var(--tile);
+  }
+  .field-poster::placeholder {
+    color: color-mix(in srgb, var(--tile) 75%, var(--on-tile));
+  }
+}
+/* A table of the staff panel in a narrow place: no columns, every row is a sheet with the name of the column above its value. */
+.stack {
+  container-type: inline-size;
+}
+@container (max-width: 40rem) {
+  .stack thead {
+    @apply sr-only;
+  }
+  .stack :is(table, tbody, td) {
+    display: block;
+  }
+  .stack tr[role='row'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    padding: 1rem;
+  }
+  .stack td {
+    max-width: none;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stack td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-family: var(--body-font);
+  }
+  .stack td:is(:first-child, :not([data-label])) {
+    grid-column: 1 / -1;
+  }
+  .stack td:first-child {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold, 600);
+  }
+}
+/*
+ * Arrival, carried over from the author's portfolio. A stage ([data-cue]) never moves; the .enter parts inside it come from their own
+ * side: --x and --y say which one, --order the turn of the stage, --beat the turn inside it. components/motion/cues.tsx starts them.
+ * Without scripts, with less motion and on paper everything simply stands in its place.
+ */
+:root {
+  --beat-time: 70ms;
+  --enter-time: 800ms;
+  --enter-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-motion='full'] .enter {
+    --far: min(16vw, 7rem);
+    transition:
+      transform var(--enter-time) var(--enter-ease),
+      opacity calc(var(--enter-time) * 0.55) ease-out;
+    transition-delay: calc((var(--order, 0) + var(--beat, 0)) * var(--beat-time));
+  }
+  /* Words of a headline. They come far enough to be seen coming, and never so far that they cross each other. */
+  [data-motion='full'] .enter-far {
+    --enter-time: 1000ms;
+    --far: min(24vw, 11rem);
+  }
+  [data-motion='full'] [data-cue]:not([data-in]) .enter {
+    opacity: 0;
+    transform: translate3d(calc(var(--x, 0) * var(--far)), calc(var(--y, 0) * var(--far) * 0.5), 0);
+    /* Shown anyway if the script never arrives. */
+    animation: enter-late 1ms linear 6s forwards;
+  }
+  [data-motion='full'] [data-cue][data-in='now'] .enter {
+    transition: none;
+  }
+  /* The first screen does not wait for the script. */
+  [data-motion='full'] [data-cue-load] .enter {
+    animation: enter-load var(--enter-time) var(--enter-ease) calc(var(--beat, 0) * var(--beat-time)) backwards;
+  }
+}
+@keyframes enter-late {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-load {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--x, 0) * var(--far)), calc(var(--y, 0) * var(--far) * 0.5), 0);
+  }
+}
+/* The fox moves only for readers who did not ask for less motion. */
+.mascot-live {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion='full'] .mascot-live {
+    display: block;
+  }
+  [data-motion='full'] .mascot-still {
+    visibility: hidden;
+  }
+}
+/* Rows of names that slide against each other while the page scrolls; --p goes from 0 to 1. */
+/* A shadow that is longer than its canvas runs out softly instead of stopping at a straight line. */
+@utility model-edge {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+@utility band {
+  width: max-content;
+  transform: translate3d(calc(var(--from, 0%) + (var(--to, 0%) - var(--from, 0%)) * var(--p, 0.4)), 0, 0);
+}
+/* The side menu scrolls on low screens. Its bar would take a fifth of the narrow rail, so it stays out of sight. */
+@utility rail-scroll {
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+@utility animate-name {
+  animation: name 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes name {
+  from {
+    transform: translateX(-1.5rem);
+    opacity: 0;
+  }
+}
+@utility animate-tile {
+  animation: tile 120ms ease-out;
+}
+@keyframes tile {
+  from {
+    transform: scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    /* Zero and not a moment: even a short time on every element holds back sizes and colours for a frame. */
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+[data-motion='reduce'] *,
+[data-motion='reduce'] ::before,
+[data-motion='reduce'] ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

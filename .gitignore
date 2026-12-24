@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.data/
+logs/
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+packages/db/src/generated/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+.claude/
+__pycache__/
+apps/web/public/pyodide/
+next-env.d.ts

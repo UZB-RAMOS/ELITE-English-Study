@@ -1,0 +1,103 @@
+# `docker compose up --build` starts the whole platform on http://localhost:3100.
+# Settings come from .env, which `node scripts/setup-env.mjs` creates with random passwords.
+x-database: &database
+  DATABASE_URL: postgresql://voyage:${POSTGRES_PASSWORD:?run node scripts/setup-env.mjs}@postgres:5432/voyage
+x-site: &site
+  <<: *database
+  SESSION_SECRET: ${SESSION_SECRET:?run node scripts/setup-env.mjs}
+  APP_URL: ${APP_URL:-http://localhost:3100}
+x-storage: &storage
+  STORAGE_DRIVER: s3
+  S3_BUCKET: voyage
+  S3_ENDPOINT: http://minio:9000
+  S3_ACCESS_KEY_ID: voyage
+  S3_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:?run node scripts/setup-env.mjs}
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: voyage
+      POSTGRES_DB: voyage
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run node scripts/setup-env.mjs}
+    volumes: [database:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U voyage -d voyage]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Only short-lived counters live here, so nothing is written to disk.
+    command: [redis-server, --save, '', --appendonly, 'no']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      retries: 20
+
+  # The official MinIO images are no longer public, so this is the free build of Chainguard. The bucket stays private.
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    restart: unless-stopped
+    command: [server, /data]
+    environment:
+      MINIO_ROOT_USER: voyage
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:?run node scripts/setup-env.mjs}
+    volumes: [uploads:/data]
+
+  bucket:
+    build: { context: ., target: tools }
+    environment: *storage
+    working_dir: /app/apps/web
+    command: [node, scripts/create-bucket.ts]
+    depends_on:
+      minio: { condition: service_started }
+
+  migrate:
+    build: { context: ., target: tools }
+    environment: *database
+    working_dir: /app/packages/db
+    command: [node, node_modules/prisma/build/index.js, migrate, deploy]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Fictional demo data, only on request: docker compose --profile demo run --rm seed
+  seed:
+    profiles: [demo]
+    build: { context: ., target: tools }
+    environment: *database
+    working_dir: /app/packages/db
+    command: [node, node_modules/tsx/dist/cli.mjs, prisma/seed.ts]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build: { context: ., target: web, args: { APP_URL: '${APP_URL:-http://localhost:3100}' } }
+    restart: unless-stopped
+    ports: ['3100:3100']
+    env_file: .env
+    environment:
+      <<: [*site, *storage]
+      REDIS_URL: redis://redis:6379
+      REALTIME_URL: ${REALTIME_URL:-http://localhost:4100}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      bucket: { condition: service_completed_successfully }
+
+  realtime:
+    build: { context: ., target: realtime, args: { APP_URL: '${APP_URL:-http://localhost:3100}' } }
+    restart: unless-stopped
+    ports: ['4100:4100']
+    environment:
+      <<: *site
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      REALTIME_PORT: 4100
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  database:
+  uploads:
