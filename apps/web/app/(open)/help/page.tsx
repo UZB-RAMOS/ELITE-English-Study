@@ -30,7 +30,7 @@ export default async function HelpPage() {
           <h1 className="page-title">{landing('help')}</h1>
           <p className="text-muted">{t('intro')}</p>
         </div>
-        <Mascot pose="thinking" className="size-28" />
+        <Mascot pose="thinking" first className="size-28" />
       </div>
       <JsonLd
         data={[

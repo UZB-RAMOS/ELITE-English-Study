@@ -1,5 +1,6 @@
 import type { News, Opening, Order, SceneName } from './remote';
 import type { Stage } from './runtime';
+import { drawsInSoftware } from './software';
 
 const tell = (news: News) => self.postMessage(news);
 const stages = new Map<number, Promise<Stage>>();
@@ -9,7 +10,7 @@ const open = async (id: number, scene: SceneName, canvas: OffscreenCanvas, { den
   const fail = () => tell({ id, type: 'failed' });
   // Without a graphics card the processor would draw every frame. The page shows a picture then, and the library is never loaded.
   const context = canvas.getContext('webgl2', { antialias: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
-  if (!context) throw new Error('No graphics card');
+  if (!context || drawsInSoftware(context)) throw new Error('No graphics card');
   canvas.addEventListener('webglcontextlost', fail);
   const options = { ...opening, density, onSlow: fail };
   if (scene === 'book') return (await import('./book')).openBook(canvas, options);

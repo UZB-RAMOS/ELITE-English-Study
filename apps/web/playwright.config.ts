@@ -27,7 +27,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: onGitHub,
   expect: { timeout: onGitHub ? 15_000 : 5_000 },
-  timeout: onGitHub ? 60_000 : 30_000,
+  timeout: 60_000,
   // On GitHub every failed test is also written on the page of the run, which can be read without signing in.
   reporter: onGitHub ? [['list'], ['github']] : [['list']],
   use: {

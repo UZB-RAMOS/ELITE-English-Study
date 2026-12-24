@@ -1,11 +1,17 @@
 import type { Page } from '@playwright/test';
 import { BRAND } from '@voyage/shared';
+import { SOFTWARE } from '../components/three/software';
 import { expect, fitsWidth, signIn, test, uz, watchConsole } from './helpers';
 
 const text = uz.landing;
 // Models need a graphics card. Without one the site shows pictures.
 test.use({ launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist'] } });
-const hasCard = () => Boolean(document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }));
+const hasCard = (page: Page) =>
+  page.evaluate((software) => {
+    const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    const info = context?.getExtension('WEBGL_debug_renderer_info');
+    return Boolean(context && info && !new RegExp(software, 'i').test(String(context.getParameter(info.UNMASKED_RENDERER_WEBGL))));
+  }, SOFTWARE.source);
 /** Whether the 3D library was asked for, by the page or by its worker. */
 const watchLibrary = (page: Page) => {
   const scripts: Promise<string>[] = [];
@@ -21,7 +27,7 @@ test('the landing page moves, and every tile of it can be tried', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   // The model arrives by itself after the page, and only for the tiles near the window.
-  const card = await page.evaluate(hasCard);
+  const card = await hasCard(page);
   await expect(page.locator('[data-model]').first()).toHaveAttribute('data-model', card ? 'live' : 'picture', { timeout: 20_000 });
   expect(await library()).toBe(card);
   // The picture was there first and leaves as soon as the model covers it.
@@ -65,7 +71,7 @@ test('the school emblem closes the landing page', async ({ page }) => {
   await page.goto('/');
   const emblem = page.getByRole('contentinfo').getByRole('img', { name: text.emblem });
   await emblem.scrollIntoViewIfNeeded();
-  const card = await page.evaluate(hasCard);
+  const card = await hasCard(page);
   await expect(emblem.locator('[data-model]')).toHaveAttribute('data-model', card ? 'live' : 'picture', { timeout: 20_000 });
   await expect(page.getByRole('banner').getByRole('link', { name: BRAND.name })).toBeVisible();
   expect(problems).toEqual([]);
@@ -87,6 +93,7 @@ test('a picture stands in while a model is late', async ({ page }) => {
 
 for (const [device, args] of [
   ['without a graphics card', ['--disable-gpu']],
+  ['that draws in software', ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']],
   ['with an old browser', []],
 ] as const)
   test(`a device ${device} gets pictures and never loads the 3D library`, async ({ playwright }) => {
