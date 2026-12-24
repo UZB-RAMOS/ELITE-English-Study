@@ -58,7 +58,8 @@ Run on the development computer (Windows 11, Node 26) on 2026-12-24, after the p
 
 ## 6. Known gaps and next steps
 
-- **Not verified:** Docker Compose (no Docker on this computer), GitHub CI, real Telegram, language model, S3 storage, Redis, real phones and tablets (only emulated sizes).
+- **Verified only on GitHub** (no Docker or Redis on this computer): `docker compose up --build` starts and both services answer; the Redis rate limits pass their test.
+- **Not verified:** the demo profile of Docker Compose, uploads to S3 storage, real Telegram, a real language model, real phones and tablets (only emulated sizes).
 - The realtime service keeps matches in memory: one instance only.
 - Before a launch: a real payment provider, a real virus scanner, a speaker for the audio, real pictures, the school's legal texts and a lawyer's review.
 - Speech scoring is a mock. A teacher's grade is always the real one.

@@ -59,7 +59,7 @@ All people and prices in the demo data are fictional and marked SAMPLE. The pass
 node scripts/setup-env.mjs; docker compose up --build
 ```
 
-Starts PostgreSQL, Redis, MinIO, the site and the realtime service. Demo data: `docker compose --profile demo run --rm seed`. **Not verified:** the development computer has no Docker, so this file was written but never started.
+Starts PostgreSQL, Redis, MinIO, the site and the realtime service. Demo data: `docker compose --profile demo run --rm seed`. The GitHub checks build and start it on every push and ask both services for their health. The demo profile was never run: the development computer has no Docker.
 
 ## Commands
 

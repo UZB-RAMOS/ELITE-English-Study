@@ -19,7 +19,8 @@ export default defineConfig({
   outputDir: './test-results',
   workers: 2,
   forbidOnly: Boolean(process.env.CI),
-  reporter: [['list']],
+  // On GitHub every failed test is also written on the page of the run, which can be read without signing in.
+  reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   use: {
     launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
     baseURL: 'http://localhost:3100',
