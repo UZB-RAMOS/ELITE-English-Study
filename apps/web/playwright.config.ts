@@ -13,16 +13,27 @@ const telegram = {
 };
 const env = { DATABASE_URL: url.href, LLM_PROVIDER: 'mock', ...telegram };
 
+/**
+ * The computers of GitHub have no graphics card. Told so, Chrome draws without one at once; otherwise it looks for a card first, and for some
+ * seconds the page gets no frame at all. They are also slower, so an answer may take longer there.
+ */
+const onGitHub = Boolean(process.env.CI);
+
 /** Uses the Chrome that is already installed. Expects production builds of both services (`pnpm build`). The test database is recreated on every run. */
 export default defineConfig({
   testDir: './e2e',
   outputDir: './test-results',
   workers: 2,
-  forbidOnly: Boolean(process.env.CI),
+  fullyParallel: true,
+  forbidOnly: onGitHub,
+  expect: { timeout: onGitHub ? 15_000 : 5_000 },
+  timeout: onGitHub ? 60_000 : 30_000,
   // On GitHub every failed test is also written on the page of the run, which can be read without signing in.
-  reporter: process.env.CI ? [['list'], ['github']] : [['list']],
+  reporter: onGitHub ? [['list'], ['github']] : [['list']],
   use: {
-    launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
+    launchOptions: {
+      args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', ...(onGitHub ? ['--disable-gpu', '--disable-software-rasterizer'] : [])],
+    },
     baseURL: 'http://localhost:3100',
     channel: 'chrome',
     locale: 'uz-UZ',
