@@ -8,6 +8,6 @@ export const BRAND = {
   tutor: 'English Tutor',
   /** Telegram username of the school, without the @. Every “write to us” button leads there. */
   telegram: 'Elite_language_centre',
-  /** New student IDs start with it: EL1001, EL1002 and so on. */
-  loginPrefix: 'EL',
+  /** The logins offered for new accounts: EL1001 for a student, ustoz1 for a teacher. */
+  loginPrefix: { STUDENT: 'EL', PARENT: 'oila', TEACHER: 'ustoz', BRANCH_ADMIN: 'admin', SUPER_ADMIN: 'rahbar' },
 } as const;

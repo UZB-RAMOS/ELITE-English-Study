@@ -92,6 +92,11 @@ it('new students get the next free ID; a phone number belongs to one person', as
   expect(Number(next.slice(2))).toBe(Number(login.slice(2)) + 1);
   expect(await checkUsers(db, manager, [{ ...draft, login: next }])).toEqual(['PHONE_TAKEN']);
   await expect(createUsers(db, manager, [{ ...draft, login: next }])).rejects.toMatchObject({ code: 'ALREADY_DONE' });
+  // Every role has logins of its own.
+  const teacher = await nextLogin(db, 'TEACHER');
+  expect(teacher).toMatch(/^ustoz\d+$/);
+  await createUsers(db, manager, [{ ...draft, login: teacher, role: 'TEACHER', phone: null }]);
+  expect(await nextLogin(db, 'TEACHER')).toBe(`ustoz${Number(teacher.slice(5)) + 1}`);
 });
 
 describe('timetable', () => {

@@ -21,7 +21,7 @@ export const PASSWORD = 'voyage-demo-2026';
 
 export const signIn = async (page: Page, login: string, home = 'dashboard') => {
   await page.goto('/login');
-  await page.getByLabel('Oʻquvchi ID yoki telefon raqami').fill(login);
+  await page.getByLabel(uz.login.login).fill(login);
   await page.getByLabel('Parol', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Kirish', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/${home}$`));

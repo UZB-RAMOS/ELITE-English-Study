@@ -55,7 +55,7 @@ export default async function AdminHome() {
   const percent = (value: number | null) => (value === null ? '—' : `${value}%`);
   const quick: [href: string, label: string][] = wide
     ? [
-        ['/admin/desk', t('desk.new')],
+        ['/admin/users?new=1', t('newAccount')],
         ['/admin/debts', t('desk.take')],
         ['/admin/broadcast', t('broadcastSend')],
       ]

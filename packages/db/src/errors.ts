@@ -20,6 +20,7 @@ export type DomainCode =
   | 'WORD_LIMIT'
   | 'CONSENT_NEEDED'
   | 'NAME_TAKEN'
+  | 'LOGIN_TAKEN'
   | 'TEAM_TOO_SMALL'
   | 'TOO_LATE'
   | 'TOPIC_NEEDED'

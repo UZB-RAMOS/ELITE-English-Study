@@ -1,8 +1,10 @@
 'use client';
 import type { RowProblem } from '@voyage/db';
+import { temporaryPassword } from '@voyage/shared';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type FormEvent } from 'react';
+import { PasswordField } from '@/components/admin/password-field';
 import { FormError } from '@/components/ui/form-error';
 import { callApi } from '@/lib/client-api';
 import { useRequest } from '@/lib/use-request';
@@ -11,23 +13,40 @@ interface Account {
   login: string;
   password: string;
 }
-/** Temporary passwords are shown once and never stored in readable form. */
+/** Passwords are shown once and never stored in readable form. */
 export function Passwords({ accounts }: { accounts: Account[] }) {
   const t = useTranslations('admin');
+  const list = useRef<HTMLUListElement>(null);
+  const [copied, setCopied] = useState('');
   const csv = `login,password\r\n${accounts.map((item) => `${item.login},${item.password}`).join('\r\n')}`;
+  const text = accounts.map((item) => t('slip', { ...item, site: location.origin })).join('\n\n');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(text);
+    } catch {
+      // Without https the browser gives no clipboard: the lines are marked instead, ready for Ctrl+C.
+      getSelection()?.selectAllChildren(list.current!);
+    }
+  };
   return (
-    <div role="status" className="border-success rounded-control space-y-2 border-2 p-3">
+    <div role="status" className="border-success rounded-control space-y-3 border-2 p-3">
       <p className="font-semibold">{t('passwordsOnce')}</p>
-      <ul className="max-h-60 overflow-y-auto font-mono text-sm">
+      <ul ref={list} className={`max-h-60 overflow-y-auto font-mono break-all ${accounts.length > 1 ? 'text-sm' : 'text-xl font-semibold'}`}>
         {accounts.map((item) => (
           <li key={item.login}>
             {item.login}: {item.password}
           </li>
         ))}
       </ul>
-      <a download="passwords.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`} className="btn btn-secondary">
-        {t('download')}
-      </a>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={copy} className="btn btn-primary">
+          {copied === text ? t('copied') : t('copy')}
+        </button>
+        <a download="passwords.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`} className="btn btn-secondary">
+          {t('download')}
+        </a>
+      </div>
     </div>
   );
 }
@@ -160,33 +179,54 @@ export function NewUsers({ branches, groups, roles }: { branches: Choice[]; grou
   );
 }
 
-export function ResetPassword({ userId, login }: { userId: string; login: string }) {
+/** A new login and password for somebody who has an account already. */
+export function GiveAccess({ userId, login: first, password: ready }: { userId: string; login: string; password: string }) {
   const t = useTranslations('admin');
-  const { result, run } = useRequest<{ password: string }>();
+  const router = useRouter();
+  const { pending, result, run } = useRequest<Account>();
+  const [login, setLogin] = useState(first);
+  const [password, setPassword] = useState(ready);
   const [asked, setAsked] = useState(false);
-  const reset = () => {
+  const send = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!asked) return setAsked(true);
     setAsked(false);
-    void run(() => callApi<{ password: string }>(`/api/admin/users/${userId}/password`, {}));
+    const answer = await run(() => callApi<Account>(`/api/admin/users/${userId}/password`, { login: login.trim(), password }));
+    if (!answer.ok) return;
+    setPassword(temporaryPassword());
+    router.refresh();
   };
   return (
-    <div className="space-y-3">
+    <form onSubmit={send} className="space-y-3">
       <p className="text-muted text-sm">{t('resetText')}</p>
+      <label className="grid gap-1 text-sm font-medium">
+        <span>{t('field.login')}</span>
+        <input
+          name="login"
+          required
+          minLength={3}
+          maxLength={40}
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={login}
+          onChange={(event) => setLogin(event.target.value)}
+          className="field font-mono"
+        />
+      </label>
+      <PasswordField value={password} onChange={setPassword} />
       <FormError result={result} />
-      {result?.ok && <Passwords accounts={[{ login, password: result.data.password }]} />}
-      {asked ? (
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn btn-primary" onClick={reset}>
-            {t('resetConfirm')}
-          </button>
+      {result?.ok && <Passwords accounts={[result.data]} />}
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" className={`btn ${asked ? 'btn-primary' : 'btn-secondary'}`} disabled={pending}>
+          {asked ? t('resetConfirm') : t('resetSave')}
+        </button>
+        {asked && (
           <button type="button" className="btn btn-secondary" onClick={() => setAsked(false)}>
             {t('keepOld')}
           </button>
-        </div>
-      ) : (
-        <button type="button" className="btn btn-secondary" onClick={() => setAsked(true)}>
-          {t('reset')}
-        </button>
-      )}
-    </div>
+        )}
+      </div>
+    </form>
   );
 }

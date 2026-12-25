@@ -1,7 +1,7 @@
 /** Creates the first administrator of a new installation: ADMIN_LOGIN=director pnpm --filter @voyage/db admin. Later ones are added in the staff panel. */
-import { searchKey } from '@voyage/shared';
+import { searchKey, temporaryPassword } from '@voyage/shared';
 import { hash } from '@node-rs/argon2';
-import { createDb, temporaryPassword } from '../src';
+import { createDb } from '../src';
 
 const login = process.env.ADMIN_LOGIN?.trim() ?? '';
 if (!/^[\w.-]{3,40}$/.test(login)) throw new Error('Set ADMIN_LOGIN: 3 to 40 Latin letters, digits, dots or dashes');

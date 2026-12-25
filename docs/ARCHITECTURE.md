@@ -78,13 +78,13 @@ The other designs set text in Noto Sans; headings are Nunito in NEON and Tiny5 i
 
 Two windows with different jobs, both filled only with numbers from the database:
 
-| Window                              | Address       | For whom                                                                                              | What it is for                                                                                                                               |
-| ----------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Admin panel                         | `/admin`      | Super administrator (whole school), branch administrator (own branch), teacher (own groups, no money) | Waiting work, income, active students, lessons of today, debts, attendance by group, new students, last actions                              |
-| Front desk (“Administrator oynasi”) | `/admin/desk` | Super and branch administrators; a branch administrator lands here after signing in                   | Find a student by name, ID or phone; card with the debt, timetable, payments and receipts; take a payment; open an account; reset a password |
+| Window                              | Address       | For whom                                                                                              | What it is for                                                                                                                                               |
+| ----------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Admin panel                         | `/admin`      | Super administrator (whole school), branch administrator (own branch), teacher (own groups, no money) | Waiting work, income, active students, lessons of today, debts, attendance by group, new students, last actions                                              |
+| Front desk (“Administrator oynasi”) | `/admin/desk` | Super and branch administrators; a branch administrator lands here after signing in                   | Find a student by name, login or phone; card with the debt, timetable, payments and receipts; take a payment; open an account; give a new login and password |
 
 - `lib/admin/menu.ts` is the only list of screens and roles. The side menu, the phone menu and the numbers of waiting work come from it. Each page checks the role again with `requireUser`, and each API address with `roles`.
-- `packages/db/src/office.ts` holds the money and timetable rules: debts, reminders (one a day for a student, with the same key as the automatic ones), income by month, the next free ID and moving a lesson (the group and the teacher must be free, marked lessons stay).
+- `packages/db/src/office.ts` holds the money and timetable rules: debts, reminders (one a day for a student, with the same key as the automatic ones), income by month, the next free login of each role and moving a lesson (the group and the teacher must be free, marked lessons stay).
 - `TableCard` draws a table as a list of sheets when its place is narrower than 40rem. `ColumnChart` shows one measure, is read with the pointer or the arrow keys, and never has two scales.
 
 ## Languages

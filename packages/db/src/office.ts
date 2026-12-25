@@ -3,6 +3,7 @@ import { groupScope, type Staff } from './access';
 import { audit } from './audit';
 import type { Db, Tx } from './client';
 import { DomainError } from './errors';
+import type { Role } from './generated/prisma/enums';
 import { notify } from './notifications';
 import { owed } from './payments';
 
@@ -113,13 +114,14 @@ export const getGroupAttendance = async (db: Db, staff: Staff, since: Date) => {
   });
 };
 
-const FIRST_ID = 1001;
-/** ASSUMPTION: the school has not named a rule for student IDs, so new ones are the prefix of the brand and the next free number. */
-export const nextLogin = async (db: Db): Promise<string> => {
-  const prefix = searchKey(BRAND.loginPrefix);
+/** Students have a number of four digits from the start; there are never that many of the others. */
+const FIRST = { STUDENT: 1001, PARENT: 1, TEACHER: 1, BRANCH_ADMIN: 1, SUPER_ADMIN: 1 } as const satisfies Record<Role, number>;
+/** ASSUMPTION: the school has not named a rule for logins, so new ones are the prefix of the role and the next free number. */
+export const nextLogin = async (db: Db, role: Role = 'STUDENT'): Promise<string> => {
+  const prefix = searchKey(BRAND.loginPrefix[role]);
   const [row] = await db.$queryRaw<{ last: number | null }[]>`
     SELECT max(substr("loginKey", ${prefix.length + 1}::int)::int) AS "last" FROM "User" WHERE "loginKey" ~ ${`^${prefix}[0-9]{1,8}$`}`;
-  return `${BRAND.loginPrefix}${Math.max(FIRST_ID, (row?.last ?? 0) + 1)}`;
+  return `${BRAND.loginPrefix[role]}${Math.max(FIRST[role], (row?.last ?? 0) + 1)}`;
 };
 
 /** Moves a lesson that has not been marked yet. The group and its teacher must be free, and everybody in the group is told. */

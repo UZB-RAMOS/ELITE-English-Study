@@ -1,10 +1,10 @@
 import { getDebtors, getIncome, groupScope, nextLogin } from '@voyage/db';
-import { formatMoney, searchKey } from '@voyage/shared';
+import { formatMoney, searchKey, temporaryPassword } from '@voyage/shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { DeskSearch } from '@/components/admin/desk-search';
-import { NewStudent } from '@/components/admin/new-student';
+import { NewAccount } from '@/components/admin/new-account';
 import { findStudent, StudentDesk } from '@/components/admin/student-desk';
 import { DebtorList, LessonList, TileHead } from '@/components/admin/tiles';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
@@ -43,13 +43,14 @@ const findPeople = (staff: SessionUser, text: string) => {
 export default async function DeskPage({ searchParams }: PageProps<'/admin/desk'>) {
   const [staff, query, t, locale] = [await requireUser(...ADMINS), await searchParams, await getTranslations('admin'), await getLocale()];
   const text = typeof query.q === 'string' ? query.q.trim().slice(0, 60) : '';
-  const [found, asked, lessons, debtors, income, login, branches, groups] = await Promise.all([
+  const [found, asked, lessons, debtors, income, logins, branches, groups] = await Promise.all([
     text ? findPeople(staff, text) : null,
     typeof query.student === 'string' ? findStudent(staff, query.student) : null,
     lessonsToday(staff),
     getDebtors(db(), staff),
     getIncome(db(), staff, 1),
-    nextLogin(db()),
+    // The people who come to the reception. Staff get their accounts on the page of the users.
+    Promise.all((['STUDENT', 'PARENT'] as const).map(async (role) => ({ role, login: await nextLogin(db(), role) }))),
     db().branch.findMany({
       where: staff.role === 'SUPER_ADMIN' ? {} : { id: staff.branchId ?? '-' },
       orderBy: { name: 'asc' },
@@ -74,7 +75,7 @@ export default async function DeskPage({ searchParams }: PageProps<'/admin/desk'
           </div>
           {(person || text) && (
             <Link href="/admin/desk" className="btn btn-secondary">
-              {t('desk.new')}
+              {t('newAccount')}
             </Link>
           )}
         </div>
@@ -112,9 +113,10 @@ export default async function DeskPage({ searchParams }: PageProps<'/admin/desk'
       {person && <StudentDesk key={person.id} person={person} />}
       {!person && !found && (
         <section className="tile space-y-4 md:col-span-6 xl:col-span-8">
-          <TileHead title={t('desk.new')} text={t('desk.newText')} />
-          <NewStudent
-            login={login}
+          <TileHead title={t('newAccount')} text={t('desk.newText')} />
+          <NewAccount
+            logins={logins}
+            password={temporaryPassword()}
             branches={branches.map((item) => ({ id: item.id, label: item.name }))}
             groups={groups.map((item) => ({
               id: item.id,

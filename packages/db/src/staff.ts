@@ -1,5 +1,4 @@
-import { randomInt } from 'node:crypto';
-import { dayKey, publicNameOf, searchKey, TITLES, weekdayIndex, type EconomyConfig } from '@voyage/shared';
+import { dayKey, publicNameOf, searchKey, temporaryPassword, TITLES, weekdayIndex, type EconomyConfig } from '@voyage/shared';
 import { hash } from '@node-rs/argon2';
 import { groupScope, type Staff } from './access';
 import { audit } from './audit';
@@ -8,10 +7,6 @@ import { DomainError } from './errors';
 import type { Currency, Role } from './generated/prisma/enums';
 import { getBalances, lockUser, postLedger } from './ledger';
 import { notify } from './notifications';
-
-const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
-/** Shown to the staff member once; the student must replace it at the first sign-in. */
-export const temporaryPassword = () => Array.from({ length: 10 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
 
 const RANK: Record<Role, number> = { STUDENT: 0, PARENT: 0, TEACHER: 1, BRANCH_ADMIN: 2, SUPER_ADMIN: 3 };
 /** Admins manage everybody, branch admins only lower roles inside their own branch. */
@@ -30,8 +25,17 @@ export interface NewUser {
   branchId: string | null;
   groupId?: string | null;
   phone?: string | null;
+  /** Written by the member of staff; without it one is made up. */
+  password?: string;
+  /** A new parent sees the results of this student at once. */
+  childLogin?: string | null;
 }
-export type RowProblem = 'LOGIN_TAKEN' | 'LOGIN_REPEATED' | 'PHONE_TAKEN' | 'GROUP_UNKNOWN' | 'NOT_ALLOWED';
+export type RowProblem = 'LOGIN_TAKEN' | 'LOGIN_REPEATED' | 'PHONE_TAKEN' | 'GROUP_UNKNOWN' | 'CHILD_UNKNOWN' | 'NOT_ALLOWED';
+const childScope = (staff: Staff, user: NewUser) => ({
+  loginKey: searchKey(user.childLogin ?? ''),
+  role: 'STUDENT' as const,
+  ...(staff.role !== 'SUPER_ADMIN' && { branchId: staff.branchId ?? '-' }),
+});
 /** The dry run of an import: what is wrong with each row, before anything is written. */
 export const checkUsers = async (db: Db, staff: Staff, input: NewUser[]): Promise<(RowProblem | null)[]> => {
   const keys = input.map((user) => searchKey(user.login));
@@ -40,11 +44,14 @@ export const checkUsers = async (db: Db, staff: Staff, input: NewUser[]): Promis
   const known = new Set((await db.user.findMany({ where: { phone: { in: phones } }, select: { phone: true } })).map((row) => row.phone));
   const wanted = input.flatMap((user) => user.groupId ?? []);
   const groups = new Set((await db.group.findMany({ where: { id: { in: wanted }, ...groupScope(staff) }, select: { id: true } })).map((row) => row.id));
+  const orphans = new Set<NewUser>();
+  for (const user of input) if (user.childLogin && (user.role !== 'PARENT' || !(await db.user.count({ where: childScope(staff, user) })))) orphans.add(user);
   return input.map((user, index) => {
     if (taken.has(keys[index]!)) return 'LOGIN_TAKEN';
     if (keys.indexOf(keys[index]!) !== index) return 'LOGIN_REPEATED';
     if (user.phone && (known.has(user.phone) || phones.indexOf(user.phone) !== phones.lastIndexOf(user.phone))) return 'PHONE_TAKEN';
     if (user.groupId && !groups.has(user.groupId)) return 'GROUP_UNKNOWN';
+    if (orphans.has(user)) return 'CHILD_UNKNOWN';
     try {
       assertManages(staff, user);
       return null;
@@ -57,16 +64,18 @@ export const createUsers = async (db: Db, staff: Staff, input: NewUser[]) => {
   const prepared = await Promise.all(
     input.map(async (user) => {
       assertManages(staff, user);
-      const password = temporaryPassword();
+      const password = user.password ?? temporaryPassword();
       return { ...user, password, passwordHash: await hash(password) };
     }),
   );
   return db.$transaction(async (tx) => {
     const created: { login: string; password: string }[] = [];
-    for (const { groupId, password, ...user } of prepared) {
+    for (const { groupId, password, childLogin, ...user } of prepared) {
       const loginKey = searchKey(user.login);
       if (await tx.user.count({ where: { OR: [{ loginKey }, ...(user.phone ? [{ phone: user.phone }] : [])] } })) throw new DomainError('ALREADY_DONE');
       if (groupId && !(await tx.group.count({ where: { id: groupId, ...groupScope(staff) } }))) throw new DomainError('NOT_ALLOWED');
+      const child = childLogin ? await tx.user.findFirst({ where: childScope(staff, { ...user, childLogin }), select: { id: true } }) : null;
+      if (childLogin && (!child || user.role !== 'PARENT')) throw new DomainError('NOT_ALLOWED');
       const row = await tx.user.create({
         data: {
           ...user,
@@ -78,12 +87,13 @@ export const createUsers = async (db: Db, staff: Staff, input: NewUser[]) => {
           ...(groupId && { enrollments: { create: { groupId } } }),
         },
       });
+      if (child) await tx.parentLink.create({ data: { parentId: row.id, childId: child.id } });
       await audit(tx, {
         actorId: staff.id,
         action: 'CREATE',
         targetType: 'User',
         targetId: row.id,
-        after: { login: user.login, role: user.role, branchId: user.branchId, groupId: groupId ?? null },
+        after: { login: user.login, role: user.role, branchId: user.branchId, groupId: groupId ?? null, ...(child && { childId: child.id }) },
       });
       created.push({ login: user.login, password });
     }
@@ -94,24 +104,26 @@ export const createUsers = async (db: Db, staff: Staff, input: NewUser[]) => {
 const findManaged = async (tx: Db | Tx, staff: Staff, userId: string) => {
   const user = await tx.user.findUnique({
     where: { id: userId },
-    select: { id: true, role: true, branchId: true, surname: true, name: true, phone: true, active: true, nameMode: true, nickname: true },
+    select: { id: true, login: true, role: true, branchId: true, surname: true, name: true, phone: true, active: true, nameMode: true, nickname: true },
   });
   if (!user) throw new DomainError('NOT_FOUND');
   assertManages(staff, user);
   return user;
 };
 
-/** Old sessions end at once, so a lost account is safe as soon as staff press the button. */
-export const resetPassword = async (db: Db, staff: Staff, userId: string): Promise<string> => {
-  await findManaged(db, staff, userId);
-  const password = temporaryPassword();
-  const passwordHash = await hash(password);
+/** A new password, and a new login if one is given. Old sessions end at once, so a lost account is safe as soon as staff press the button. */
+export const giveAccess = async (db: Db, staff: Staff, userId: string, given: { login?: string; password?: string } = {}) => {
+  const before = await findManaged(db, staff, userId);
+  const { login = before.login, password = temporaryPassword() } = given;
+  const [loginKey, passwordHash] = [searchKey(login), await hash(password)];
   await db.$transaction(async (tx) => {
-    await tx.user.update({ where: { id: userId }, data: { passwordHash, mustChangePassword: true } });
+    if (await tx.user.count({ where: { loginKey, id: { not: userId } } })) throw new DomainError('LOGIN_TAKEN');
+    await tx.user.update({ where: { id: userId }, data: { login, loginKey, passwordHash, mustChangePassword: true } });
     await tx.session.deleteMany({ where: { userId } });
-    await audit(tx, { actorId: staff.id, action: 'RESET_PASSWORD', targetType: 'User', targetId: userId });
+    const renamed = login !== before.login && { before: { login: before.login }, after: { login } };
+    await audit(tx, { actorId: staff.id, action: 'RESET_PASSWORD', targetType: 'User', targetId: userId, ...renamed });
   });
-  return password;
+  return { login, password };
 };
 
 export interface UserChanges {

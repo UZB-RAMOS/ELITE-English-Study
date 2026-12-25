@@ -1,4 +1,4 @@
-import { expect, person, signIn, test, uz, watchConsole } from './helpers';
+import { call, expect, person, signIn, test, uz, watchConsole } from './helpers';
 
 const PAGES = [
   '',
@@ -60,6 +60,117 @@ test('accounts are checked first; a new student gets a temporary password and mu
   await student.getByRole('button', { name: uz.settings.passwordSave }).click();
   await expect(student.getByRole('button', { name: uz.welcome.start })).toBeVisible();
   expect(problems).toEqual([]);
+});
+
+const NEW_PEOPLE = [
+  { role: 'STUDENT', home: '/welcome' },
+  { role: 'PARENT', home: '/family' },
+  { role: 'TEACHER', home: '/admin' },
+  { role: 'BRANCH_ADMIN', home: '/admin/desk' },
+] as const;
+for (const { role, home } of NEW_PEOPLE)
+  test(`an administrator gives a login and a password: ${role}`, async ({ page, browser }) => {
+    const problems = watchConsole(page);
+    await signIn(page, 'admin', 'admin');
+    await page.getByRole('link', { name: uz.admin.newAccount }).click();
+    await expect(page).toHaveURL(/\/admin\/users\?new=1$/);
+    const form = page.locator('main form').filter({ has: page.getByRole('button', { name: uz.admin.desk.open }) });
+    await form.getByRole('button', { name: uz.admin.option[role], exact: true }).click();
+    await form.getByLabel(uz.admin.field.surname).fill('Sinovov');
+    await form.getByLabel(uz.admin.field.firstName, { exact: true }).fill('Hisob');
+    // The offered login is replaced with an own one, and so is the password.
+    const field = form.getByLabel(uz.admin.field.login, { exact: true });
+    expect(await field.inputValue()).toMatch(/^[a-z]+\d+$/i);
+    const login = `${role.toLowerCase()}.${Date.now()}`;
+    await field.fill('student01');
+    await form.getByLabel(uz.admin.field.password, { exact: true }).fill('qisqa');
+    if (role === 'PARENT') await form.getByLabel(new RegExp(`^${uz.admin.childLogin}`)).fill('student01');
+    const open = form.getByRole('button', { name: uz.admin.desk.open });
+    await open.click();
+    await expect(form.getByRole('status')).toHaveCount(0);
+    await form.getByLabel(uz.admin.field.password, { exact: true }).fill('birinchi-parol-7');
+    await open.click();
+    await expect(form.getByText(uz.admin.rowProblem.LOGIN_TAKEN)).toBeVisible();
+    await field.fill(login);
+    await open.click();
+    await expect(form.getByRole('listitem')).toHaveText(`${login}: birinchi-parol-7`);
+
+    const guest = await (await browser.newContext()).newPage();
+    await guest.goto('/login');
+    const choice = guest.getByRole('button', { name: uz.login.role[role], exact: true });
+    await expect(async () => {
+      await choice.click();
+      await expect(guest.getByText(uz.login.opens[role])).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+    await guest.getByLabel(uz.login.login).fill(login);
+    await guest.getByLabel(uz.login.password, { exact: true }).fill('birinchi-parol-7');
+    await guest.getByRole('button', { name: uz.login.submit, exact: true }).click();
+    await expect(guest.getByText(uz.settings.passwordForced)).toBeVisible();
+    // The handed-out password is known to two people, so it cannot stay.
+    const change = async (next: string) => {
+      await guest.getByLabel(uz.settings.passwordCurrent).fill('birinchi-parol-7');
+      await guest.getByLabel(uz.settings.passwordNext, { exact: true }).fill(next);
+      await guest.getByLabel(uz.settings.passwordRepeat).fill(next);
+      await guest.getByRole('button', { name: uz.settings.passwordSave }).click();
+    };
+    await change('birinchi-parol-7');
+    await expect(guest.getByText(uz.errors.SAME_PASSWORD)).toBeVisible();
+    await change('ikkinchi-parol-8');
+    await expect(guest.getByText(uz.settings.passwordForced)).toHaveCount(0);
+    await expect(guest).toHaveURL(new RegExp(`${home}$`));
+    if (role === 'PARENT') await expect(guest.getByText(uz.report.homework)).toBeVisible();
+    expect(problems).toEqual([]);
+  });
+
+test('a lost account gets a new login and password; a branch administrator cannot make an equal', async ({ page, browser }) => {
+  await signIn(page, 'manager', 'admin/desk');
+  await page.goto('/admin/users');
+  await page.getByText(uz.admin.newAccount, { exact: true }).click();
+  await expect(page.getByRole('button', { name: uz.admin.option.TEACHER, exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: uz.admin.option.BRANCH_ADMIN, exact: true })).toHaveCount(0);
+  const { data } = await call(page, 'POST', '/api/admin/users', {
+    users: [{ login: `x${Date.now()}`, surname: 'A', name: 'B', role: 'BRANCH_ADMIN', branchId: null, groupId: null }],
+    dryRun: false,
+  });
+  expect(data).toEqual({ problems: ['NOT_ALLOWED'], accounts: [] });
+
+  // A student of this test only: the demo students are busy in other tests.
+  const lost = `eski.${Date.now()}`;
+  await page.goto('/admin/desk');
+  const desk = page.locator('main form').filter({ has: page.getByRole('button', { name: uz.admin.desk.open }) });
+  await desk.getByLabel(uz.admin.field.surname).fill('Sinovov');
+  await desk.getByLabel(uz.admin.field.firstName, { exact: true }).fill('Eski');
+  await desk.getByLabel(uz.admin.field.login, { exact: true }).fill(lost);
+  await desk.getByLabel(uz.admin.field.password, { exact: true }).fill('eski-parol-2026');
+  await desk.getByRole('button', { name: uz.admin.desk.open }).click();
+  await expect(desk.getByRole('listitem')).toHaveText(`${lost}: eski-parol-2026`);
+  const old = await (await browser.newContext()).newPage();
+  const enter = (name: string, password: string) =>
+    old.request.post('/api/auth/login', { headers: { origin: 'http://localhost:3100' }, data: { login: name, password } }).then((answer) => answer.status());
+  expect(await enter(lost, 'eski-parol-2026')).toBe(200);
+  await old.goto('/welcome');
+  await expect(old.getByText(uz.settings.passwordForced)).toBeVisible();
+
+  await page.goto(`/admin/desk?q=${lost}`);
+  await page.getByText(uz.admin.reset).click();
+  const card = page.locator('main form').filter({ has: page.getByRole('button', { name: uz.admin.resetSave }) });
+  const login = `yangi.${Date.now()}`;
+  await card.getByLabel(uz.admin.field.login, { exact: true }).fill(login);
+  await card.getByLabel(uz.admin.field.password, { exact: true }).fill('yangi-parol-2027');
+  await card.getByRole('button', { name: uz.admin.resetSave }).click();
+  await page.getByRole('button', { name: uz.admin.resetConfirm }).click();
+  await expect(
+    page
+      .locator('main')
+      .getByRole('listitem')
+      .filter({ hasText: `${login}: yangi-parol-2027` }),
+  ).toBeVisible();
+  // The old device is signed out, and only the new pair opens the account.
+  await old.reload();
+  await expect(old).toHaveURL(/\/login/);
+  expect(await enter(lost, 'yangi-parol-2027')).toBe(401);
+  expect(await enter(login, 'eski-parol-2026')).toBe(401);
+  expect(await enter(login, 'yangi-parol-2027')).toBe(200);
 });
 
 test('tables are edited with validation, and the change is in the audit log', async ({ page }) => {

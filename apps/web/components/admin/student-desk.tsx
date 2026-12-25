@@ -1,10 +1,10 @@
 import { getTuition, MAX_PAYMENT, MIN_PAYMENT, quickAmounts } from '@voyage/db';
-import { formatLongDate, formatMoney, formatShortDate, formatTime, titleOf, TITLES } from '@voyage/shared';
+import { formatLongDate, formatMoney, formatShortDate, formatTime, temporaryPassword, titleOf, TITLES } from '@voyage/shared';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { AmountField } from '@/components/admin/amount-field';
 import { PostForm } from '@/components/admin/post-form';
-import { ResetPassword } from '@/components/admin/user-tools';
+import { GiveAccess } from '@/components/admin/user-tools';
 import { ActionButton } from '@/components/features/action-button';
 import { peopleScope } from '@/lib/admin/scope';
 import { db } from '@/lib/db';
@@ -172,7 +172,7 @@ export async function StudentDesk({ person }: { person: NonNullable<Awaited<Retu
           </div>
           <details className="border-border border-t pt-2">
             <summary className="min-h-11 cursor-pointer content-center font-bold">{t('admin.reset')}</summary>
-            <ResetPassword userId={person.id} login={person.login} />
+            <GiveAccess userId={person.id} login={person.login} password={temporaryPassword()} />
           </details>
         </div>
       </div>

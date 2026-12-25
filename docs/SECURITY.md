@@ -4,10 +4,12 @@ The platform is used by children. It stores as little as it can, and the server 
 
 ## Accounts
 
-- Sign-in with a student ID or phone number and a password. Passwords are Argon2id hashes. An unknown login takes as long as a wrong password.
+- One sign-in page for every role: a login (for a student it is the ID) or a phone number, and a password. The choice “who is signing in” only explains what will open; the role comes from the account. Passwords are Argon2id hashes. An unknown login takes as long as a wrong password.
 - Lockout grows: 5 tries in 5 minutes, 10 in an hour, 20 in a day.
 - The session is a random value in an `HttpOnly`, `SameSite=Lax`, `Secure` (on HTTPS) cookie; the database keeps only its hash. Sessions can be ended on all devices.
-- Forgotten password: a teacher or administrator gives a temporary password, which must be replaced at the next sign-in. There is no e-mail.
+- Accounts are made by administrators: the head administrator for every role, a branch administrator for students, parents and teachers of the own branch. They choose the login and the password or take the ones offered (`packages/db/src/staff.ts`).
+- A handed-out password is shown once, is never written to the log, and must be replaced by a different one at the first sign-in.
+- Forgotten password or a new login: an administrator gives a new pair, and every open session of that account ends at once. There is no e-mail.
 
 ## Every request
 

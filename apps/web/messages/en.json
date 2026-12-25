@@ -31,14 +31,14 @@
     "imported": "{count} records added.",
     "plan": "Plan 4 weeks",
     "planText": "The next lessons of the group are added to the timetable.",
-    "newUsers": "New accounts",
+    "newUsers": "Add from a list",
     "people": "List",
-    "peopleHint": "One person per line: ID, surname, name and, if you like, a group code. The list is checked first, then the accounts are created.",
-    "passwordsOnce": "Temporary passwords are shown once. Save them now.",
+    "peopleHint": "One person per line: login, surname, name and, if you like, a group code. The site makes the passwords. The list is checked first, then the accounts are created.",
+    "passwordsOnce": "Hand over the login and password now: the password is shown only once.",
     "download": "Download",
-    "reset": "Reset password",
-    "resetText": "A temporary password is created and all devices are signed out.",
-    "resetConfirm": "Yes, reset",
+    "reset": "New login and password",
+    "resetText": "After saving, the old password stops working and all devices are signed out.",
+    "resetConfirm": "Yes, replace",
     "keepOld": "Keep it",
     "exportPerson": "Export data",
     "erase": "Erase personal data",
@@ -255,11 +255,12 @@
     "badLine": "Line {line}: {text}",
     "rowProblem": {
       "COLUMNS": "three or four columns are needed",
-      "LOGIN_TAKEN": "this ID is taken",
-      "LOGIN_REPEATED": "the ID is repeated in the list",
+      "LOGIN_TAKEN": "this login is taken",
+      "LOGIN_REPEATED": "the login is repeated in the list",
       "GROUP_UNKNOWN": "there is no such group",
       "NOT_ALLOWED": "you may not use this role or branch",
-      "PHONE_TAKEN": "this phone number is taken"
+      "PHONE_TAKEN": "this phone number is taken",
+      "CHILD_UNKNOWN": "the login of the child was not found"
     },
     "parents": "Parents",
     "consentGiven": "Parental consent was given on {date}.",
@@ -267,7 +268,7 @@
     "consentAdd": "Consent received",
     "consentRemove": "Consent withdrawn",
     "linkParent": "Link a parent",
-    "parentLogin": "ID of the parent account",
+    "parentLogin": "Login of the parent",
     "unlink": "Unlink",
     "typeWord": "Type “{word}” to confirm",
     "reminders": "Payment reminder days",
@@ -427,7 +428,7 @@
       "name": "Name",
       "surname": "Surname",
       "firstName": "First name",
-      "login": "ID",
+      "login": "Login",
       "phone": "Phone",
       "role": "Role",
       "groupId": "Group",
@@ -500,7 +501,8 @@
       "preorder": "Can be ordered in advance",
       "currency": "Currency (empty: free)",
       "bodyRu": "Text (ru)",
-      "bodyEn": "Text (en)"
+      "bodyEn": "Text (en)",
+      "password": "Password"
     },
     "cancelOrder": "Cancel",
     "cancelOrderTitle": "Cancel this order?",
@@ -514,11 +516,10 @@
     "desk": {
       "title": "Front desk",
       "text": "Find a student, record a payment or open a new account.",
-      "search": "Name, ID or phone",
+      "search": "Name, login or phone",
       "nobody": "Nobody was found for “{text}”.",
       "found": "Found",
-      "new": "New student",
-      "newText": "The ID and the temporary password are shown here once.",
+      "newText": "The login and password are ready. Write your own if you like.",
       "optional": "{label} (optional)",
       "noGroup": "No group yet",
       "open": "Open the account",
@@ -618,7 +619,18 @@
       "HIDDEN": "Hid a post",
       "NIGHTLY_CHECK": "The nightly check ran"
     },
-    "didOther": "Another action"
+    "didOther": "Another action",
+    "newAccount": "New account",
+    "newAccountText": "Give a student, a parent or a member of staff a login and a password here.",
+    "forWhom": "For whom",
+    "childLogin": "Login of the child",
+    "childHint": "With it the parent sees the results of the child at once.",
+    "otherPassword": "Make another password",
+    "passwordHint": "At least 8 characters without spaces. You may write your own: the owner replaces it at the first sign-in.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "slip": "Site: {site}\nLogin: {login}\nPassword: {password}",
+    "resetSave": "Give new ones"
   },
   "typing": {
     "input": "Typing field",
@@ -1004,7 +1016,7 @@
   "errors": {
     "BAD_REQUEST": "Some details are missing. Check the fields and send again.",
     "UNAUTHENTICATED": "Your session has ended. Sign in again.",
-    "BAD_CREDENTIALS": "The ID or the password is wrong.",
+    "BAD_CREDENTIALS": "The login or password is wrong.",
     "FORBIDDEN": "You are not allowed to do this.",
     "RATE_LIMITED": "Too many attempts. Try again a little later.",
     "INTERNAL": "The server had a problem. Try again.",
@@ -1043,7 +1055,9 @@
     "CONSENT_NEEDED": "Tick the consent to record your voice.",
     "NOT_ENOUGH_WORDS": "There are not enough words for this game. Learn some cards first.",
     "CLASS_TIME": "Games are closed during class. They open after the lesson.",
-    "NOT_MEMBER": "You have not joined the channel yet. Join and check again."
+    "NOT_MEMBER": "You have not joined the channel yet. Join and check again.",
+    "LOGIN_TAKEN": "This login is taken. Write another one.",
+    "SAME_PASSWORD": "The new password must differ from the current one."
   },
   "nav": {
     "dashboard": "Home",
@@ -1258,9 +1272,9 @@
   "login": {
     "title": "Sign in",
     "welcome": "Your lessons are waiting",
-    "welcomeText": "Your teacher or branch administrator creates your account.",
-    "login": "Student ID or phone number",
-    "loginNeeded": "Enter your ID or phone number.",
+    "welcomeText": "The administrator of the centre gives you a login and a password.",
+    "login": "Login or phone number",
+    "loginNeeded": "Enter your login or phone number.",
     "password": "Password",
     "passwordNeeded": "Enter your password.",
     "show": "Show password",
@@ -1268,7 +1282,23 @@
     "submit": "Sign in",
     "pending": "Checking…",
     "forgot": "Forgot your password?",
-    "forgotHelp": "Your teacher or branch administrator will give you a new one. Tell them your student ID."
+    "forgotHelp": "The administrator of the centre will give you a new one. Tell them your name or login.",
+    "who": "Who is signing in?",
+    "role": {
+      "STUDENT": "Student",
+      "PARENT": "Parent",
+      "TEACHER": "Teacher",
+      "BRANCH_ADMIN": "Administrator",
+      "SUPER_ADMIN": "Director"
+    },
+    "opens": {
+      "STUDENT": "Opens your lessons, practice and coins. Your login is your ID, for example EL1001.",
+      "PARENT": "Opens the week of your child: results, attendance and homework.",
+      "TEACHER": "Opens your groups, attendance and homework.",
+      "BRANCH_ADMIN": "Opens the front desk: find a student, take a payment, open an account.",
+      "SUPER_ADMIN": "Opens the whole centre: income, groups, accounts and settings."
+    },
+    "sample": "A sample centre. Choose who is signing in, and the login and password fill themselves in."
   },
   "settings": {
     "title": "Settings",

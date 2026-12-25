@@ -12,6 +12,7 @@ import {
   checkUsers,
   closeDataRequest,
   createUsers,
+  giveAccess,
   erasePerson,
   exportPerson,
   getBalances,
@@ -22,7 +23,6 @@ import {
   planSessions,
   requestData,
   requestExtraClass,
-  resetPassword,
   savePrivacy,
   setFlag,
   updateUser,
@@ -63,13 +63,44 @@ describe('accounts', () => {
   it('a password reset ends every session; nobody can lock themselves out', async () => {
     const student = await user('STUDENT', home.id);
     await db.session.create({ data: { userId: student.id, tokenHash: randomUUID(), expiresAt: new Date(Date.now() + 1e6) } });
-    await resetPassword(db, manager, student.id);
+    await giveAccess(db, manager, student.id);
     expect(await db.session.count({ where: { userId: student.id } })).toBe(0);
-    await expect(resetPassword(db, manager, (await user('STUDENT', away.id)).id)).rejects.toMatchObject(denied);
-    await expect(resetPassword(db, manager, admin.id)).rejects.toMatchObject(denied);
+    await expect(giveAccess(db, manager, (await user('STUDENT', away.id)).id)).rejects.toMatchObject(denied);
+    await expect(giveAccess(db, manager, admin.id)).rejects.toMatchObject(denied);
     const self = { surname: 'Demo', name: 'A', phone: null, role: 'SUPER_ADMIN' as const, branchId: null, active: false, groupIds: [] };
     await expect(updateUser(db, admin, admin.id, self)).rejects.toMatchObject(denied);
     expect(await db.auditLog.count({ where: { actorId: manager.id, action: 'RESET_PASSWORD' } })).toBe(1);
+  });
+  it('staff choose the login and the password, for a new account and for an old one', async () => {
+    const chosen = { ...draft(home.id), password: `parol-${randomUUID()}` };
+    expect(await createUsers(db, manager, [chosen])).toEqual([{ login: chosen.login, password: chosen.password }]);
+    const { id } = await db.user.findUniqueOrThrow({ where: { loginKey: chosen.login } });
+    const next = { login: `Yangi-${randomUUID().slice(0, 8)}`, password: `boshqa-${randomUUID()}` };
+    expect(await giveAccess(db, manager, id, next)).toEqual(next);
+    const row = await db.user.findUniqueOrThrow({ where: { id } });
+    expect(row).toMatchObject({ login: next.login, loginKey: next.login.toLowerCase(), mustChangePassword: true });
+    expect(await verify(row.passwordHash, next.password)).toBe(true);
+    // Somebody else's login is refused, and then the password stays too.
+    const other = await user('STUDENT', home.id);
+    await expect(giveAccess(db, manager, id, { login: other.login })).rejects.toMatchObject({ code: 'LOGIN_TAKEN' });
+    expect((await db.user.findUniqueOrThrow({ where: { id } })).passwordHash).toBe(row.passwordHash);
+    // The log names the change of the login and never a password.
+    const log = JSON.stringify(await db.auditLog.findMany({ where: { targetId: id } }));
+    expect(log).toContain(next.login);
+    expect(log).not.toContain(next.password);
+    expect(log).not.toContain(chosen.password);
+  });
+  it('a new parent is linked to a child of the same branch', async () => {
+    const [mine, strange] = [await user('STUDENT', home.id), await user('STUDENT', away.id)];
+    const parent = (childLogin: string) => ({ ...draft(home.id, 'PARENT'), childLogin });
+    const rows = [parent(mine.login), parent(strange.login), { ...draft(home.id), childLogin: mine.login }];
+    expect(await checkUsers(db, manager, rows)).toEqual([null, 'CHILD_UNKNOWN', 'CHILD_UNKNOWN']);
+    await createUsers(db, manager, [rows[0]!]);
+    expect(await db.parentLink.findMany({ where: { childId: mine.id }, select: { parent: { select: { login: true } } } })).toEqual([
+      { parent: { login: rows[0]!.login } },
+    ]);
+    await expect(createUsers(db, manager, [rows[1]!])).rejects.toMatchObject(denied);
+    expect(await db.user.count({ where: { login: rows[1]!.login } })).toBe(0);
   });
   it('a parent sees only linked children', async () => {
     const { student, home: place } = await school();

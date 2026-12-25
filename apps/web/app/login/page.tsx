@@ -1,3 +1,4 @@
+import { DEMO } from '@voyage/shared/demo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -7,10 +8,24 @@ import { LoginForm } from '@/components/features/login-form';
 import { ContactLink } from '@/components/ui/contact-link';
 import { LanguageLinks } from '@/components/shell/language-links';
 import { ModelView } from '@/components/three/model';
+import { env } from '@/lib/env';
 import { currentUser, homeOf } from '@/lib/session';
 import { botUrl, telegramReady } from '@/lib/telegram';
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations('login'))('title') });
+
+const sample = (login: string) => ({ login, password: DEMO.password });
+/** The sample school is opened to be shown, so a choice of the role also fills its account in. A real school never sends these. */
+const samples = () => {
+  const { STUDENT, PARENT, TEACHER, BRANCH_ADMIN, SUPER_ADMIN } = DEMO.logins;
+  return {
+    STUDENT: sample(STUDENT),
+    PARENT: sample(PARENT),
+    TEACHER: sample(TEACHER),
+    BRANCH_ADMIN: sample(BRANCH_ADMIN),
+    SUPER_ADMIN: sample(SUPER_ADMIN),
+  };
+};
 
 export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
   const user = await currentUser();
@@ -49,7 +64,8 @@ export default async function LoginPage({ searchParams }: PageProps<'/login'>) {
               {errors('UNAUTHENTICATED')}
             </p>
           )}
-          <LoginForm />
+          {env().SAMPLE_DATA && <p className="text-muted font-medium">{t('sample')}</p>}
+          <LoginForm samples={env().SAMPLE_DATA ? samples() : undefined} />
           {telegramReady() && (
             <div className="space-y-1">
               <a href={botUrl('login')} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full">

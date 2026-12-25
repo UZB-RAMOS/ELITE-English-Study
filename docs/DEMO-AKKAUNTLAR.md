@@ -1,6 +1,8 @@
 # Demo akkauntlar
 
-Kirish sahifasi: http://localhost:3100/login
+Kirish sahifasi hamma uchun bitta: http://localhost:3100/login
+
+Ish stolidagi namuna markazda (http://localhost:3200/login) kimligini tanlasangiz, login va parol o‘zi yoziladi.
 
 | Kim                       | Login       | Parol              | Nima ochiladi                              |
 | ------------------------- | ----------- | ------------------ | ------------------------------------------ |
@@ -13,5 +15,7 @@ Kirish sahifasi: http://localhost:3100/login
 | Ota-ona                   | `parent`    | `voyage-demo-2026` | `student01` ning natijalari, faqat ko‘rish |
 
 Yana o‘quvchilar kerak bo‘lsa: `student02` dan `student11` gacha, paroli o‘sha.
+
+Yangi login va parolni admin ochadi: **Admin panel → Yangi hisob**. Tartibi `docs/CONTENT-GUIDE.md` oxirida.
 
 Bu akkauntlar faqat sinov uchun. Sayt internetga chiqarilishidan oldin ularni o‘chirish kerak.

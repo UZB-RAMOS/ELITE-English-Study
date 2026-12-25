@@ -18,6 +18,7 @@ export type ApiCode =
   | 'BAD_CREDENTIALS'
   | 'INTERNAL'
   | 'WRONG_PASSWORD'
+  | 'SAME_PASSWORD'
   | 'FILE_REJECTED'
   | 'FILE_TOO_LARGE'
   | 'FILE_INFECTED'

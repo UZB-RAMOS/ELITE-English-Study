@@ -15,6 +15,12 @@ test('the front desk opens an account, takes the first payment and hands over a 
   await form.getByLabel(uz.admin.field.firstName, { exact: true }).fill('Yangi');
   await form.getByLabel(/^Telefon/).fill(phone);
   await form.getByLabel(uz.admin.field.groupId).selectOption({ index: 1 });
+  // The password is ready, and a button makes another one.
+  const password = form.getByLabel(uz.admin.field.password, { exact: true });
+  const ready = await password.inputValue();
+  expect(ready).toMatch(/^\S{10}$/);
+  await form.getByRole('button', { name: uz.admin.otherPassword }).click();
+  await expect(password).not.toHaveValue(ready);
   await form.getByRole('button', { name: desk.open }).click();
   await expect(form.getByRole('status').filter({ hasText: login })).toContainText(/: \S{8,}/);
   // The next ID waits in the form already.

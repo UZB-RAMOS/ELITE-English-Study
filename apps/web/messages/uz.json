@@ -31,14 +31,14 @@
     "imported": "{count} ta yozuv qoʻshildi.",
     "plan": "4 haftalik dars jadvali",
     "planText": "Guruhning keyingi darslari jadvalga qoʻshiladi.",
-    "newUsers": "Yangi hisoblar",
+    "newUsers": "Roʻyxat bilan qoʻshish",
     "people": "Roʻyxat",
-    "peopleHint": "Har qatorda bitta odam: ID, familiya, ism va xohlasangiz guruh kodi. Avval roʻyxat tekshiriladi, keyin hisob ochiladi.",
-    "passwordsOnce": "Vaqtinchalik parollar faqat bir marta koʻrsatiladi. Hozir saqlab oling.",
+    "peopleHint": "Har qatorda bitta odam: login, familiya, ism va xohlasangiz guruh kodi. Parollarni sayt oʻzi yaratadi. Avval roʻyxat tekshiriladi, keyin hisob ochiladi.",
+    "passwordsOnce": "Login va parolni hozir egasiga bering: parol faqat bir marta koʻrsatiladi.",
     "download": "Yuklab olish",
-    "reset": "Parolni tiklash",
-    "resetText": "Yangi vaqtinchalik parol yaratiladi va barcha qurilmalardan chiqiladi.",
-    "resetConfirm": "Ha, tiklansin",
+    "reset": "Login va parolni yangilash",
+    "resetText": "Saqlangach eski parol ishlamaydi va hisob barcha qurilmalardan chiqadi.",
+    "resetConfirm": "Ha, almashtirilsin",
     "keepOld": "Qoldirish",
     "exportPerson": "Maʼlumotlarini yuklash",
     "erase": "Shaxsiy maʼlumotni oʻchirish",
@@ -255,11 +255,12 @@
     "badLine": "{line}-qator: {text}",
     "rowProblem": {
       "COLUMNS": "uch yoki toʻrtta ustun boʻlishi kerak",
-      "LOGIN_TAKEN": "bu ID band",
-      "LOGIN_REPEATED": "ID roʻyxatda takrorlangan",
+      "LOGIN_TAKEN": "bu login band",
+      "LOGIN_REPEATED": "login roʻyxatda takrorlangan",
       "GROUP_UNKNOWN": "bunday guruh topilmadi",
       "NOT_ALLOWED": "bu rol yoki filialga ruxsatingiz yoʻq",
-      "PHONE_TAKEN": "bu telefon raqami band"
+      "PHONE_TAKEN": "bu telefon raqami band",
+      "CHILD_UNKNOWN": "farzandining logini topilmadi"
     },
     "parents": "Ota-ona",
     "consentGiven": "Ota-ona roziligi {date} da olingan.",
@@ -267,7 +268,7 @@
     "consentAdd": "Rozilik olindi",
     "consentRemove": "Rozilik bekor qilindi",
     "linkParent": "Ota-onani ulash",
-    "parentLogin": "Ota-ona hisobining ID raqami",
+    "parentLogin": "Ota-ona hisobining logini",
     "unlink": "Uzish",
     "typeWord": "Tasdiqlash uchun «{word}» deb yozing",
     "reminders": "Toʻlov eslatmasi kunlari",
@@ -427,7 +428,7 @@
       "name": "Nomi",
       "surname": "Familiya",
       "firstName": "Ism",
-      "login": "ID",
+      "login": "Login",
       "phone": "Telefon",
       "role": "Rol",
       "groupId": "Guruh",
@@ -500,7 +501,8 @@
       "preorder": "Oldindan buyurtma mumkin",
       "currency": "Valyuta (boʻsh: bepul)",
       "bodyRu": "Matn (ru)",
-      "bodyEn": "Matn (en)"
+      "bodyEn": "Matn (en)",
+      "password": "Parol"
     },
     "cancelOrder": "Bekor qilish",
     "cancelOrderTitle": "Buyurtma bekor qilinsinmi?",
@@ -514,11 +516,10 @@
     "desk": {
       "title": "Administrator oynasi",
       "text": "Oʻquvchini toping, toʻlovni yozing yoki yangi hisob oching.",
-      "search": "Ism, ID yoki telefon",
+      "search": "Ism, login yoki telefon",
       "nobody": "«{text}» boʻyicha hech kim topilmadi.",
       "found": "Topilganlar",
-      "new": "Yangi oʻquvchi",
-      "newText": "ID va vaqtinchalik parol shu yerda bir marta koʻrsatiladi.",
+      "newText": "Login va parol tayyor turibdi. Xohlasangiz, oʻzingiznikini yozing.",
       "optional": "{label} (ixtiyoriy)",
       "noGroup": "Hozircha guruhsiz",
       "open": "Hisob ochish",
@@ -618,7 +619,18 @@
       "HIDDEN": "Postni yashirdi",
       "NIGHTLY_CHECK": "Tungi tekshiruv oʻtdi"
     },
-    "didOther": "Boshqa amal"
+    "didOther": "Boshqa amal",
+    "newAccount": "Yangi hisob",
+    "newAccountText": "Oʻquvchi, ota-ona yoki xodimga login va parol shu yerda beriladi.",
+    "forWhom": "Kim uchun",
+    "childLogin": "Farzandining logini",
+    "childHint": "Yozilsa, ota-ona farzandining natijalarini darrov koʻradi.",
+    "otherPassword": "Boshqa parol yaratish",
+    "passwordHint": "Kamida 8 ta belgi, boʻsh joysiz. Oʻzingiznikini ham yozsangiz boʻladi: egasi birinchi kirganda uni almashtiradi.",
+    "copy": "Nusxalash",
+    "copied": "Nusxa olindi",
+    "slip": "Sayt: {site}\nLogin: {login}\nParol: {password}",
+    "resetSave": "Yangisini berish"
   },
   "typing": {
     "input": "Yozish maydoni",
@@ -1004,7 +1016,7 @@
   "errors": {
     "BAD_REQUEST": "Maʼlumotlar toʻliq emas. Maydonlarni tekshirib, qayta yuboring.",
     "UNAUTHENTICATED": "Sessiya tugagan. Qaytadan kiring.",
-    "BAD_CREDENTIALS": "ID yoki parol notoʻgʻri.",
+    "BAD_CREDENTIALS": "Login yoki parol notoʻgʻri.",
     "FORBIDDEN": "Bu amalga ruxsat yoʻq.",
     "RATE_LIMITED": "Juda koʻp urinish boʻldi. Birozdan keyin qayta urining.",
     "INTERNAL": "Serverda xatolik yuz berdi. Qayta urinib koʻring.",
@@ -1043,7 +1055,9 @@
     "CONSENT_NEEDED": "Ovoz yozish uchun rozilik belgisini qoʻying.",
     "NOT_ENOUGH_WORDS": "Bu oʻyin uchun soʻzlar yetarli emas. Avval kartochkalarni oʻrganing.",
     "CLASS_TIME": "Dars vaqtida oʻyinlar yopiq. Dars tugagach ochiladi.",
-    "NOT_MEMBER": "Siz hali kanalga qoʻshilmagansiz. Qoʻshilib, qayta tekshiring."
+    "NOT_MEMBER": "Siz hali kanalga qoʻshilmagansiz. Qoʻshilib, qayta tekshiring.",
+    "LOGIN_TAKEN": "Bu login band. Boshqasini yozing.",
+    "SAME_PASSWORD": "Yangi parol hozirgisidan boshqacha boʻlsin."
   },
   "nav": {
     "dashboard": "Asosiy",
@@ -1258,9 +1272,9 @@
   "login": {
     "title": "Kirish",
     "welcome": "Darslaringiz sizni kutyapti",
-    "welcomeText": "Hisobingizni ustozingiz yoki filial administratori ochib beradi.",
-    "login": "Oʻquvchi ID yoki telefon raqami",
-    "loginNeeded": "ID yoki telefon raqamini yozing.",
+    "welcomeText": "Login va parolni markaz administratori beradi.",
+    "login": "Login yoki telefon raqami",
+    "loginNeeded": "Login yoki telefon raqamini yozing.",
     "password": "Parol",
     "passwordNeeded": "Parolni yozing.",
     "show": "Parolni koʻrsatish",
@@ -1268,7 +1282,23 @@
     "submit": "Kirish",
     "pending": "Tekshirilmoqda…",
     "forgot": "Parolni unutdingizmi?",
-    "forgotHelp": "Parolni ustozingiz yoki filial administratori yangilab beradi. Unga oʻquvchi ID raqamingizni ayting."
+    "forgotHelp": "Yangi parolni markaz administratori beradi. Unga ismingizni yoki loginingizni ayting.",
+    "who": "Kim sifatida kirasiz?",
+    "role": {
+      "STUDENT": "Oʻquvchi",
+      "PARENT": "Ota-ona",
+      "TEACHER": "Ustoz",
+      "BRANCH_ADMIN": "Administrator",
+      "SUPER_ADMIN": "Rahbar"
+    },
+    "opens": {
+      "STUDENT": "Darslar, mashqlar va coinlaringiz ochiladi. Login — ID raqamingiz, masalan EL1001.",
+      "PARENT": "Farzandingizning haftalik natijalari, davomati va uy ishlari ochiladi.",
+      "TEACHER": "Guruhlaringiz, davomat va uy ishlari ochiladi.",
+      "BRANCH_ADMIN": "Qabul oynasi ochiladi: oʻquvchini topish, toʻlov va yangi hisob.",
+      "SUPER_ADMIN": "Butun markaz ochiladi: tushum, guruhlar, hisoblar va sozlamalar."
+    },
+    "sample": "Namuna markaz. Kimligini tanlang, login va parol oʻzi yoziladi."
   },
   "settings": {
     "title": "Sozlamalar",

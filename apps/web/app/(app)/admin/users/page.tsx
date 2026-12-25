@@ -1,7 +1,8 @@
-import { groupScope, Role } from '@voyage/db';
-import { searchKey } from '@voyage/shared';
+import { groupScope, nextLogin, Role } from '@voyage/db';
+import { searchKey, temporaryPassword } from '@voyage/shared';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { NewAccount } from '@/components/admin/new-account';
 import { AdminPage, Pager, TableCard } from '@/components/admin/shell';
 import { NewUsers } from '@/components/admin/user-tools';
 import { Empty } from '@/components/ui/empty';
@@ -18,7 +19,7 @@ export default async function UsersPage({ searchParams }: Props) {
   const page = Math.max(0, Math.min(10_000, Number(query.page) || 0));
   const key = searchKey(text);
   const where = { AND: [peopleScope(user), role ? { role } : {}, key ? { OR: [{ nameKey: { contains: key } }, { loginKey: { contains: key } }] } : {}] };
-  const [rows, total, branches, groups] = await Promise.all([
+  const [rows, total, branches, groups, logins] = await Promise.all([
     db().user.findMany({
       where,
       orderBy: [{ nameKey: 'asc' }, { id: 'asc' }],
@@ -37,11 +38,26 @@ export default async function UsersPage({ searchParams }: Props) {
     }),
     db().user.count({ where }),
     db().branch.findMany({ where: user.role === 'SUPER_ADMIN' ? {} : { id: user.branchId ?? '-' }, orderBy: { name: 'asc' } }),
-    db().group.findMany({ where: groupScope(user), orderBy: { code: 'asc' }, select: { id: true, code: true } }),
+    db().group.findMany({ where: groupScope(user), orderBy: { code: 'asc' }, select: { id: true, code: true, branchId: true } }),
+    Promise.all(rolesFor(user).map(async (item) => ({ role: item, login: await nextLogin(db(), item) }))),
   ]);
   const href = (next: number) => `/admin/users?${new URLSearchParams({ ...(text && { q: text }), ...(role && { role }), page: String(next) })}`;
   return (
     <AdminPage title={t('screen.users')}>
+      <details className="card" open={query.new !== undefined}>
+        <summary className="min-h-11 cursor-pointer content-center">
+          <span className="text-lg font-bold">{t('newAccount')}</span>
+          <span className="text-muted block text-sm">{t('newAccountText')}</span>
+        </summary>
+        <div className="pt-4">
+          <NewAccount
+            logins={logins}
+            password={temporaryPassword()}
+            branches={branches.map((item) => ({ id: item.id, label: item.name }))}
+            groups={groups.map((item) => ({ id: item.id, branchId: item.branchId, label: item.code }))}
+          />
+        </div>
+      </details>
       <details className="card">
         <summary className="min-h-11 cursor-pointer content-center font-bold">{t('newUsers')}</summary>
         <div className="pt-4">

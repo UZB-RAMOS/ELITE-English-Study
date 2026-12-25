@@ -1,10 +1,10 @@
 import { getBalances, groupScope } from '@voyage/db';
-import { formatNumber, formatShortDate, titleOf, TITLES } from '@voyage/shared';
+import { formatNumber, formatShortDate, temporaryPassword, titleOf, TITLES } from '@voyage/shared';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { PostForm } from '@/components/admin/post-form';
 import { AdminPage } from '@/components/admin/shell';
-import { ResetPassword } from '@/components/admin/user-tools';
+import { GiveAccess } from '@/components/admin/user-tools';
 import { ActionButton } from '@/components/features/action-button';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
 import { peopleScope, rolesFor } from '@/lib/admin/scope';
@@ -120,7 +120,7 @@ export default async function UserPage({ params }: PageProps<'/admin/users/[user
         <div className="space-y-3">
           <section className="card space-y-3">
             <h2 className="text-lg font-bold">{t('reset')}</h2>
-            <ResetPassword userId={userId} login={person.login} />
+            <GiveAccess userId={userId} login={person.login} password={temporaryPassword()} />
           </section>
           {student && (
             <section className="card space-y-3">

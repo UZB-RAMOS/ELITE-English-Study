@@ -1,9 +1,7 @@
 import { economyConfig, publicNameOf, searchKey, type Cefr } from '@voyage/shared';
+import { DEMO } from '@voyage/shared/demo';
 import { hash } from '@node-rs/argon2';
 import { finishReadingLesson, submitQuiz, viewElement, type Db, type Role } from '../../src';
-
-/** Development only, documented in README.md. */
-const DEMO_PASSWORD = 'voyage-demo-2026';
 
 export interface Account {
   login: string;
@@ -28,7 +26,7 @@ export const createAccount = async (db: Db, branchId: string, { login, role, sur
         nameKey: searchKey(`${surname} ${name}`),
         publicName: publicNameOf({ surname, name, nameMode: 'INITIAL', nickname: null }),
         branchId,
-        passwordHash: await hash(DEMO_PASSWORD),
+        passwordHash: await hash(DEMO.password),
         phone,
         cefr,
         placement: role !== 'STUDENT' ? 'SKIPPED' : cefr ? 'DONE' : 'NEEDED',

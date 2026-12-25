@@ -7,6 +7,7 @@ export * from './rules';
 export * from './srs';
 export * from './placement';
 export * from './typing';
+export * from './password';
 export * from './payments';
 export * from './learning';
 export * from './hero';

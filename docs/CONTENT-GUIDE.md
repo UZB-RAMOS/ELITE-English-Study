@@ -132,3 +132,19 @@ Fayl — JSON, sxemasi `packages/shared/src/content.ts` da. Eng oson yo‘l: bor
 - `ORDER` savolda `options` — aralashtirilgan so‘zlar (ko‘pi bilan 8 ta), `answers` — to‘g‘ri gaplar. Har bir gapda berilgan so‘zlarning hammasi bir martadan ishlatilishi shart, aks holda fayl qabul qilinmaydi. Bosh harf va tinish belgisi baholanmaydi.
 - Kurs `slug` bo‘yicha topiladi: shu nomli kurs bo‘lsa, yangilanadi, aks holda yangisi qo‘shiladi.
 - Bir darsda ko‘pi bilan 30 bo‘lak va 60 savol, bir to‘plamda 500 so‘z. Bir xil tartib raqami yoki takror so‘z bo‘lsa, xato qaysi joyda ekani bilan ko‘rsatiladi.
+
+## Yangi hisob: login va parol berish
+
+Hisobni **administrator** yoki **rahbar** ochadi, ustoz ocholmaydi.
+
+1. **Admin panel → Yangi hisob** tugmasini bosing (menyuda: **Maktab → Foydalanuvchilar**). Oʻquvchi va ota-onani **Administrator oynasida** ham ochsa boʻladi.
+2. **Kim uchun** ekanini tanlang: oʻquvchi, ota-ona, ustoz, administrator. Filial administratori faqat oʻz filialiga oʻquvchi, ota-ona va ustoz qoʻsha oladi.
+3. Familiya va ismni yozing. Login va parol tayyor turadi; oʻzingiznikini yozsangiz ham boʻladi (parol kamida 8 ta belgi).
+4. Ota-onaga farzandining loginini yozing: shunda u farzandining natijalarini darrov koʻradi.
+5. **Hisob ochish** ni bosing, chiqqan login va parolni **Nusxalash** bilan olib, egasiga bering. Parol faqat bir marta koʻrsatiladi.
+
+Odam birinchi marta kirganda sayt undan parolni almashtirishni soʻraydi.
+
+Parol unutilsa yoki login oʻzgarsa: **Foydalanuvchilar → Tahrirlash → Login va parolni yangilash**. Eski parol oʻsha zahoti ishlamay qoladi.
+
+Koʻp odamni birdaniga qoʻshish uchun **Roʻyxat bilan qoʻshish** bor: har qatorda login, familiya, ism va guruh kodi.
