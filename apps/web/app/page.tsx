@@ -62,11 +62,12 @@ export default async function LandingPage() {
   const user = await currentUser();
   if (user) redirect(homeOf(user.role));
   const locale = await getLocale();
-  const [t, steps, trio, nav, flags, words, events] = await Promise.all([
+  const [t, steps, trio, nav, typing, flags, words, events] = await Promise.all([
     getTranslations('landing'),
     getTranslations('steps'),
     getTranslations('trio'),
     getTranslations('nav'),
+    getTranslations('typing'),
     features(),
     pickWords(locale),
     db().event.findMany({ where: { startsAt: { gt: new Date() } }, orderBy: { startsAt: 'asc' }, take: 3, include: { branch: { select: { name: true } } } }),
@@ -184,7 +185,15 @@ export default async function LandingPage() {
               <div className="enter h-full" style={from('right')}>
                 <TypeTile
                   lines={lines}
-                  text={{ title: nav('typing'), about: t('typeText'), field: t('typeField'), speed: t('speed'), accuracy: t('accuracy'), again: t('again') }}
+                  text={{
+                    title: nav('typing'),
+                    about: t('typeText'),
+                    field: t('typeField'),
+                    speed: t('speed'),
+                    accuracy: t('accuracy'),
+                    again: t('again'),
+                    wpm: typing('wpm', { wpm: '{wpm}' }),
+                  }}
                 />
               </div>
             </div>

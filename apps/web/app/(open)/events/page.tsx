@@ -30,6 +30,7 @@ import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ActionButton } from '@/components/features/action-button';
 import { JsonLd } from '@/components/json-ld';
+import { Duo } from '@/components/ui/duo';
 import { Empty } from '@/components/ui/empty';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
@@ -137,7 +138,7 @@ async function EventCard({ event, student, over, locale }: { event: EventRow; st
   return (
     <li className="card flex flex-col gap-3 sm:flex-row sm:gap-3">
       <span className="bg-surface-2 text-accent rounded-control grid size-14 shrink-0 place-items-center">
-        <Icon className="size-7" aria-hidden="true" />
+        <Duo icon={Icon} className="size-8" />
       </span>
       <div className="min-w-0 flex-1 space-y-2">
         <div>
@@ -153,11 +154,11 @@ async function EventCard({ event, student, over, locale }: { event: EventRow; st
         <p>{pick(event, 'description', locale)}</p>
         <ul className="text-muted flex flex-wrap gap-x-5 gap-y-1">
           <li className="inline-flex items-center gap-1.5">
-            <MapPin className="size-5 shrink-0" aria-hidden="true" />
+            <Duo icon={MapPin} className="size-5" />
             {event.branch?.name ?? t('allBranches')}
           </li>
           <li className="inline-flex items-center gap-1.5 tabular-nums">
-            <Users className="size-5 shrink-0" aria-hidden="true" />
+            <Duo icon={Users} className="size-5" />
             {event.capacity === null
               ? t('people', { count: event._count.registrations })
               : t('places', { count: event._count.registrations, total: event.capacity })}
@@ -214,7 +215,7 @@ async function ClubCard({ club, student, signedIn, locale }: { club: ClubRow; st
     <li className="card flex flex-col gap-3">
       <div className="flex items-center gap-3">
         <span className="bg-surface-2 text-accent rounded-control grid size-12 shrink-0 place-items-center">
-          <Icon className="size-6" aria-hidden="true" />
+          <Duo icon={Icon} className="size-7" />
         </span>
         <div>
           <h2 className="text-lg font-bold">{titleOf(club, locale)}</h2>

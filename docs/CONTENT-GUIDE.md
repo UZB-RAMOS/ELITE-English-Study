@@ -1,6 +1,6 @@
 # Ustozlar uchun qo‘llanma: dars, so‘z va audio qo‘shish
 
-Hammasi **Admin panelda** qilinadi (`/admin`, menyuda **Tizim → Maʼlumotlar**; ustoz yoki administrator bo‘lib kiring). Har bir o‘zgarish audit jurnaliga yoziladi.
+Hammasi **Admin panelda** qilinadi (`/admin`, menyuda **Tizim → Sayt mazmuni**; ustoz yoki administrator bo‘lib kiring). Har bir o‘zgarish «Amallar tarixi»ga yoziladi.
 
 Demo ma’lumotlarning hammasi **namuna** (SAMPLE): ularni o‘z materialingiz bilan almashtiring.
 
@@ -12,23 +12,23 @@ O‘zbekcha yozuvda faqat ʻ (oʻ, gʻ) va ʼ (tutuq belgisi) ishlatiladi. Klavi
 
 ## Yangi dars
 
-1. **Maʼlumotlar → Kurslar**: kurs bor-yo‘qligini tekshiring (KIDS yoki GENERAL, daraja, muqova kaliti).
-2. **Maʼlumotlar → Modullar**: modul qo‘shing, tartib raqamini bering.
-3. **Maʼlumotlar → Darslar**: darsni modulga biriktiring, tartib raqami va blok raqamini bering.
-4. **Maʼlumotlar → Dars boʻlaklari**: darsning qismlarini tartib bilan qo‘shing:
+1. **Sayt mazmuni → Kurslar**: kurs bor-yo‘qligini tekshiring (KIDS yoki GENERAL, daraja, muqova kaliti).
+2. **Sayt mazmuni → Modullar**: modul qo‘shing, tartib raqamini bering.
+3. **Sayt mazmuni → Darslar**: darsni modulga biriktiring, tartib raqami va blok raqamini bering.
+4. **Sayt mazmuni → Dars boʻlaklari**: darsning qismlarini tartib bilan qo‘shing:
    - `THEORY` — nazariya matni;
    - `MATERIALS` — qo‘shimcha material;
    - `AUDIO` — audio fayl va **albatta** uning matni (transkript);
    - `SPEAKING`, `WRITING`, `PROJECT`, `UPLOAD` — topshiriqlar.
-5. **Maʼlumotlar → Testlar** va **Test savollari**: test va savollar. Savol turlari: bitta javob (`SINGLE`), bir nechta javob (`MULTIPLE`), qisqa yozma javob (`SHORT`), so‘zlardan gap tuzish (`ORDER`). O‘tish chegarasi 60%.
-6. **Maʼlumotlar → Vazifalar**: uy vazifasi va muddati.
+5. **Sayt mazmuni → Testlar** va **Test savollari**: test va savollar. Savol turlari: bitta javob (`SINGLE`), bir nechta javob (`MULTIPLE`), qisqa yozma javob (`SHORT`), so‘zlardan gap tuzish (`ORDER`). O‘tish chegarasi 60%.
+6. **Sayt mazmuni → Vazifalar**: uy vazifasi va muddati.
 
 Test o‘quvchi nazariya, material va audio qismlarining yarmini ko‘rgandan keyin ochiladi. Bo‘sh qism darsda ko‘rinmaydi, shuning uchun “topilmadi” degan bo‘sh bo‘limlar chiqmaydi.
 
 ## So‘zlar
 
-1. **Maʼlumotlar → Soʻz toʻplamlari**: to‘plam (masalan, “A1: Oila”), daraja va yo‘nalish.
-2. **Maʼlumotlar → Soʻzlar**: so‘z, IPA talaffuzi (masalan `/ˈfæm.əl.i/`), so‘z turkumi, o‘zbekcha va ruscha ma’nosi, inglizcha misol gap, audio.
+1. **Sayt mazmuni → Soʻz toʻplamlari**: to‘plam (masalan, “A1: Oila”), daraja va yo‘nalish.
+2. **Sayt mazmuni → Soʻzlar**: so‘z, IPA talaffuzi (masalan `/ˈfæm.əl.i/`), so‘z turkumi, o‘zbekcha va ruscha ma’nosi, inglizcha misol gap, audio.
 
 Ko‘p so‘zni birdaniga **CSV fayl** bilan qo‘shish mumkin: jadval sahifasidagi “Import” tugmasi. Avval sinov o‘tkaziladi va har bir qatordagi xato ko‘rsatiladi; hech narsa yozilmaydi. Xato bo‘lmasa, keyin haqiqiy yuklash bosiladi. Xuddi shunday import test savollari, daraja testi, Battle savollari va tez yozish matnlarida ham bor.
 
@@ -42,7 +42,7 @@ O‘quvchiga har kuni ko‘pi bilan 30 ta kartochka chiqadi; so‘z 1, 2, 4, 8, 
 
 ## Mashqlar
 
-- **Maʼlumotlar → Mashqlar**: to‘qqizta bo‘limning hamma mashqi shu yerda. Mashq turi (`kind`) uning qaysi bo‘limda chiqishini belgilaydi: tinglash mashqi faqat “Tinglash”da, gapirish mashqi faqat “Gapirish”da ko‘rinadi. Yozish uchun so‘z chegarasini bering.
+- **Sayt mazmuni → Mashqlar**: to‘qqizta bo‘limning hamma mashqi shu yerda. Mashq turi (`kind`) uning qaysi bo‘limda chiqishini belgilaydi: tinglash mashqi faqat “Tinglash”da, gapirish mashqi faqat “Gapirish”da ko‘rinadi. Yozish uchun so‘z chegarasini bering.
 - Hamma bo‘lim ochiq. O‘quvchi har bir mashq uchun bir marta COIN oladi: savolli mashqda kamida 60% to‘g‘ri javob bo‘lsa, ovoz yoki matnda esa yuborilgan zahoti.
 - O‘quvchi ovozini yuborgach, uni **Oʻqitish → Ishlarni tekshirish** bo‘limida eshitasiz. Demo baho “demo” deb belgilangan; siz qo‘ygan baho doim ustun.
 - Yozma ishga qator-qator izoh qoldirasiz. Sun’iy intellekt maslahati faqat yordam, bahoni siz qo‘yasiz.

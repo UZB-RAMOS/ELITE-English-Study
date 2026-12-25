@@ -2,6 +2,7 @@
 import { Megaphone, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Duo } from '@/components/ui/duo';
 
 /** Closing it stores the id of this very text, so the next announcement appears again. */
 export function NewsBanner({ id, text, link }: { id: string; text: string; link: string | null }) {
@@ -14,7 +15,7 @@ export function NewsBanner({ id, text, link }: { id: string; text: string; link:
   };
   return (
     <aside aria-label={t('home.news')} className="bg-primary text-primary-contrast rounded-card flex items-center gap-3 py-1 pr-1 pl-4">
-      <Megaphone className="size-5 shrink-0" aria-hidden="true" />
+      <Duo icon={Megaphone} className="size-6" />
       <p className="min-w-0 flex-1 py-2 font-medium">
         {text}{' '}
         {link && (

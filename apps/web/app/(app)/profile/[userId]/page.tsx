@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Badges, Statistics } from '@/components/features/student-card';
 import { Hero } from '@/components/hero/hero';
+import { Duo } from '@/components/ui/duo';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/session';
@@ -34,7 +35,7 @@ export default async function ProfilePage({ params }: PageProps<'/profile/[userI
         <h1 className="page-title">{user.publicName}</h1>
         {premium && (
           <p className="bg-surface-2 rounded-control mx-auto inline-flex items-center gap-2 px-3 py-1 font-semibold">
-            <Crown className="text-coin size-5" aria-hidden="true" />
+            <Duo icon={Crown} className="size-6" />
             {badge('chip')}
           </p>
         )}

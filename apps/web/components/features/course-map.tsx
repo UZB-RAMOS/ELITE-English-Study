@@ -3,6 +3,7 @@ import { titleOf } from '@voyage/shared';
 import { Check, ChevronDown, Circle, Gift, Lock, Play } from 'lucide-react';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Duo } from '@/components/ui/duo';
 
 const ICONS = { DONE: Check, CURRENT: Play, OPEN: Circle, LOCKED: Lock };
 const TONE = { DONE: 'text-success', CURRENT: 'text-primary', OPEN: 'text-accent', LOCKED: 'text-muted' };
@@ -58,7 +59,7 @@ export async function CourseMap({ progress }: { progress: CourseProgress }) {
                 </div>
               ))}
               <p className="flex min-h-12 items-center gap-3 px-2">
-                <Gift className={`size-5 shrink-0 ${complete ? 'text-coin' : 'text-muted'}`} aria-hidden="true" />
+                {complete ? <Duo icon={Gift} /> : <Gift className="text-muted size-6 shrink-0" aria-hidden="true" />}
                 <span className="text-muted flex-1">{t('gift')}</span>
                 <span className="text-muted text-sm">{t(`state.${complete ? 'DONE' : 'LOCKED'}`)}</span>
               </p>

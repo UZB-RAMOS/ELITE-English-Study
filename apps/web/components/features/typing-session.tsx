@@ -133,7 +133,7 @@ export function TypingSession({ request, start, rules = {}, speedometer, lang, e
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {(
               [
-                ['WPM', report.wpm],
+                [t('speed'), report.wpm],
                 [t('raw'), report.rawWpm],
                 [t('accuracy'), `${report.accuracy}%`],
                 [t('consistency'), `${report.consistency}%`],

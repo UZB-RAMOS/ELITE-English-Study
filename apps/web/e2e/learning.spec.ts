@@ -146,7 +146,7 @@ test('flashcards answer from the keyboard and end with a reward', async ({ page 
     await page.keyboard.press(number % 3 ? '1' : '3');
   }
   await expect(page.getByRole('heading', { name: uz.cards.finished })).toBeVisible();
-  await expect(page.getByText(/^\+\d+ XP, \+\d+ COIN$/)).toBeVisible();
+  await expect(page.getByText(/^\+\d+ ball, \+\d+ coin$/)).toBeVisible();
   expect(problems).toEqual([]);
 });
 
@@ -206,7 +206,7 @@ test('a finished task pays coins once and leads to the next one in the same sect
     await page.getByRole('button', { name: uz.practice.check }).click();
   };
   const score = page.getByText(/^Natija: \d+%$/);
-  const earned = page.locator('main').getByText(/^\+\d+ COIN, \+10 XP$/);
+  const earned = page.locator('main').getByText(/^\+\d+ coin, \+10 ball$/);
   const next = page.getByRole('link', { name: uz.practice.next });
   // The letters are in the question itself, so these answers are wrong for a reason and not by luck.
   await expect(async () => {

@@ -1,13 +1,15 @@
 import { dayKey, economyConfig, msUntilMidnight, TRIO_TASKS, type TrioTask } from '@voyage/shared';
-import { Check, Gamepad2, Headphones, Layers, type LucideIcon } from 'lucide-react';
+import { Check, Gamepad2, GalleryVerticalEnd, NotebookPen, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Countdown } from '@/components/ui/countdown';
+import { Duo } from '@/components/ui/duo';
+import { CoinGlyph } from '@/components/ui/glyphs';
 import { db } from '@/lib/db';
 
 const TASKS: Record<TrioTask, { icon: LucideIcon; href: string }> = {
-  WORDS: { icon: Layers, href: '/practice/flashcards' },
-  PRACTICE: { icon: Headphones, href: '/practice' },
+  WORDS: { icon: GalleryVerticalEnd, href: '/practice/flashcards' },
+  PRACTICE: { icon: NotebookPen, href: '/practice' },
   GAME: { icon: Gamepad2, href: '/games' },
 };
 export async function TrioCard({ userId }: { userId: string }) {
@@ -37,13 +39,16 @@ export async function TrioCard({ userId }: { userId: string }) {
                 <span
                   className={`rounded-control grid size-10 shrink-0 place-items-center ${ready ? 'bg-success text-bg' : 'bg-primary text-primary-contrast'}`}
                 >
-                  {ready ? <Check className="size-5" aria-hidden="true" /> : <Icon className="size-5" aria-hidden="true" />}
+                  {ready ? <Check className="size-5" aria-hidden="true" /> : <Duo icon={Icon} className="size-6" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{t(`task.${task}.title`)}</span>
                   <span className="text-muted block text-sm">{t(`task.${task}.text`)}</span>
                 </span>
-                <span className="shrink-0 text-sm font-bold">{ready ? t('done') : t('reward', { count: trio.perTask })}</span>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold">
+                  {!ready && <CoinGlyph className="size-5" />}
+                  {ready ? t('done') : t('reward', { count: trio.perTask })}
+                </span>
               </Link>
             </li>
           );

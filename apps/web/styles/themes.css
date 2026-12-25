@@ -134,6 +134,20 @@
   --shadow: 0 0 22px -12px var(--primary);
   --press: 1px;
 }
+/*
+ * The coloured signs beside numbers (`components/ui/glyphs.tsx`): the same in every theme, because a student learns them once. --duo fills
+ * the outline icons of the menus, so a shape is seen before its lines are read.
+ */
+:root,
+[data-theme] {
+  --glyph-coin: #e6ae4e;
+  --glyph-star: #ffd24d;
+  --glyph-edge: #7d4f10;
+  --glyph-flame: #e0561d;
+  --glyph-core: #ffcb5e;
+  --glyph-bolt: #cf3d55;
+  --duo: light-dark(var(--sun), color-mix(in oklab, var(--sun) 38%, transparent));
+}
 /* The reader asked the system for more contrast: quiet text, lines and focus become as strong as the theme allows. */
 @media (prefers-contrast: more) {
   :root,

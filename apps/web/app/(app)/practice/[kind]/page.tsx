@@ -1,10 +1,11 @@
 import { getWordStats, listPractice, nearestTask, type PracticeRow } from '@voyage/db';
 import { CEFR_NAMES, economyConfig, titleOf } from '@voyage/shared';
-import { Check, Layers } from 'lucide-react';
+import { Check, GalleryVerticalEnd } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ModelView } from '@/components/three/model';
+import { Duo } from '@/components/ui/duo';
 import { NotFoundTile } from '@/components/ui/not-found-tile';
 import { db } from '@/lib/db';
 import { sectionNumber, sectionOf, sectionPath } from '@/lib/sections';
@@ -24,7 +25,7 @@ async function Cards({ userId }: { userId: string }) {
     <section className="tile poster-cream flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
       <div className="min-w-0 flex-1 basis-72 space-y-3">
         <h2 className="flex items-center gap-2 text-xl font-bold">
-          <Layers className="size-6" aria-hidden="true" />
+          <Duo icon={GalleryVerticalEnd} className="size-6" />
           {t('cards')}
         </h2>
         <p className="display-2">{stats.finished ? home('wordsDone') : home('wordsLeft', { count: stats.left })}</p>

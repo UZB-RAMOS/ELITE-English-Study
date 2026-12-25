@@ -41,7 +41,8 @@ export default async function PracticePage() {
                 />
                 <span className="block space-y-1">
                   <span className="block text-3xl font-bold tabular-nums">{t('count', { done, total })}</span>
-                  <span className="block font-semibold">{t('perTask', { coins: economyConfig.practice.rewards[kind].coin })}</span>
+                  <span className="block">{t('doneHere')}</span>
+                  <span className="block pt-1 font-semibold">{t('perTask', { coins: economyConfig.practice.rewards[kind].coin })}</span>
                 </span>
               </Link>
             </li>

@@ -1,5 +1,6 @@
-import { economyConfig, formatNumber } from '@voyage/shared';
+import { economyConfig } from '@voyage/shared';
 import { getTranslations } from 'next-intl/server';
+import { Coins } from '@/components/ui/coins';
 import { Empty } from '@/components/ui/empty';
 import type { ContestView } from '@/lib/contest';
 import { db } from '@/lib/db';
@@ -35,9 +36,7 @@ export async function ContestResults({ view: { contest, team: own } }: { view: C
               </td>
               <td className="px-4 py-3">{team.branch.name}</td>
               <td className="px-4 py-3 tabular-nums">{team.score}</td>
-              <td className="text-coin px-4 py-3 font-semibold tabular-nums">
-                {prizes[team.place! - 1] ? `${formatNumber(prizes[team.place! - 1]!)} COIN` : '—'}
-              </td>
+              <td className="px-4 py-3 font-semibold">{prizes[team.place! - 1] ? <Coins count={prizes[team.place! - 1]!} /> : '—'}</td>
             </tr>
           ))}
         </tbody>

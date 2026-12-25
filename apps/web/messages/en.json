@@ -46,7 +46,7 @@
     "eraseText": "Name, phone, sign-in and texts are removed. Coin and payment records stay without a name.",
     "balances": "{coin} coins, {xp} XP",
     "day": "Date",
-    "marked": "{done}/{total} marked",
+    "marked": "Marked: {done}/{total}",
     "attendanceLocked": "The edit window is over or the lesson has not started. Ask an administrator.",
     "allPresent": "Mark the other {count} present",
     "gift": "Give coins to a student",
@@ -56,7 +56,7 @@
     "amount": "Amount",
     "amountSigned": "Amount (minus to remove)",
     "reason": "Reason",
-    "currency": "Currency",
+    "currency": "What",
     "homeworkEmpty": "Nothing to review.",
     "task": "Assignment text",
     "file": "Attached file",
@@ -94,9 +94,9 @@
     "bySource": "Coin sources",
     "times": "Times",
     "stat": {
-      "students": "Students with an active account",
-      "activeWeek": "Active in 7 days",
-      "retention": "Came back",
+      "students": "All students",
+      "activeWeek": "Practised this week",
+      "retention": "Came back this week",
       "attendanceRate": "Attendance",
       "homework": "Homework submitted",
       "homeworkWaiting": "Waiting for review",
@@ -127,7 +127,7 @@
     "newEvent": "New event",
     "newClub": "New club",
     "came": "Attended",
-    "queue": "Review queue",
+    "queue": "To check",
     "noQueue": "No posts or comments to review.",
     "item": {
       "POST": "Post",
@@ -295,25 +295,25 @@
     "screen": {
       "groups": "Groups",
       "attendance": "Attendance",
-      "homework": "Check work",
+      "homework": "Homework",
       "extra-classes": "Extra classes",
       "events": "Events and clubs",
       "contests": "Contests",
-      "moderation": "Moderation",
+      "moderation": "Blog posts",
       "users": "Users",
       "payments": "Payments",
       "orders": "Shop orders",
       "broadcast": "Announcement",
-      "analytics": "Analytics",
+      "analytics": "Statistics",
       "seasons": "Seasons",
-      "economy": "Economy",
+      "economy": "Coin rules",
       "flags": "Sections on and off",
       "content": "Course files",
       "requests": "Data requests",
-      "audit": "Audit log",
+      "audit": "Action history",
       "timetable": "Timetable",
       "debts": "Open tuition",
-      "data": "Data"
+      "data": "Site content"
     },
     "resource": {
       "groups": "Groups",
@@ -382,7 +382,7 @@
       "DICTATION": "Dictation",
       "COURSE": "Course text",
       "RACE": "Race",
-      "GRAND_PRIX": "Grand Prix",
+      "GRAND_PRIX": "Race of the week",
       "SPEAKING_CLUB": "Speaking club",
       "MOVIE_CLUB": "Movie club",
       "GRAMMAR_CLINIC": "Grammar clinic",
@@ -511,7 +511,7 @@
       "desk": "Desk",
       "timetable": "Timetable",
       "attendance": "Attendance",
-      "homework": "Work"
+      "homework": "Tasks"
     },
     "desk": {
       "title": "Front desk",
@@ -546,16 +546,16 @@
       "income": "Income this month",
       "today": "Today: {sum}",
       "incomeChart": "Income by month",
-      "active": "Active students",
-      "activeText": "Who studied, took a quiz or played on the site that day.",
+      "active": "Students who practised each day",
+      "activeText": "A lesson, a quiz or a game, last 14 days.",
       "waiting": "Waiting for you",
       "waitingNone": "Everything is done. New work appears here.",
-      "debt": "Tuition not paid yet",
+      "debt": "Debts",
       "debtors": "Students: {count}",
       "all": "All",
       "newest": "New students",
       "groups": "Attendance by group",
-      "groupsText": "Marked lessons of the last 14 days.",
+      "groupsText": "Last 14 days.",
       "actions": "Latest actions",
       "noActions": "Nothing yet.",
       "system": "System",
@@ -645,36 +645,36 @@
     "notCounted": "At least 30 correct characters and 60% accuracy are needed to count.",
     "record": "New personal record!",
     "finished": "Result saved",
-    "raw": "Raw",
+    "raw": "With mistakes",
     "accuracy": "Accuracy",
     "consistency": "Consistency",
     "time": "Time",
-    "speedometer": "Show the speedometer",
+    "speedometer": "Show the speed while typing",
     "wordsHint": "Space moves to the next word; you cannot go back.",
-    "courseGoal": "To pass: at least {accuracy}% accuracy and {wpm} WPM.",
+    "courseGoal": "To pass: at least {accuracy}% accuracy and {wpm} words a minute.",
     "passed": "Passed",
     "zones": "Colours show the finger. Keys of this lesson have a thick frame.",
     "rival": "Rival",
-    "bot": "Bot, {wpm} WPM",
-    "ghost": "Ghost",
-    "ghostWith": "Ghost, {wpm} WPM",
-    "ghostLocked": "The ghost is your best race. Finish one race first to open it.",
+    "bot": "Computer, {wpm} WPM",
+    "ghost": "My record",
+    "ghostWith": "My record, {wpm} WPM",
+    "ghostLocked": "Finish one race first, then you can race your own record.",
     "raceStart": "Start the race",
     "you": "You",
-    "myRecord": "Record: {wpm} WPM",
+    "myRecord": "Your record: {wpm} words a minute",
     "myRank": "rank {rank}",
-    "noRank": "not ranked yet",
+    "noRank": "not in the rating yet",
     "noResults": "No results yet. Be the first.",
     "modes": "Modes",
-    "storiesHint": "The next story opens when your speed record grows.",
-    "storyLocked": "This story opens with a record of {wpm} WPM.",
-    "needWpm": "{wpm} WPM needed",
-    "top": "Top 10",
-    "prix": "Grand Prix",
-    "prixStage": "Season {year} · stage {number} / {total}",
-    "attempts": "Attempts: {left}/{total}",
-    "prixOpen": "Today’s qualifying",
-    "prixStart": "Start qualifying",
+    "storiesHint": "The faster you type, the more stories open.",
+    "storyLocked": "This story opens when you type {wpm} words a minute.",
+    "needWpm": "Opens at {wpm} words a minute",
+    "top": "The 10 fastest",
+    "prix": "Race of the week",
+    "prixStage": "{year}, week {number}",
+    "attempts": "{left} of {total} tries left today",
+    "prixOpen": "Open the race",
+    "prixStart": "Start the race",
     "prixWarning": "An attempt is used as soon as it starts, even if you leave the page.",
     "prixUsed": "No attempts left today. Best result: {wpm} WPM.",
     "prixTab": {
@@ -686,7 +686,7 @@
     "points": "{count} points",
     "prixRules": {
       "attempts": "There are {attempts} attempts a day; the best one counts.",
-      "week": "The season has {total} weekly stages with a new text every day.",
+      "week": "The race lasts {total} weeks, with a new text every day.",
       "midnight": "At midnight the daily rank becomes season points.",
       "fair": "Pasting and scripts cancel the result."
     },
@@ -695,7 +695,7 @@
     "live": "Live rivals",
     "liveFind": "Find a rival",
     "liveWaiting": "Waiting for rivals: {count} s",
-    "liveNobody": "No rivals right now. Race a bot or your ghost.",
+    "liveNobody": "No rivals now. Race the computer or your own record.",
     "livePlace": "Place {place}, {wpm} WPM",
     "liveConnecting": "Connecting…",
     "liveElsewhere": "The race is open in another tab.",
@@ -705,7 +705,7 @@
       "words": "Words",
       "phrases": "Phrases",
       "dictation": "Dictation",
-      "course": "Course",
+      "course": "Keyboard",
       "race": "Race"
     },
     "wordLevel": "Level",
@@ -764,38 +764,40 @@
         "text": "To yourself in ten years"
       }
     },
-    "tier": "Speed class {tier}",
-    "tierNext": "The next class starts at a record of {wpm} WPM.",
+    "tier": "Speed level {tier}",
+    "tierNext": "Type {wpm} words a minute to reach the next level.",
     "today": "Fastest today",
     "updated": "Updated at {time}. It refreshes every {minutes} minutes.",
     "pointsOf": "Place {place}: {points}",
     "reward": "+{xp} XP",
-    "rewardCoins": "+{xp} XP, +{coins} COIN",
-    "title": "Speed typing"
+    "rewardCoins": "+{xp} XP, +{coins} coin",
+    "title": "Speed typing",
+    "wpm": "{wpm} WPM",
+    "speed": "Words a minute"
   },
   "battle": {
     "notConnected": "Battle is not connected yet. It opens once the realtime service is set up.",
     "online": "Online now",
     "today": "Battles today",
-    "bolts": "Bolts",
+    "bolts": "My bolts",
     "streak": "Win streak",
-    "wins": "Wins / battles",
-    "firstWinBanner": "First win of the day: ×{times} ⚡",
-    "trackLabel": "Track",
-    "levelLabel": "Level",
+    "wins": "Wins / games",
+    "firstWinBanner": "The first win of the day gives {times} times the bolts",
+    "trackLabel": "What to play?",
+    "levelLabel": "Difficulty",
     "level": {
       "EASY": "Beginner",
       "MEDIUM": "Intermediate",
       "HARD": "Hard"
     },
-    "branchOnly": "Only from my branch",
+    "branchOnly": "Only rivals from my branch",
     "find": "Find a rival",
-    "room": "Open a room",
-    "bot": "Practice with a bot",
-    "botNote": "Practice gives no bolts.",
+    "room": "Play with a friend",
+    "bot": "Practise with the computer",
+    "botNote": "Practising with the computer gives no bolts.",
     "searching": "Looking for a rival…",
     "cancel": "Cancel",
-    "nobody": "No rival yet. Practice with a bot?",
+    "nobody": "No rival found yet. Practise with the computer?",
     "roomHint": "Invite friends with a link or a code.",
     "seats": "Seats",
     "who": "For whom",
@@ -819,7 +821,7 @@
     "sound": "Sound",
     "players": "Players",
     "you": "You",
-    "botName": "Bot",
+    "botName": "Computer",
     "left": "Left",
     "offline": "Offline",
     "answered": "Answered",
@@ -836,9 +838,9 @@
     "counting": "Counting the result…",
     "won": "You won!",
     "place": "Place {rank}",
-    "summary": "{score} points · {correct}/{total} correct",
+    "summary": "{correct} of {total} right, {score} points",
     "xp": "XP",
-    "firstWin": "First win ×2",
+    "firstWin": "First win: double bolts",
     "flawless": "Flawless!",
     "rematch": "Rematch",
     "rematchWait": "Waiting for the rival…",
@@ -849,7 +851,7 @@
     "everyone": "Everyone",
     "noGroupTable": "No other players in your group yet. Be the first to battle!",
     "noTable": "No battles yet.",
-    "ratio": "Wins / battles",
+    "ratio": "Wins / games",
     "challenge": "Challenge",
     "challengeName": "Challenge {name}",
     "invited": "{name} challenges you",
@@ -866,7 +868,7 @@
     "noRivals": "Nobody is looking for a rival right now",
     "noRivalsHint": "Turn on “I am looking for a rival” and you will be the first to be challenged.",
     "slots": "Your 4 battle emotes",
-    "slotsHint": "Press “Place”, then choose a slot. On a computer you can drag it.",
+    "slotsHint": "Press “Place” under an emote, then choose its spot.",
     "slotWith": "Slot {number}: {name}",
     "slotEmpty": "Slot {number} is empty",
     "chooseSlot": "{name}: now choose a slot",
@@ -891,7 +893,7 @@
       "battle": "Battle",
       "rating": "Rating",
       "rivals": "Rivals",
-      "emotes": "Emotions"
+      "emotes": "Emotes"
     },
     "track": {
       "VOCABULARY": "Vocabulary",
@@ -946,13 +948,13 @@
   "wallet": {
     "COIN": "Coins",
     "XP": "XP",
-    "BATTLE_BOLT": "Battle bolts",
-    "title": "Wallet",
+    "BATTLE_BOLT": "Bolts",
+    "title": "My coins and points",
     "tabs": "Wallet",
     "about": {
-      "COIN": "Given for every task, lesson and game you finish, spent in the shop.",
-      "XP": "Shows how much you have practised and counts in the ranking. It is never spent.",
-      "BATTLE_BOLT": "Earned in battles and spent on emotions."
+      "COIN": "You get them for every exercise, lesson and game, and spend them in the shop.",
+      "XP": "Shows how much you have practised and sets your place in the rating. It is never spent.",
+      "BATTLE_BOLT": "Earned in battles and spent on emotes."
     },
     "empty": "No changes this month.",
     "reason": {
@@ -963,30 +965,36 @@
       "TEACHER": "From a teacher",
       "LEVEL": "New step",
       "LEVEL_SKIP": "Step opened with coins",
-      "TRIO": "Daily trio",
-      "STREAK": "Streak bonus",
+      "TRIO": "Tasks of the day",
+      "STREAK": "For days in a row",
       "CHANNEL": "Joined the Telegram channel",
       "PURCHASE": "Shop purchase",
       "REFUND": "Purchase cancelled",
-      "EMOTE": "Emotion bought",
+      "EMOTE": "Emote bought",
       "BATTLE": "Battle",
       "CONTEST": "Contest prize",
       "SEASON": "Season prize",
       "VOCABULARY": "Word cards",
-      "PRACTICE": "Practice hub",
+      "PRACTICE": "Exercise",
       "GAME": "Game",
       "ADJUSTMENT": "Corrected by an admin",
       "HOMEWORK": "Accepted homework"
+    },
+    "short": {
+      "COIN": "coins",
+      "XP": "XP",
+      "BATTLE_BOLT": "bolts"
     }
   },
   "streak": {
-    "label": "{count} day streak",
-    "title": "Streak",
-    "text": "Do one thing every day: cards, practice, a quiz or a game. Miss a day and the streak starts again.",
-    "best": "Longest streak",
+    "label": "{count} days in a row",
+    "title": "Days in a row",
+    "text": "Do at least one thing every day: cards, an exercise, a quiz or a game. Miss a day and the count starts from zero.",
+    "best": "Most days in a row",
     "shields": "Streak shields",
     "shieldText": "A shield saves one missed day.",
-    "getShield": "Get a shield"
+    "getShield": "Get a shield",
+    "short": "days"
   },
   "common": {
     "signOut": "Sign out",
@@ -1011,7 +1019,10 @@
     "demo": "demo",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
-    "pictureMissing": "The picture did not load"
+    "pictureMissing": "The picture did not load",
+    "coins": "{count} coins",
+    "points": "{count} XP",
+    "bolts": "{count} bolts"
   },
   "errors": {
     "BAD_REQUEST": "Some details are missing. Check the fields and send again.",
@@ -1062,7 +1073,7 @@
   "nav": {
     "dashboard": "Home",
     "courses": "My courses",
-    "practice": "Practice hub",
+    "practice": "Exercises",
     "battle": "Battle",
     "typing": "Speed typing",
     "games": "Play",
@@ -1073,7 +1084,7 @@
     "events": "Events",
     "payments": "Payments",
     "profile": "Profile",
-    "work": "My work",
+    "work": "My tasks",
     "family": "My children",
     "fold": "Fold the menu",
     "short": {
@@ -1130,7 +1141,7 @@
     "group": {
       "LESSON": "Lessons",
       "HOMEWORK": "Homework",
-      "STREAK": "Streak",
+      "STREAK": "Days in a row",
       "COIN": "Coins",
       "TUITION": "Payments",
       "SEASON": "Season",
@@ -1138,7 +1149,7 @@
       "CONTEST": "Contests",
       "ORDER": "Orders",
       "MODERATION": "Blog and requests",
-      "BATTLE": "Battle",
+      "BATTLE": "Battles",
       "BROADCAST": "Announcements"
     },
     "text": {
@@ -1167,7 +1178,7 @@
         "text": "“{title}”: read the comment and improve it."
       },
       "STREAK": {
-        "title": "{days} day streak!",
+        "title": "{days} days in a row!",
         "text": "Come back tomorrow to keep it going."
       },
       "COIN": {
@@ -1176,7 +1187,7 @@
       },
       "COIN_MISMATCH": {
         "title": "Balance check",
-        "text": "{count} wallets do not match the ledger. Open the audit log."
+        "text": "{count} wallets do not match the ledger. Open the action history."
       },
       "TUITION_DUE": {
         "title": "Tuition payment",
@@ -1394,7 +1405,7 @@
       }
     },
     "formats": {
-      "title": "Every lesson in a new format",
+      "title": "What you do in a lesson",
       "list": "Lesson formats",
       "play": "Show them one by one",
       "pause": "Stop at this format",
@@ -1412,7 +1423,7 @@
       }
     },
     "level": {
-      "title": "Which stair is your level on?",
+      "title": "What is your level of English?",
       "text": "Tap a stair to see what you can do at that level.",
       "stairs": "Stairs made of books, one level on each",
       "can": {
@@ -1465,7 +1476,7 @@
     "emblem": "The school emblem, a golden 3D model",
     "duelWrong": "Not this time. The right answer is marked.",
     "badges": "Collect {count} badges",
-    "badgesText": "The first lesson, a seven-day streak, the first win: one badge for each success.",
+    "badgesText": "The first lesson, seven days in a row, the first win: one badge for each success.",
     "lastTitle": "See you at the first lesson"
   },
   "seo": {
@@ -1507,7 +1518,7 @@
     "noClass": "No classes are scheduled yet. They will appear here.",
     "checkIn": "I am here",
     "checkedIn": "You are checked in",
-    "checkInHint": "Check-in opens 15 minutes before the class.",
+    "checkInHint": "The “I am here” button appears 15 minutes before the lesson.",
     "lesson": "Current lesson",
     "place": "Module {module}, lesson {lesson}",
     "progress": "{done} of {total} lessons, {percent}%",
@@ -1515,46 +1526,46 @@
     "wholeCourse": "Whole course",
     "finished": "Course finished. Great work!",
     "noCourse": "You are not in a group yet. Lessons appear here once your teacher or administrator adds you.",
-    "words": "Daily words",
-    "wordsLeft": "{count, plural, =0 {No cards left for today} one {# card is waiting today} other {# cards are waiting today}}",
+    "words": "Words for today",
+    "wordsLeft": "{count, plural, =0 {No words left for today} one {Review # word today} other {Review # words today}}",
     "wordsDone": "Today’s review is done. See you tomorrow.",
     "wordsLearned": "{learned} words learned",
-    "wordsStart": "Start the cards",
+    "wordsStart": "Review the words",
     "group": "My group",
     "teacher": "Teacher: {name}",
     "you": "You",
-    "courseMap": "Course map",
-    "season": "Season {number}",
+    "courseMap": "All lessons",
+    "season": "Season {number} rating",
     "seasonEnds": "Ends in <time></time>",
-    "seasonPlace": "You are number {rank} with {xp} XP",
+    "seasonPlace": "You are number {rank} with {xp} XP",
     "seasonNone": "You have no XP this season yet. One lesson or practice puts you on the board.",
     "seasonOpen": "Open the leaderboard",
     "extra": "Extra class",
     "extraText": "Is a topic still unclear? Ask your teacher for an extra class.",
     "extraOpen": "Ask for a class",
-    "due": "Assignments",
+    "due": "Tasks",
     "dueNone": "Nothing is waiting to be handed in.",
-    "dueAll": "All my work"
+    "dueAll": "All my tasks"
   },
   "trio": {
-    "title": "Daily trio",
-    "left": "Resets in <time></time>",
-    "reward": "+{count} COIN",
+    "title": "Tasks of the day",
+    "left": "New ones in <time></time>",
+    "reward": "+{count} coin",
     "done": "Done",
     "go": "Start",
-    "rules": "+{one} COIN each and +{bonus} more for all three.",
+    "rules": "+{one} coin for each task and +{bonus} more for all three.",
     "task": {
       "WORDS": {
-        "title": "Review your cards",
-        "text": "Go through today’s words to the end"
+        "title": "Review the words",
+        "text": "Go through all the cards of today"
       },
       "PRACTICE": {
-        "title": "One practice task",
-        "text": "One task from any section"
+        "title": "Do 1 exercise",
+        "text": "From any section"
       },
       "GAME": {
-        "title": "One game",
-        "text": "A word game, speed typing or a battle"
+        "title": "Play 1 game",
+        "text": "A word game, fast typing or a battle"
       }
     }
   },
@@ -1583,14 +1594,14 @@
   "lesson": {
     "tabs": "Lesson sections",
     "tab": {
-      "THEORY": "Theory",
+      "THEORY": "Explanation",
       "MATERIALS": "Materials",
       "AUDIO": "Audio",
       "QUIZ": "Quiz",
       "SPEAKING": "Speaking",
       "WRITING": "Writing",
       "PROJECT": "Project",
-      "UPLOAD": "Upload"
+      "UPLOAD": "Send a file"
     },
     "sample": "This is a sample lesson. The school replaces it with its own material.",
     "locked": "This lesson is still locked",
@@ -1619,7 +1630,7 @@
     "passed": "You passed!",
     "failed": "One more try is needed",
     "result": "{correct} of {total} right, {percent}%",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} XP, +{coins} coin",
     "right": "Right",
     "wrong": "Wrong",
     "rightAnswer": "Right answer: {answer}",
@@ -1686,7 +1697,7 @@
     "no": "No",
     "comment": "Comment (optional)",
     "send": "Send",
-    "thanks": "Thank you! +{coins} COIN"
+    "thanks": "Thank you! +{coins} coin"
   },
   "attendance": {
     "title": "Attendance",
@@ -1720,8 +1731,8 @@
     }
   },
   "practice": {
-    "title": "Practice hub",
-    "intro": "Every section is open. Enter any of them: each task you finish gives you COIN.",
+    "title": "Exercises",
+    "intro": "Choose any section. All of them are open, and every finished exercise gives you coins.",
     "all": "All sections",
     "kindText": {
       "LETTERS": "Know the letter, its name and its sound.",
@@ -1740,19 +1751,19 @@
     "next": "Next task",
     "allDone": "All tasks are done. Great work!",
     "sectionDone": "All tasks of the section “{section}” are done!",
-    "perTask": "+{coins} COIN",
-    "forTask": "Finish it and get +{coins} COIN.",
-    "rewarded": "Done, your COIN is paid.",
-    "reward": "+{coins} COIN{xp, plural, =0 {} other {, +{xp} XP}}",
-    "notYet": "You need at least {percent}% right answers to earn COIN. Try once more.",
+    "perTask": "Each: +{coins} coins",
+    "forTask": "Finish it and get +{coins} coin.",
+    "rewarded": "Done, the coins are yours.",
+    "reward": "+{coins} coins{xp, plural, =0 {} other {, +# XP}}",
+    "notYet": "You need at least {percent}% right answers to earn coins. Try once more.",
     "questions": "{count, plural, one {# question} other {# questions}}",
     "seconds": "Speak for up to {count} seconds",
     "length": "{min} to {max} words",
     "doneWith": "Done, {percent}%",
     "back": "Back to the section “{section}”",
     "empty": "There are no tasks in this section yet.",
-    "cards": "Flashcards",
-    "cardsText": "Words come back on the right day: after 1, 2, 4, 8, 16 days.",
+    "cards": "Word cards",
+    "cardsText": "A word you know comes back after 1, 2, 4, 8 and 16 days.",
     "doneMark": "Done",
     "play": "Play",
     "pause": "Pause",
@@ -1785,7 +1796,8 @@
     "remarks": "Teacher’s notes",
     "hint": "Ask for a hint",
     "hintTitle": "Hint",
-    "hintText": "This is not a grade. Your teacher gives the grade."
+    "hintText": "This is not a grade. Your teacher gives the grade.",
+    "countTasks": "{done}/{total} done"
   },
   "cards": {
     "title": "Today’s words",
@@ -1800,10 +1812,10 @@
     "keys": "Keyboard: space shows the meaning, 1, 2, 3 answer, A reads the word.",
     "finished": "Today’s review is finished!",
     "finishedText": "You knew {know}. {other} will come back soon.",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} XP, +{coins} coin",
     "none": "There is nothing to review today. New cards arrive tomorrow.",
     "saved": "You are offline. {count} answers are saved and will be sent when you are back online.",
-    "box": "Box {box}",
+    "box": "Memory: {box}/5",
     "fresh": "New word"
   },
   "welcome": {
@@ -1832,7 +1844,7 @@
   "leaderboard": {
     "title": "Leaderboard",
     "tab": {
-      "XP": "Overall",
+      "XP": "Everyone",
       "SEASON": "Season",
       "GROUP": "My group",
       "BRANCH": "My branch",
@@ -1852,7 +1864,7 @@
     "season": "Season {number}: {title}",
     "ends": "Ends in <time></time>",
     "prizes": "Prizes",
-    "prize": "Place {place}: {coins} COIN",
+    "prize": "Place {place}: {coins} coin",
     "last": "Winners of the last season",
     "none": "There is no season now. The next one will be announced."
   },
@@ -1860,7 +1872,7 @@
     "tab": {
       "hero": "Hero",
       "style": "Style",
-      "digital": "Digital",
+      "digital": "Helpers",
       "history": "Purchase history"
     },
     "tabText": {
@@ -1887,7 +1899,7 @@
     "premiumOnly": "Comes with Premium",
     "confirm": "Confirm your purchase",
     "after": "Left after the purchase",
-    "short": "You need {count} more COIN.",
+    "short": "You need {count} more coins.",
     "done": "Purchase complete",
     "codeHint": "Show this code at your branch:",
     "wear": "Wear it now",
@@ -1900,12 +1912,12 @@
     },
     "cancel": "Cancel",
     "cancelTitle": "Cancel this purchase?",
-    "cancelText": "{price} COIN will return to your wallet."
+    "cancelText": "{price} coin will return to your wallet."
   },
   "profile": {
     "title": "Profile",
     "tab": {
-      "card": "My card",
+      "card": "My results",
       "avatar": "My hero",
       "privacy": "Privacy"
     },
@@ -1929,9 +1941,9 @@
       "practice": "Tasks done",
       "speaking": "Recordings",
       "writing": "Texts written",
-      "streakBest": "Longest streak, days",
+      "streakBest": "Most days in a row",
       "battleWins": "Battles won",
-      "bestWpm": "Best WPM"
+      "bestWpm": "Typing speed, words a minute"
     },
     "badges": "Badges",
     "badgesCount": "{done} of {total} collected",
@@ -1979,12 +1991,12 @@
     "brave-voice": "Brave voice",
     "writer": "Writer",
     "always-here": "Always here",
-    "streak-week": "7-day streak",
-    "streak-month": "30-day streak",
+    "streak-week": "7 days in a row",
+    "streak-month": "30 days in a row",
     "twenty-tasks": "Twenty tasks",
     "all-sections": "One from every section",
     "review-week": "7 days of review",
-    "trio-ten": "Ten daily trios",
+    "trio-ten": "All tasks, 10 days",
     "first-win": "First win",
     "ten-wins": "Ten wins",
     "flawless": "Flawless battle",
@@ -2068,10 +2080,10 @@
     "benefit": {
       "cards": "{count} more cards every day",
       "tutor": "{count} questions a day to the study helper (instead of {free})",
-      "shield": "{count} streak shield every month",
+      "shield": "{count} shield every month: a missed day does not reset your count",
       "outfit": "The star cape and the Premium frame"
     },
-    "terms": "Nothing is charged automatically: you pay each time yourself. Premium gives no COIN, XP or ranking advantage.",
+    "terms": "Nothing is charged automatically: you pay each time yourself. Premium gives no coins, XP or ranking advantage.",
     "cancel": "Cancel the subscription",
     "cancelTitle": "Cancel your subscription?",
     "cancelText": "Your paid days stay until {date}. There will be no more reminders."
@@ -2102,16 +2114,16 @@
     }
   },
   "games": {
-    "title": "Language games",
-    "intro": "Every game you win gives +{coins} COIN and +{xp} XP, up to {count} games a day. The words come from your cards.",
+    "title": "Games",
+    "intro": "Every game you win gives +{coins} coin and +{xp} XP, up to {count} games a day. The words come from your own cards.",
     "allGames": "All games",
     "toPanel": "Back to the panel",
     "todayMinutes": "{count} min today",
-    "classRule": "Closed during lessons: games close when your lesson starts and open again when it ends.",
+    "classRule": "Games close during your lesson and open again by themselves after it.",
     "lockedUntil": "You have a lesson now. Games open again at {time}.",
     "staffHint": "Choose the questions, open a room and tell your group the code. The system keeps time, answers and points.",
     "status": {
-      "code": "With a code from your teacher",
+      "code": "With the code from your teacher",
       "continue": "You have an unfinished game",
       "new": "Not played yet",
       "wins": "{wins} wins in {games} games"
@@ -2126,7 +2138,7 @@
     },
     "name": {
       "word-guess": "Word Guess",
-      "word-match": "Word Match",
+      "word-match": "Find the pair",
       "spelling-bee": "Spelling Bee",
       "hangman": "Hangman",
       "sentence-builder": "Sentence Builder",
@@ -2179,7 +2191,7 @@
     "won": "Well done!",
     "lost": "Connection lost. Reconnecting…",
     "result": "{score} of {max} right",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} XP, +{coins} coin",
     "source": "Where do the questions come from?",
     "sourceQuestions": "Ready-made questions",
     "sourceDeck": "Word deck: {title}",
@@ -2240,7 +2252,7 @@
     "dates": "{from} – {to}",
     "solo": "Everyone takes part alone",
     "teamSize": "{min}–{max} people in a team",
-    "firstPrize": "{coins} COIN for 1st place",
+    "firstPrize": "{coins} coin for 1st place",
     "kind": {
       "SPEAKING": "Speaking contest",
       "SPELLING_BEE": "Spelling bee",
@@ -2550,11 +2562,11 @@
     },
     "login": {
       "q": "How do I sign in?",
-      "a": "With your student ID or phone number and a password. Your branch administrator gives them to you; there is no self-registration."
+      "a": "With a login and a password. The administrator of the centre gives them to you; you cannot register by yourself."
     },
     "password": {
       "q": "What if I forget my password?",
-      "a": "Ask your branch administrator for a temporary password. You replace it with your own when you first sign in."
+      "a": "Tell the administrator of the centre, who gives you a new one. You change it to your own at the first sign-in."
     },
     "language": {
       "q": "How do I change the language?",
@@ -2581,20 +2593,20 @@
       "a": "Yes, but it is marked as late. Your teacher decides the grade."
     },
     "money": {
-      "q": "What are XP, COIN and bolts?",
-      "a": "COIN is given for everything you finish: a task, a lesson, a game, an accepted homework. It is spent in the shop. XP shows how much you have practised and is never spent. Bolts come from battles and are exchanged for emotes. None of them is money."
+      "q": "What are coins, XP and bolts?",
+      "a": "You get coins for everything you finish: an exercise, a lesson, a game, an accepted homework. You spend them in the shop. XP shows how much you have practised: the rating is built on it, and it is never spent. Bolts come from battles and are exchanged for emotes. None of them is money."
     },
     "steps": {
       "q": "How do the sections work?",
-      "a": "There are nine sections, from Letters to Exam. All of them are open from the first day. Each section holds only its own tasks: you listen in Listening and speak in Speaking. You get COIN when you finish a task for the first time. Your English level (A1, B2 and so on) comes from the placement test."
+      "a": "There are nine sections, from Letters to Exam. All of them are open from the first day. Each section holds only its own tasks: you listen in Listening and speak in Speaking. You get coin when you finish a task for the first time. Your English level (A1, B2 and so on) comes from the placement test."
     },
     "streak": {
-      "q": "How do I keep my streak?",
-      "a": "Finish the daily tasks every day. If you miss a day, a streak shield from the shop is used automatically."
+      "q": "How do I keep my days in a row?",
+      "a": "Do at least one thing every day: an exercise, cards, a quiz or a game. If you miss a day, a shield from the shop keeps your count."
     },
     "shop": {
       "q": "Can I return something from the shop?",
-      "a": "You can cancel an item from the branch until it is handed over and get your COIN back. Digital items work at once and cannot be returned."
+      "a": "You can cancel an item from the branch until it is handed over and get your coin back. Digital items work at once and cannot be returned."
     },
     "people": {
       "q": "Can other students message me?",

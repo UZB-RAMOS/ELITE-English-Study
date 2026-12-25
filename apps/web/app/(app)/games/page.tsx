@@ -1,18 +1,19 @@
 import { getClassLock, getGameStats, getPlayMinutes, isStaff } from '@voyage/db';
 import { economyConfig, formatTime, SOON_GAMES, WORD_GAMES } from '@voyage/shared';
-import { Brain, Crown, Grid3x3, LockKeyhole, PencilLine, Puzzle } from 'lucide-react';
+import { ChessKnight, CircleDot, Grid3x3, Lightbulb, LockKeyhole, SquarePen } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { PlayTime } from '@/components/features/games/play-time';
+import { Duo } from '@/components/ui/duo';
 import { Picture } from '@/components/ui/picture';
 import { db } from '@/lib/db';
 import { requireFeature } from '@/lib/features';
 import { requireUser } from '@/lib/session';
 
 export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations('games'))('title') });
-const SOON_ICONS = { chess: Crown, draughts: Puzzle, sudoku: Grid3x3, crossword: PencilLine, memory: Brain };
+const SOON_ICONS = { chess: ChessKnight, draughts: CircleDot, sudoku: Grid3x3, crossword: SquarePen, memory: Lightbulb };
 
 export default async function GamesPage() {
   const user = await requireUser();
@@ -40,7 +41,7 @@ export default async function GamesPage() {
       </div>
       <p className="max-w-prose">{t('intro', { xp, coins, count })}</p>
       <p className={`card flex items-start gap-3 ${lock ? 'border-warning!' : ''}`} role={lock ? 'status' : undefined}>
-        <LockKeyhole className="text-warning size-5 shrink-0" aria-hidden="true" />
+        <Duo icon={LockKeyhole} className="size-6" />
         {lock ? t('lockedUntil', { time: formatTime(lock) }) : t('classRule')}
       </p>
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -72,7 +73,7 @@ export default async function GamesPage() {
             const Icon = SOON_ICONS[game];
             return (
               <li key={game} className="border-border-strong rounded-card text-muted flex items-center gap-3 border border-dashed p-4 font-medium">
-                <Icon className="size-6 shrink-0" aria-hidden="true" />
+                <Duo icon={Icon} className="size-6" />
                 {t(`soonName.${game}`)}
               </li>
             );

@@ -8,14 +8,16 @@ import { Rivals } from '@/components/features/battle/rivals';
 import { SoundToggle } from '@/components/features/battle/sound-toggle';
 import { BattleSetup, ChallengeButton, Counter, LobbyCounters } from '@/components/features/battle/setup';
 import { Avatar } from '@/components/hero/hero';
+import { Bolts, Coins } from '@/components/ui/coins';
 import { Empty } from '@/components/ui/empty';
+import { BoltGlyph } from '@/components/ui/glyphs';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
 import { requireFeature } from '@/lib/features';
 import { requireStudent } from '@/lib/session';
 
-export const metadata: Metadata = { title: 'Battle' };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: (await getTranslations('nav'))('battle') });
 const TABS = ['battle', 'rating', 'rivals', 'emotes'] as const;
 type Props = PageProps<'/battle'>;
 
@@ -52,7 +54,7 @@ async function Table({ userId, all, groupId }: { userId: string; all: boolean; g
                   <span className="sr-only">{t('ratio')}: </span>
                   {row.wins}/{row.games}
                 </span>
-                <span className="tabular-nums">{formatNumber(row.bolts)} ⚡</span>
+                <Bolts count={row.bolts} />
                 {row.userId !== userId && <ChallengeButton userId={row.userId} name={name} />}
               </li>
             );
@@ -84,7 +86,7 @@ export default async function BattlePage({ searchParams }: Props) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-3">
-        <h1 className="page-title mr-auto">Battle</h1>
+        <h1 className="page-title mr-auto">{t('tab.battle')}</h1>
         <SoundToggle />
       </div>
       {!url ? (
@@ -99,10 +101,13 @@ export default async function BattlePage({ searchParams }: Props) {
               ))}
             </dl>
             {!stats.wonToday && (
-              <p className="tile poster-cream text-2xl font-bold">{t('firstWinBanner', { times: economyConfig.battle.firstWinMultiplier })}</p>
+              <p className="tile poster-cream flex items-center gap-3 text-2xl font-bold">
+                <BoltGlyph className="size-9 shrink-0" />
+                {t('firstWinBanner', { times: economyConfig.battle.firstWinMultiplier })}
+              </p>
             )}
             <LinkTabs
-              label="Battle"
+              label={t('tab.battle')}
               tabs={TABS.map((item) => ({ href: item === 'battle' ? '/battle' : `/battle?tab=${item}`, label: t(`tab.${item}`), active: item === tab }))}
             />
             {tab === 'battle' ? (
@@ -114,8 +119,8 @@ export default async function BattlePage({ searchParams }: Props) {
             ) : (
               <>
                 <p className="card flex flex-wrap gap-x-6 gap-y-1 font-bold tabular-nums">
-                  <span>{formatNumber(stats.bolts)} ⚡</span>
-                  <span className="text-coin">{formatNumber(stats.coins)} COIN</span>
+                  <Bolts count={stats.bolts} />
+                  <Coins count={stats.coins} />
                 </p>
                 <EmoteShop emotes={emotes} />
               </>

@@ -1,10 +1,11 @@
 'use client';
 import type { QuizSection } from '@voyage/shared';
-import { Check, Coins, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { POST } from '@/app/api/practice/answers/route';
+import { CoinGlyph } from '@/components/ui/glyphs';
 import { FormError } from '@/components/ui/form-error';
 import { callRoute } from '@/lib/client-api';
 import { useRequest } from '@/lib/use-request';
@@ -75,7 +76,7 @@ export function QuizForm({ kind, slug, questions, passPercent }: Props) {
             <p className="text-xl font-bold">{t('score', { percent: done.percent })}</p>
             {done.coins > 0 && (
               <p className="flex items-center gap-2 text-2xl font-bold tabular-nums">
-                <Coins className="text-coin size-7" aria-hidden="true" />
+                <CoinGlyph className="size-8 shrink-0" />
                 {t('reward', { coins: done.coins, xp: done.xp })}
               </p>
             )}

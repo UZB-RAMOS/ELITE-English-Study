@@ -114,9 +114,9 @@ export function TypingBox({ text, seconds, rules, speedometer = true, lang = 'en
       <div className="flex items-center justify-between gap-4 text-lg font-bold tabular-nums">
         <span>
           <span className="sr-only">{seconds === null ? t('elapsed') : t('left')}: </span>
-          {left} s
+          {t('seconds', { count: left })}
         </span>
-        {speedometer && <span className="text-accent">{wpm} WPM</span>}
+        {speedometer && <span className="text-accent">{t('wpm', { wpm })}</span>}
       </div>
       <div className="relative">
         <div

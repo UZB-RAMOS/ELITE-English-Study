@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { POST } from '@/app/api/surveys/route';
+import { Coins } from '@/components/ui/coins';
 import { Dialog } from '@/components/ui/dialog';
 import { FormError } from '@/components/ui/form-error';
 import { callRoute } from '@/lib/client-api';
@@ -41,7 +42,7 @@ export function SurveyCard({ sessionId, lesson, group, reward }: Props) {
         onOpenChange={(open) => !open && result?.ok && router.refresh()}
         trigger={
           <button type="button" className="btn btn-primary shrink-0">
-            {t('open')} (+{reward} COIN)
+            {t('open')} <Coins count={reward} plus />
           </button>
         }
       >

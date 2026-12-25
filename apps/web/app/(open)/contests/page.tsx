@@ -3,6 +3,7 @@ import { Clapperboard, Mic, MessagesSquare, SpellCheck, type LucideIcon } from '
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { Duo } from '@/components/ui/duo';
 import { Empty } from '@/components/ui/empty';
 import { db } from '@/lib/db';
 import { requireFeature } from '@/lib/features';
@@ -63,7 +64,7 @@ export default async function ContestsPage() {
                     <li key={contest.id}>
                       <Link href={`/contests/${contest.slug}`} className="card hover:bg-surface-2 flex h-full gap-4">
                         <span className="bg-accent text-accent-contrast rounded-card grid size-14 shrink-0 place-items-center">
-                          <Icon className="size-7" aria-hidden="true" />
+                          <Duo icon={Icon} className="size-8" />
                         </span>
                         <span className="min-w-0 flex-1 space-y-1">
                           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">

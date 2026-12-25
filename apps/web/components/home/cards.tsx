@@ -9,6 +9,7 @@ import { CourseMap } from '@/components/features/course-map';
 import { SurveyCard } from '@/components/features/survey-card';
 import { Avatar } from '@/components/hero/hero';
 import { Countdown } from '@/components/ui/countdown';
+import { Duo } from '@/components/ui/duo';
 import { Mascot } from '@/components/ui/mascot';
 import { db } from '@/lib/db';
 import { getPendingSurvey, getStudentCourses } from '@/lib/student';
@@ -192,7 +193,7 @@ export async function PremiumPromo({ userId }: Props) {
   return (
     <section className="tile flex h-full flex-col gap-2">
       <h2 className="flex items-center gap-2 text-xl font-bold">
-        <Crown className="text-coin size-5" aria-hidden="true" />
+        <Duo icon={Crown} className="size-7" />
         {t('chip')}
       </h2>
       <p>{active && premium ? t('active', { date: formatShortDate(premium.until) }) : t('off')}</p>

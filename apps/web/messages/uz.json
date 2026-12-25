@@ -44,9 +44,9 @@
     "erase": "Shaxsiy maʼlumotni oʻchirish",
     "eraseTitle": "Shaxsiy maʼlumot oʻchirilsinmi?",
     "eraseText": "Ism, telefon, kirish va yozgan matnlari oʻchadi. Coin va toʻlov yozuvlari ismsiz qoladi.",
-    "balances": "{coin} coin, {xp} XP",
+    "balances": "{coin} coin, {xp} ball",
     "day": "Sana",
-    "marked": "{done}/{total} belgilandi",
+    "marked": "Davomat: {done}/{total}",
     "attendanceLocked": "Tahrirlash muddati tugagan yoki dars hali boshlanmagan. Oʻzgartirish uchun administratorga murojaat qiling.",
     "allPresent": "Qolgan {count} tasi bor edi",
     "gift": "Oʻquvchiga coin berish",
@@ -56,7 +56,7 @@
     "amount": "Miqdor",
     "amountSigned": "Miqdor (ayirish uchun minus)",
     "reason": "Sabab",
-    "currency": "Valyuta",
+    "currency": "Nimani",
     "homeworkEmpty": "Tekshiriladigan vazifa yoʻq.",
     "task": "Topshiriq matni",
     "file": "Ilova qilingan fayl",
@@ -94,9 +94,9 @@
     "bySource": "Coin manbalari",
     "times": "Marta",
     "stat": {
-      "students": "Faol hisobli oʻquvchilar",
-      "activeWeek": "7 kunda faol",
-      "retention": "Qaytib kelganlar",
+      "students": "Jami oʻquvchi",
+      "activeWeek": "Shu hafta mashq qilgan",
+      "retention": "Bu hafta yana qaytgan",
       "attendanceRate": "Davomat",
       "homework": "Topshirilgan vazifalar",
       "homeworkWaiting": "Tekshiruv kutmoqda",
@@ -127,7 +127,7 @@
     "newEvent": "Yangi tadbir",
     "newClub": "Yangi toʻgarak",
     "came": "Keldimi",
-    "queue": "Tekshiruv navbati",
+    "queue": "Tekshirish kerak boʻlganlar",
     "noQueue": "Tekshiriladigan post yoki izoh yoʻq.",
     "item": {
       "POST": "Post",
@@ -219,7 +219,7 @@
     "seasonClosed": "{date} da yopilgan, {count} ta natija saqlangan",
     "flagsText": "Oʻchirilgan boʻlim menyudan yoʻqoladi va ochilmaydi. Maʼlumotlar saqlanib qoladi.",
     "flag": {
-      "battle": "Battle",
+      "battle": "Bellashuv",
       "typing": "Tez yozish",
       "games": "Til oʻyinlari va viktorina",
       "blog": "Blog",
@@ -294,26 +294,26 @@
     },
     "screen": {
       "groups": "Guruhlar",
-      "attendance": "Davomat belgilash",
-      "homework": "Ishlarni tekshirish",
-      "extra-classes": "Qoʻshimcha darslar",
+      "attendance": "Davomat",
+      "homework": "Vazifalar",
+      "extra-classes": "Qoʻshimcha dars",
       "events": "Tadbir va toʻgaraklar",
       "contests": "Tanlovlar",
-      "moderation": "Moderatsiya",
+      "moderation": "Blog postlari",
       "users": "Foydalanuvchilar",
       "payments": "Toʻlovlar",
       "orders": "Doʻkon buyurtmalari",
       "broadcast": "Eʼlon yuborish",
-      "analytics": "Tahlil",
+      "analytics": "Statistika",
       "seasons": "Mavsumlar",
-      "economy": "Iqtisodiyot",
+      "economy": "Coin qoidalari",
       "flags": "Boʻlimlarni yoqish",
       "content": "Kurs fayllari",
-      "requests": "Shaxsiy maʼlumot soʻrovlari",
-      "audit": "Audit jurnali",
+      "requests": "Maʼlumot soʻrovlari",
+      "audit": "Amallar tarixi",
       "timetable": "Dars jadvali",
       "debts": "Qarzdorlar",
-      "data": "Maʼlumotlar"
+      "data": "Sayt mazmuni"
     },
     "resource": {
       "groups": "Guruhlar",
@@ -329,14 +329,14 @@
       "words": "Soʻzlar",
       "practiceTasks": "Mashqlar",
       "placementQuestions": "Daraja testi savollari",
-      "battleQuestions": "Battle savollari",
+      "battleQuestions": "Bellashuv savollari",
       "typingTexts": "Tez yozish matnlari",
       "events": "Tadbirlar",
       "clubs": "Toʻgaraklar",
       "contests": "Tanlovlar",
       "contestTopics": "Tanlov mavzulari",
       "products": "Doʻkon buyumlari",
-      "emotes": "Emotsiyalar",
+      "emotes": "Smayliklar",
       "contentBlocks": "Sayt matnlari"
     },
     "option": {
@@ -356,7 +356,7 @@
       "WRITING": "Yozish",
       "LISTENING": "Tinglash",
       "PROJECT": "Loyiha",
-      "UPLOAD": "Fayl topshirish",
+      "UPLOAD": "Fayl yuborish",
       "SINGLE": "Bitta javob",
       "MULTIPLE": "Bir nechta javob",
       "SHORT": "Qisqa javob",
@@ -382,7 +382,7 @@
       "DICTATION": "Diktant",
       "COURSE": "Kurs matni",
       "RACE": "Poyga",
-      "GRAND_PRIX": "Grand Prix",
+      "GRAND_PRIX": "Haftalik poyga",
       "SPEAKING_CLUB": "Suhbat klubi",
       "MOVIE_CLUB": "Kino klubi",
       "GRAMMAR_CLINIC": "Grammatika soati",
@@ -399,7 +399,7 @@
       "FRAME": "Ramka",
       "BACKGROUND": "Fon",
       "COIN": "Coin",
-      "XP": "XP",
+      "XP": "Ball",
       "BATTLE_BOLT": "Chaqmoq",
       "en": "Inglizcha",
       "STUDENT": "Oʻquvchi",
@@ -451,7 +451,7 @@
       "moduleId": "Modul",
       "block": "Blok",
       "maxCoins": "Eng koʻp coin (boʻsh: umumiy qoida)",
-      "xp": "XP (boʻsh: umumiy qoida)",
+      "xp": "Ball (boʻsh: umumiy qoida)",
       "lessonId": "Dars",
       "type": "Turi",
       "audioKey": "Audio",
@@ -511,7 +511,7 @@
       "desk": "Qabul",
       "timetable": "Jadval",
       "attendance": "Davomat",
-      "homework": "Ishlar"
+      "homework": "Vazifalar"
     },
     "desk": {
       "title": "Administrator oynasi",
@@ -546,17 +546,17 @@
       "income": "Shu oy tushumi",
       "today": "Bugun: {sum}",
       "incomeChart": "Oylar boʻyicha tushum",
-      "active": "Faol oʻquvchilar",
-      "activeText": "Shu kuni saytda dars, test yoki oʻyin qilganlar.",
-      "waiting": "Kutayotgan ishlar",
+      "active": "Har kuni nechta oʻquvchi mashq qildi",
+      "activeText": "Dars, test yoki oʻyin qilganlar, oxirgi 14 kun.",
+      "waiting": "Tekshirishni kutmoqda",
       "waitingNone": "Hamma ish bajarilgan. Yangisi kelsa, shu yerda koʻrinadi.",
-      "debt": "Yigʻilmagan toʻlov",
+      "debt": "Qarzlar",
       "debtors": "{count} oʻquvchi",
       "all": "Hammasi",
       "newest": "Yangi oʻquvchilar",
       "groups": "Guruhlar davomati",
-      "groupsText": "Oxirgi 14 kundagi belgilangan darslar.",
-      "actions": "Soʻnggi amallar",
+      "groupsText": "Oxirgi 14 kun.",
+      "actions": "Oxirgi amallar",
       "noActions": "Hali amal yoʻq.",
       "system": "Tizim",
       "noStudents": "Hali oʻquvchi yoʻq. Birinchisini qabul oynasida qoʻshing."
@@ -645,38 +645,38 @@
     "notCounted": "Hisoblanishi uchun kamida 30 ta toʻgʻri belgi va 60% aniqlik kerak.",
     "record": "Yangi shaxsiy rekord!",
     "finished": "Natijangiz saqlandi",
-    "raw": "Xatolar bilan",
+    "raw": "Xatolar bilan birga",
     "accuracy": "Aniqlik",
-    "consistency": "Barqarorlik",
+    "consistency": "Bir maromda yozish",
     "time": "Vaqt",
-    "speedometer": "Spidometrni koʻrsatish",
+    "speedometer": "Yozayotganda tezlikni koʻrsatish",
     "wordsHint": "Boʻsh joy keyingi soʻzga oʻtkazadi, orqaga qaytib boʻlmaydi.",
-    "courseGoal": "Oʻtish uchun: aniqlik kamida {accuracy}%, tezlik kamida {wpm} WPM.",
+    "courseGoal": "Oʻtish uchun: aniqlik kamida {accuracy}%, tezlik daqiqasiga kamida {wpm} soʻz.",
     "passed": "Oʻtildi",
     "zones": "Ranglar qaysi barmoq bosishini koʻrsatadi. Qalin ramkali tugmalar shu darsda.",
     "rival": "Raqib",
-    "bot": "Bot, {wpm} WPM",
-    "ghost": "Sharpa",
-    "ghostWith": "Sharpa, {wpm} WPM",
-    "ghostLocked": "Sharpa — eng yaxshi poygangiz. U ochilishi uchun avval bitta poyga qiling.",
+    "bot": "Kompyuter, {wpm} soʻz/daq",
+    "ghost": "Oʻz rekordim",
+    "ghostWith": "Oʻz rekordim, {wpm} soʻz/daq",
+    "ghostLocked": "Oʻz rekordingiz bilan bellashish uchun avval bitta poygani tugating.",
     "raceStart": "Poygani boshlash",
     "you": "Siz",
-    "myRecord": "Rekord: {wpm} WPM",
+    "myRecord": "Rekordingiz: daqiqasiga {wpm} soʻz",
     "myRank": "{rank}-oʻrin",
-    "noRank": "hali oʻrin yoʻq",
+    "noRank": "reytingda hali yoʻqsiz",
     "noResults": "Hali natija yoʻq. Birinchi boʻling.",
     "modes": "Rejimlar",
-    "storiesHint": "Keyingi hikoya yozish rekordingiz oshganda ochiladi.",
-    "storyLocked": "Bu hikoya {wpm} WPM rekord bilan ochiladi.",
-    "needWpm": "{wpm} WPM kerak",
-    "top": "Eng tez 10",
-    "prix": "Gran-pri",
-    "prixStage": "{year}-yil mavsumi · {number}-bosqich / {total}",
-    "attempts": "Urinishlar: {left}/{total}",
-    "prixOpen": "Bugungi saralash",
-    "prixStart": "Saralashni boshlash",
+    "storiesHint": "Qancha tez yozsangiz, shuncha koʻp hikoya ochiladi.",
+    "storyLocked": "Bu hikoya daqiqasiga {wpm} ta soʻz yozganingizda ochiladi.",
+    "needWpm": "Daqiqasiga {wpm} soʻz yozsangiz ochiladi",
+    "top": "Eng tez yozadigan 10 kishi",
+    "prix": "Haftalik poyga",
+    "prixStage": "{year}-yil, {number}-hafta",
+    "attempts": "Bugun {total} ta urinishdan {left} tasi qoldi",
+    "prixOpen": "Poygaga kirish",
+    "prixStart": "Poygani boshlash",
     "prixWarning": "Urinish boshlangan zahoti sarflanadi, sahifadan chiqsangiz ham qaytmaydi.",
-    "prixUsed": "Bugungi urinishlar tugadi. Eng yaxshi natija: {wpm} WPM.",
+    "prixUsed": "Bugungi urinishlar tugadi. Eng yaxshi natija: {wpm} soʻz/daq.",
     "prixTab": {
       "day": "Bugungi natijalar",
       "season": "Mavsum hisobi",
@@ -686,7 +686,7 @@
     "points": "{count} ochko",
     "prixRules": {
       "attempts": "Har kuni {attempts} ta urinish bor, eng yaxshisi hisobga olinadi.",
-      "week": "Mavsum {total} haftalik bosqichdan iborat. Bosqich ichida har kuni yangi matn chiqadi.",
+      "week": "Poyga {total} hafta davom etadi. Har kuni yangi matn chiqadi.",
       "midnight": "Yarim tunda kunlik oʻrin mavsum ochkosiga aylanadi.",
       "fair": "Nusxa qoʻyish va dastur yordami natijani bekor qiladi."
     },
@@ -695,8 +695,8 @@
     "live": "Jonli raqiblar",
     "liveFind": "Raqib topish",
     "liveWaiting": "Raqiblar kutilmoqda: {count} s",
-    "liveNobody": "Hozir raqib yoʻq. Bot yoki soya bilan poyga qiling.",
-    "livePlace": "{place}-oʻrin, {wpm} WPM",
+    "liveNobody": "Hozir raqib yoʻq. Kompyuter yoki oʻz rekordingiz bilan poyga qiling.",
+    "livePlace": "{place}-oʻrin, {wpm} soʻz/daq",
     "liveConnecting": "Ulanmoqda…",
     "liveElsewhere": "Poyga boshqa oynada ochilgan.",
     "liveHere": "Shu yerda davom etish",
@@ -705,11 +705,11 @@
       "words": "Soʻzlar",
       "phrases": "Iboralar",
       "dictation": "Diktant",
-      "course": "Kurs",
+      "course": "Klaviatura",
       "race": "Poyga"
     },
     "wordLevel": "Daraja",
-    "seconds": "{count} s",
+    "seconds": "{count} soniya",
     "topic": "Mavzu",
     "topicName": {
       "friends": "Doʻstlar",
@@ -764,38 +764,40 @@
         "text": "Oʻzingizga oʻn yildan keyin"
       }
     },
-    "tier": "{tier}-tezlik toifasi",
-    "tierNext": "Keyingi toifa {wpm} WPM rekorddan boshlanadi.",
+    "tier": "Tezligingiz: {tier}-daraja",
+    "tierNext": "Daqiqasiga {wpm} soʻz yozsangiz, keyingi darajaga oʻtasiz.",
     "today": "Bugun eng tezlar",
     "updated": "{time} da yangilandi. Har {minutes} daqiqada yangilanadi.",
     "pointsOf": "{place}-oʻrin: {points}",
-    "reward": "+{xp} XP",
-    "rewardCoins": "+{xp} XP, +{coins} COIN",
-    "title": "Tez yozish"
+    "reward": "+{xp} ball",
+    "rewardCoins": "+{xp} ball, +{coins} coin",
+    "title": "Tez yozish",
+    "wpm": "{wpm} soʻz/daq",
+    "speed": "Daqiqasiga soʻz"
   },
   "battle": {
-    "notConnected": "Battle hozir ulanmagan. Real vaqt xizmati sozlangach ochiladi.",
-    "online": "Hozir onlayn",
-    "today": "Bugungi janglar",
-    "bolts": "Chaqmoq",
+    "notConnected": "Bellashuv hozir ishlamayapti. Jonli oʻyin xizmati yoqilgach ochiladi.",
+    "online": "Hozir saytda",
+    "today": "Bugungi bellashuvlar",
+    "bolts": "Chaqmoqlarim",
     "streak": "Ketma-ket gʻalaba",
-    "wins": "Gʻalaba / jang",
-    "firstWinBanner": "Bugungi birinchi gʻalaba: ×{times} ⚡",
-    "trackLabel": "Yoʻnalish",
-    "levelLabel": "Daraja",
+    "wins": "Gʻalaba / oʻyin",
+    "firstWinBanner": "Bugungi birinchi gʻalabaga {times} barobar koʻp chaqmoq beriladi",
+    "trackLabel": "Nimadan bellashasiz?",
+    "levelLabel": "Qiyinligi",
     "level": {
       "EASY": "Boshlangʻich",
       "MEDIUM": "Oʻrta",
       "HARD": "Qiyin"
     },
-    "branchOnly": "Faqat filialimdan",
+    "branchOnly": "Raqib faqat oʻz filialimdan boʻlsin",
     "find": "Raqib topish",
-    "room": "Xona ochish",
-    "bot": "Bot bilan mashq",
-    "botNote": "Mashq uchun chaqmoq berilmaydi.",
+    "room": "Doʻst bilan oʻynash",
+    "bot": "Kompyuter bilan mashq",
+    "botNote": "Kompyuter bilan mashqda chaqmoq berilmaydi.",
     "searching": "Raqib qidirilmoqda…",
     "cancel": "Bekor qilish",
-    "nobody": "Hozircha raqib topilmadi. Bot bilan mashq qilasizmi?",
+    "nobody": "Hozircha raqib topilmadi. Kompyuter bilan mashq qilasizmi?",
     "roomHint": "Doʻstlaringizni havola yoki kod bilan chaqirasiz.",
     "seats": "Joylar",
     "who": "Kimlar uchun",
@@ -808,23 +810,23 @@
     "codeLabel": "Xona kodi",
     "joinRoom": "Kirish",
     "lobby": "Xona: {count}/{total}",
-    "lobbyWait": "Oʻyinchilar kutilmoqda. Joylar toʻlsa, jang oʻzi boshlanadi.",
+    "lobbyWait": "Oʻyinchilar kutilmoqda. Joylar toʻlsa, bellashuv oʻzi boshlanadi.",
     "copyLink": "Havolani nusxalash",
     "copied": "Nusxalandi",
     "startNow": "Hozir boshlash",
     "leave": "Chiqish",
-    "leaveWarning": "Chiqsangiz, jang magʻlubiyat hisoblanadi.",
+    "leaveWarning": "Chiqsangiz, magʻlub hisoblanasiz.",
     "leaveYes": "Baribir chiqaman",
     "stay": "Qolaman",
     "sound": "Ovoz",
     "players": "Oʻyinchilar",
     "you": "Siz",
-    "botName": "Bot",
+    "botName": "Kompyuter",
     "left": "Chiqib ketdi",
     "offline": "Aloqa uzildi",
     "answered": "Javob berdi",
     "host": "Xona egasi",
-    "emotes": "Emotsiyalar",
+    "emotes": "Smayliklar",
     "question": "{number}/{total}-savol",
     "seconds": "{count} s",
     "waiting": "Javob qabul qilindi. Boshqalar kutilmoqda…",
@@ -836,26 +838,26 @@
     "counting": "Natija hisoblanmoqda…",
     "won": "Gʻalaba!",
     "place": "{rank}-oʻrin",
-    "summary": "{score} ball · {correct}/{total} toʻgʻri",
-    "xp": "XP",
-    "firstWin": "Birinchi gʻalaba ×2",
+    "summary": "{total} ta savoldan {correct} tasi toʻgʻri, {score} ochko",
+    "xp": "ball",
+    "firstWin": "Birinchi gʻalaba: chaqmoq 2 barobar",
     "flawless": "Xatosiz!",
-    "rematch": "Yana jang",
+    "rematch": "Yana bir marta",
     "rematchWait": "Raqib kutilmoqda…",
     "share": "Ulashish",
     "shareFooter": "Men bilan bellashing!",
-    "toBattle": "Battle bosh sahifasi",
+    "toBattle": "Bellashuv sahifasiga",
     "group": "Guruhim",
     "everyone": "Hamma",
-    "noGroupTable": "Guruhda hozircha boshqa oʻyinchi yoʻq. Birinchi boʻlib jang qiling!",
-    "noTable": "Hozircha janglar yoʻq.",
-    "ratio": "Gʻalaba / jang",
+    "noGroupTable": "Guruhda hozircha boshqa oʻyinchi yoʻq. Birinchi boʻlib oʻynang!",
+    "noTable": "Hozircha hech kim oʻynamagan.",
+    "ratio": "Gʻalaba / oʻyin",
     "challenge": "Chaqirish",
-    "challengeName": "Jangga chaqirish: {name}",
-    "invited": "{name} sizni jangga chaqirdi",
+    "challengeName": "Bellashuvga chaqirish: {name}",
+    "invited": "{name} sizni bellashuvga chaqirdi",
     "accept": "Qabul qilish",
     "refuse": "Rad etish",
-    "declined": "{name} hozir jang qila olmaydi.",
+    "declined": "{name} hozir oʻynay olmaydi.",
     "looking": "Men raqib qidiryapman",
     "lookingOn": "Siz roʻyxatdasiz. 15 daqiqadan keyin oʻzi oʻchadi.",
     "lookingOff": "Siz hech qaysi roʻyxatda yoʻqsiz",
@@ -865,8 +867,8 @@
     "myGroup": "Guruhim",
     "noRivals": "Hozircha hech kim raqib qidirmayapti",
     "noRivalsHint": "«Men raqib qidiryapman»ni yoqing — kimdir kirishi bilan sizni birinchi boʻlib chaqirishadi.",
-    "slots": "Jangdagi 4 ta emotsiya",
-    "slotsHint": "«Joylash»ni bosing, keyin joyni tanlang. Kompyuterda sudrab olib borsa ham boʻladi.",
+    "slots": "Bellashuvda ishlatadigan 4 ta smaylik",
+    "slotsHint": "Smaylik ostidagi «Joylash»ni bosing, keyin joyni tanlang.",
     "slotWith": "{number}-joy: {name}",
     "slotEmpty": "{number}-joy boʻsh",
     "chooseSlot": "{name}: endi joyni tanlang",
@@ -888,10 +890,10 @@
       "CLASS_TIME": "Dars vaqtida oʻyinlar yopiq."
     },
     "tab": {
-      "battle": "Battle",
+      "battle": "Bellashuv",
       "rating": "Reyting",
       "rivals": "Raqiblar",
-      "emotes": "Emotsiyalar"
+      "emotes": "Smayliklar"
     },
     "track": {
       "VOCABULARY": "Soʻzlar",
@@ -945,14 +947,14 @@
   },
   "wallet": {
     "COIN": "Coin",
-    "XP": "XP",
-    "BATTLE_BOLT": "Battle chaqmoqlari",
-    "title": "Hamyon",
+    "XP": "Ball",
+    "BATTLE_BOLT": "Chaqmoq",
+    "title": "Coin va ballarim",
     "tabs": "Hamyon turi",
     "about": {
-      "COIN": "Har bir bajarilgan mashq, dars va oʻyin uchun beriladi, doʻkonda sarflanadi.",
-      "XP": "Qancha mashq qilganingizni koʻrsatadi va reytingda hisoblanadi. Sarflanmaydi.",
-      "BATTLE_BOLT": "Battle janglarida yigʻiladi, emotsiyalarga sarflanadi."
+      "COIN": "Har bir mashq, dars va oʻyin uchun beriladi. Doʻkonda sarflaysiz.",
+      "XP": "Qancha shugʻullanganingizni koʻrsatadi. Reytingdagi oʻrningiz shunga qarab chiqadi. Sarflanmaydi.",
+      "BATTLE_BOLT": "Bellashuvda yigʻiladi, smayliklarga sarflanadi."
     },
     "empty": "Bu oyda oʻzgarish yoʻq.",
     "reason": {
@@ -961,32 +963,38 @@
       "MODULE_GIFT": "Modul sovgʻasi",
       "SURVEY": "Dars haqida fikr",
       "TEACHER": "Ustozdan",
-      "LEVEL": "Yangi bosqich",
-      "LEVEL_SKIP": "Bosqichni coin bilan ochish",
-      "TRIO": "Kunlik uchlik",
-      "STREAK": "Seriya bonusi",
+      "LEVEL": "Yangi daraja",
+      "LEVEL_SKIP": "Darajani coin bilan ochish",
+      "TRIO": "Bugungi vazifalar",
+      "STREAK": "Ketma-ket kunlar uchun",
       "CHANNEL": "Telegram kanaliga qoʻshilish",
       "PURCHASE": "Doʻkondagi xarid",
       "REFUND": "Xarid bekor qilindi",
-      "EMOTE": "Emotsiya xaridi",
-      "BATTLE": "Battle",
+      "EMOTE": "Smaylik xaridi",
+      "BATTLE": "Bellashuv",
       "CONTEST": "Tanlov mukofoti",
       "SEASON": "Mavsum mukofoti",
       "VOCABULARY": "Soʻz kartochkalari",
-      "PRACTICE": "Mashq markazi",
+      "PRACTICE": "Mashq",
       "GAME": "Oʻyin",
       "ADJUSTMENT": "Administrator tuzatishi",
       "HOMEWORK": "Qabul qilingan uy vazifasi"
+    },
+    "short": {
+      "COIN": "coin",
+      "XP": "ball",
+      "BATTLE_BOLT": "chaqmoq"
     }
   },
   "streak": {
-    "label": "{count} kunlik seriya",
-    "title": "Seriya",
-    "text": "Har kuni bitta ish qiling: kartochka, mashq, test yoki oʻyin. Bir kun oʻtkazib yuborsangiz, seriya noldan boshlanadi.",
-    "best": "Eng uzun seriya",
+    "label": "{count} kun ketma-ket",
+    "title": "Ketma-ket kunlar",
+    "text": "Har kuni kamida bitta ish qiling: kartochka, mashq, test yoki oʻyin. Bir kun oʻtkazib yuborsangiz, hisob noldan boshlanadi.",
+    "best": "Eng koʻp ketma-ket kun",
     "shields": "Himoya qalqonlari",
     "shieldText": "Qalqon bitta oʻtkazib yuborilgan kunni saqlab qoladi.",
-    "getShield": "Qalqon olish"
+    "getShield": "Qalqon olish",
+    "short": "kun"
   },
   "common": {
     "signOut": "Chiqish",
@@ -1011,7 +1019,10 @@
     "demo": "demo",
     "previousMonth": "Oldingi oy",
     "nextMonth": "Keyingi oy",
-    "pictureMissing": "Rasm hozircha ochilmadi"
+    "pictureMissing": "Rasm hozircha ochilmadi",
+    "coins": "{count} coin",
+    "points": "{count} ball",
+    "bolts": "{count} chaqmoq"
   },
   "errors": {
     "BAD_REQUEST": "Maʼlumotlar toʻliq emas. Maydonlarni tekshirib, qayta yuboring.",
@@ -1061,9 +1072,9 @@
   },
   "nav": {
     "dashboard": "Asosiy",
-    "courses": "Kurslarim",
-    "practice": "Mashq markazi",
-    "battle": "Battle",
+    "courses": "Darslarim",
+    "practice": "Mashqlar",
+    "battle": "Bellashuv",
     "typing": "Tez yozish",
     "games": "Oʻyinlar",
     "leaderboard": "Reyting",
@@ -1073,12 +1084,12 @@
     "events": "Tadbirlar",
     "payments": "Toʻlovlar",
     "profile": "Profil",
-    "work": "Mening ishlarim",
+    "work": "Vazifalarim",
     "family": "Farzandlarim",
     "fold": "Menyuni yigʻish",
     "short": {
-      "practice": "Mashq",
-      "courses": "Kurslar",
+      "practice": "Mashqlar",
+      "courses": "Darslar",
       "leaderboard": "Reyting"
     }
   },
@@ -1130,7 +1141,7 @@
     "group": {
       "LESSON": "Darslar",
       "HOMEWORK": "Vazifalar",
-      "STREAK": "Seriya",
+      "STREAK": "Ketma-ket kunlar",
       "COIN": "Coin",
       "TUITION": "Toʻlovlar",
       "SEASON": "Mavsum",
@@ -1138,7 +1149,7 @@
       "CONTEST": "Tanlovlar",
       "ORDER": "Xaridlar",
       "MODERATION": "Blog va arizalar",
-      "BATTLE": "Battle",
+      "BATTLE": "Bellashuv",
       "BROADCAST": "Eʼlonlar"
     },
     "text": {
@@ -1167,8 +1178,8 @@
         "text": "«{title}»: ustoz izohini oʻqib, tuzating."
       },
       "STREAK": {
-        "title": "{days} kunlik seriya!",
-        "text": "Ertaga ham keling, seriya davom etadi."
+        "title": "{days} kun ketma-ket!",
+        "text": "Ertaga ham keling, hisob davom etadi."
       },
       "COIN": {
         "title": "+{coins} coin",
@@ -1176,7 +1187,7 @@
       },
       "COIN_MISMATCH": {
         "title": "Balans tekshiruvi",
-        "text": "{count} ta hamyon daftarga mos kelmadi. Audit jurnalini oching."
+        "text": "{count} ta hamyon hisobga mos kelmadi. «Amallar tarixi»ni oching."
       },
       "TUITION_DUE": {
         "title": "Oʻqish uchun toʻlov",
@@ -1239,8 +1250,8 @@
         "text": "Sababini administratordan soʻrang."
       },
       "BATTLE": {
-        "title": "Jangga chaqiruv",
-        "text": "{name} sizni jangga chaqirdi. Xona hali ochiq boʻlsa, kiring."
+        "title": "Bellashuvga chaqiruv",
+        "text": "{name} sizni bellashuvga chaqirdi. Xona hali ochiq boʻlsa, kiring."
       },
       "LESSON_MOVED": {
         "title": "Dars vaqti oʻzgardi",
@@ -1394,13 +1405,13 @@
       }
     },
     "formats": {
-      "title": "Har dars yangi formatda",
+      "title": "Darsda nimalar qilasiz",
       "list": "Dars formatlari",
       "play": "Ketma-ket koʻrsatish",
       "pause": "Shu formatda toʻxtash",
       "about": {
         "1": "Alifbo va tovushlar. Har bir harfni eshitib, takrorlaysiz.",
-        "2": "Kartochka soʻzni aynan unuta boshlaganingizda qaytaradi.",
+        "2": "Kartochkadagi soʻz siz uni unuta boshlaganingizda yana chiqadi.",
         "3": "Qisqa suhbatlarni oddiy yoki sekin tezlikda tinglaysiz.",
         "4": "Ovozingizni yozasiz, ustoz tinglab, izoh qoldiradi.",
         "5": "Qisqa matn oʻqiysiz va savollarga matndan javob topasiz.",
@@ -1412,8 +1423,8 @@
       }
     },
     "level": {
-      "title": "Darajangiz qaysi zinada?",
-      "text": "Zinani bosing: shu darajada nimalarga qodir boʻlishingizni koʻrasiz.",
+      "title": "Ingliz tilingiz qaysi darajada?",
+      "text": "Zinani bosing: shu darajada nimalar qila olishingizni koʻrasiz.",
       "stairs": "Kitoblardan yasalgan zina, har birida bitta daraja",
       "can": {
         "PRE_A1": "Harflar, sonlar va ranglarni bilasiz, salomlasha olasiz.",
@@ -1434,7 +1445,7 @@
     "playTitle": "Oʻynab oʻrganing",
     "signIn": "Kirish",
     "words": "Soʻzlar",
-    "wordsText": "Kuniga koʻpi bilan {count} ta kartochka. Unutayotgan soʻzingiz aynan oʻz vaqtida qaytib keladi.",
+    "wordsText": "Kuniga koʻpi bilan {count} ta kartochka. Soʻz siz uni unuta boshlaganingizda yana chiqadi.",
     "parents": "Bola uchun xavfsiz joy",
     "events": "Yaqin tadbirlar",
     "contact": "Bogʻlanish",
@@ -1454,7 +1465,7 @@
     "speed": "Tezlik",
     "accuracy": "Aniqlik",
     "again": "Keyingi gap",
-    "duelText": "Ikki oʻquvchiga bir xil savol. Toʻgʻri va tez javobga koʻproq ball.",
+    "duelText": "Ikki oʻquvchiga bir xil savol beriladi. Tez va toʻgʻri javob bergan yutadi.",
     "duelAsk": "Bu soʻz nimani anglatadi?",
     "duelRight": "Toʻgʻri!",
     "duelNext": "Yana bir savol",
@@ -1465,7 +1476,7 @@
     "emblem": "Maktab gerbi, tilla 3D model",
     "duelWrong": "Bu safar emas. Toʻgʻrisi belgilandi.",
     "badges": "{count} ta nishon yigʻing",
-    "badgesText": "Birinchi dars, yetti kunlik seriya, birinchi gʻalaba: har bir yutuq uchun bitta nishon.",
+    "badgesText": "Birinchi dars, 7 kun ketma-ket mashq, birinchi gʻalaba: har bir yutuq uchun bitta nishon.",
     "lastTitle": "Birinchi darsda koʻrishamiz"
   },
   "seo": {
@@ -1503,58 +1514,58 @@
     "news": "Yangiliklar",
     "class": "Keyingi dars",
     "classNow": "Dars ketmoqda",
-    "classIn": "Boshlanishiga <time></time>",
+    "classIn": "Boshlanishiga <time></time> qoldi",
     "noClass": "Jadvalda hali dars yoʻq. Vaqti belgilansa, shu yerda koʻrinadi.",
-    "checkIn": "Darsdaman",
+    "checkIn": "Keldim",
     "checkedIn": "Kelganingiz belgilandi",
-    "checkInHint": "Belgilash dars boshlanishidan 15 daqiqa oldin ochiladi.",
+    "checkInHint": "«Keldim» tugmasi dars boshlanishiga 15 daqiqa qolganda chiqadi.",
     "lesson": "Hozirgi dars",
     "place": "{module}-modul, {lesson}-dars",
-    "progress": "{total} tadan {done} ta dars, {percent}%",
+    "progress": "{total} ta darsdan {done} tasi oʻtildi, {percent}%",
     "start": "Darsni ochish",
     "wholeCourse": "Butun kurs",
     "finished": "Kurs tugadi. Zoʻr natija!",
     "noCourse": "Siz hali guruhga qoʻshilmagansiz. Ustozingiz yoki administrator qoʻshgach, darslar shu yerda chiqadi.",
-    "words": "Kunlik soʻzlar",
-    "wordsLeft": "{count, plural, =0 {Bugungi kartochkalar tugadi} other {Bugun # ta kartochka kutyapti}}",
+    "words": "Bugungi soʻzlar",
+    "wordsLeft": "{count, plural, =0 {Bugungi soʻzlar tugadi} other {Bugun # ta soʻzni takrorlang}}",
     "wordsDone": "Bugungi takror bajarildi. Ertaga davom etamiz.",
     "wordsLearned": "{learned} ta soʻz oʻrganildi",
-    "wordsStart": "Kartochkalarni boshlash",
+    "wordsStart": "Soʻzlarni takrorlash",
     "group": "Mening guruhim",
     "teacher": "Ustoz: {name}",
     "you": "Siz",
-    "courseMap": "Kurs xaritasi",
-    "season": "{number}-mavsum",
-    "seasonEnds": "Tugashiga <time></time>",
-    "seasonPlace": "{rank}-oʻrindasiz, {xp} XP",
-    "seasonNone": "Bu mavsumda hali XP yigʻmadingiz. Birinchi dars yoki mashq sizni reytingga olib chiqadi.",
+    "courseMap": "Darslar roʻyxati",
+    "season": "{number}-mavsum reytingi",
+    "seasonEnds": "Tugashiga <time></time> qoldi",
+    "seasonPlace": "Siz {rank}-oʻrindasiz: {xp} ball",
+    "seasonNone": "Bu mavsumda hali ball yigʻmadingiz. Bitta dars yoki mashq sizni reytingga olib chiqadi.",
     "seasonOpen": "Reytingni koʻrish",
     "extra": "Qoʻshimcha dars",
     "extraText": "Mavzu tushunarsiz qoldimi? Ustozdan qoʻshimcha dars soʻrang.",
     "extraOpen": "Dars soʻrash",
-    "due": "Topshiriqlar",
+    "due": "Vazifalar",
     "dueNone": "Topshirilmagan ish yoʻq.",
-    "dueAll": "Hamma ishlarim"
+    "dueAll": "Hamma vazifalarim"
   },
   "trio": {
-    "title": "Kunlik uchlik",
-    "left": "Yangilanishiga <time></time>",
-    "reward": "+{count} COIN",
+    "title": "Bugungi vazifalar",
+    "left": "<time></time> dan keyin yangilanadi",
+    "reward": "+{count} coin",
     "done": "Bajarildi",
     "go": "Boshlash",
-    "rules": "Har biri uchun +{one} COIN, uchalasi uchun yana +{bonus}.",
+    "rules": "Har bir vazifa uchun +{one} coin. Uchalasini bajarsangiz, yana +{bonus} coin.",
     "task": {
       "WORDS": {
-        "title": "Kartochkalarni takrorlash",
-        "text": "Bugungi soʻzlarni oxirigacha koʻring"
+        "title": "Soʻzlarni takrorlang",
+        "text": "Bugungi kartochkalarni oxirigacha koʻring"
       },
       "PRACTICE": {
-        "title": "Bitta mashq",
-        "text": "Istalgan boʻlimdan bitta mashq"
+        "title": "1 ta mashq bajaring",
+        "text": "Istalgan boʻlimdan"
       },
       "GAME": {
-        "title": "Bitta oʻyin",
-        "text": "Soʻz oʻyini, tez yozish yoki battle"
+        "title": "1 ta oʻyin oʻynang",
+        "text": "Soʻz oʻyini, tez yozish yoki bellashuv"
       }
     }
   },
@@ -1567,7 +1578,7 @@
     "about": "{level}, {modules} ta modul, {lessons} ta dars",
     "notJoined": "Bu kursda emassiz. Qoʻshilish uchun filial administratoriga ayting.",
     "schedule": "Jadval",
-    "block": "{number}-blok",
+    "block": "{number}-qism",
     "gift": "Modul sovgʻasi",
     "state": {
       "DONE": "Oʻtilgan",
@@ -1583,14 +1594,14 @@
   "lesson": {
     "tabs": "Dars boʻlimlari",
     "tab": {
-      "THEORY": "Nazariya",
+      "THEORY": "Tushuntirish",
       "MATERIALS": "Materiallar",
       "AUDIO": "Audio",
       "QUIZ": "Test",
       "SPEAKING": "Gapirish",
       "WRITING": "Yozish",
       "PROJECT": "Loyiha",
-      "UPLOAD": "Topshirish"
+      "UPLOAD": "Fayl yuborish"
     },
     "sample": "Bu namuna dars. Maktab uni oʻz materiali bilan almashtiradi.",
     "locked": "Bu dars hali yopiq",
@@ -1619,7 +1630,7 @@
     "passed": "Test topshirildi!",
     "failed": "Yana bir urinish kerak",
     "result": "{total} tadan {correct} ta toʻgʻri, {percent}%",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} ball, +{coins} coin",
     "right": "Toʻgʻri",
     "wrong": "Notoʻgʻri",
     "rightAnswer": "Toʻgʻri javob: {answer}",
@@ -1686,7 +1697,7 @@
     "no": "Yoʻq",
     "comment": "Izoh (ixtiyoriy)",
     "send": "Yuborish",
-    "thanks": "Rahmat! +{coins} COIN"
+    "thanks": "Rahmat! +{coins} coin"
   },
   "attendance": {
     "title": "Davomat",
@@ -1720,8 +1731,8 @@
     }
   },
   "practice": {
-    "title": "Mashq markazi",
-    "intro": "Hamma boʻlim ochiq. Istaganingizga kiring: har bir bajarilgan mashq COIN beradi.",
+    "title": "Mashqlar",
+    "intro": "Istagan boʻlimni tanlang. Hammasi ochiq, har bir bajarilgan mashq uchun coin olasiz.",
     "all": "Hamma boʻlimlar",
     "kindText": {
       "LETTERS": "Harfni taning, nomi va tovushini toping.",
@@ -1740,19 +1751,19 @@
     "next": "Keyingi mashq",
     "allDone": "Hamma mashq bajarilgan. Zoʻr natija!",
     "sectionDone": "«{section}» boʻlimidagi hamma mashq bajarildi!",
-    "perTask": "+{coins} COIN",
-    "forTask": "Bajarsangiz, +{coins} COIN olasiz.",
-    "rewarded": "Bajarilgan, COIN berilgan.",
-    "reward": "+{coins} COIN{xp, plural, =0 {} other {, +{xp} XP}}",
-    "notYet": "COIN olish uchun kamida {percent}% toʻgʻri boʻlishi kerak. Yana bir marta urinib koʻring.",
+    "perTask": "Har biri: +{coins} coin",
+    "forTask": "Bajarsangiz, +{coins} coin olasiz.",
+    "rewarded": "Bajarilgan, coin berilgan.",
+    "reward": "+{coins} coin{xp, plural, =0 {} other {, +# ball}}",
+    "notYet": "Coin olish uchun javoblarning kamida {percent}% i toʻgʻri boʻlishi kerak. Yana bir marta urinib koʻring.",
     "questions": "{count} ta savol",
     "seconds": "{count} soniyagacha gapirasiz",
     "length": "{min} dan {max} gacha soʻz",
     "doneWith": "Bajarilgan, {percent}%",
     "back": "«{section}» boʻlimiga qaytish",
     "empty": "Bu boʻlimga hali mashq qoʻshilmagan.",
-    "cards": "Kartochkalar",
-    "cardsText": "Soʻzlar kerakli kunda qaytadi: 1, 2, 4, 8, 16 kundan keyin.",
+    "cards": "Soʻz kartochkalari",
+    "cardsText": "Bilgan soʻzingiz 1, 2, 4, 8 va 16 kundan keyin yana chiqadi.",
     "doneMark": "Bajarilgan",
     "play": "Tinglash",
     "pause": "Pauza",
@@ -1785,7 +1796,8 @@
     "remarks": "Ustoz izohlari",
     "hint": "Maslahat soʻrash",
     "hintTitle": "Maslahat",
-    "hintText": "Bu baho emas. Bahoni ustoz qoʻyadi."
+    "hintText": "Bu baho emas. Bahoni ustoz qoʻyadi.",
+    "countTasks": "{done}/{total} mashq"
   },
   "cards": {
     "title": "Bugungi soʻzlar",
@@ -1800,10 +1812,10 @@
     "keys": "Klaviatura: boʻsh joy maʼnoni ochadi, 1, 2, 3 javob beradi, A soʻzni oʻqiydi.",
     "finished": "Bugungi takror tugadi!",
     "finishedText": "{know} ta soʻzni bildingiz, {other} tasi tez orada qaytadi.",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} ball, +{coins} coin",
     "none": "Bugun takrorlanadigan soʻz yoʻq. Ertaga yangi kartochkalar keladi.",
     "saved": "Internet yoʻq. {count} ta javob saqlandi, ulanish tiklangach yuboriladi.",
-    "box": "{box}-quti",
+    "box": "Yodlash: {box}/5",
     "fresh": "Yangi soʻz"
   },
   "welcome": {
@@ -1832,16 +1844,16 @@
   "leaderboard": {
     "title": "Reyting",
     "tab": {
-      "XP": "Umumiy",
+      "XP": "Hamma",
       "SEASON": "Mavsum",
       "GROUP": "Guruhim",
       "BRANCH": "Filialim",
       "TYPING": "Yozish tezligi",
-      "BATTLE": "Battle"
+      "BATTLE": "Bellashuv"
     },
     "score": {
-      "XP": "{count} XP",
-      "TYPING": "{count} WPM",
+      "XP": "{count} ball",
+      "TYPING": "{count} soʻz/daq",
       "BATTLE": "{count} gʻalaba, {bolts} chaqmoq"
     },
     "me": "Siz",
@@ -1852,7 +1864,7 @@
     "season": "{number}-mavsum: {title}",
     "ends": "Tugashiga <time></time>",
     "prizes": "Sovrinlar",
-    "prize": "{place}-oʻrin: {coins} COIN",
+    "prize": "{place}-oʻrin: {coins} coin",
     "last": "Oʻtgan mavsum gʻoliblari",
     "none": "Hozir mavsum yoʻq. Yangisi eʼlon qilinadi."
   },
@@ -1860,11 +1872,11 @@
     "tab": {
       "hero": "Qahramon",
       "style": "Bezaklar",
-      "digital": "Raqamli",
+      "digital": "Yordamchilar",
       "history": "Xaridlar tarixi"
     },
     "tabText": {
-      "hero": "Buyum oʻz qahramoningizda koʻrsatilgan.",
+      "hero": "Har bir buyum oʻz qahramoningizda koʻrsatilgan.",
       "style": "Sayt mavzulari va oʻquvchi kartangiz uchun stikerlar.",
       "digital": "Darhol ishlaydigan yordamchilar.",
       "history": "Nima va qachon olganingiz."
@@ -1887,7 +1899,7 @@
     "premiumOnly": "Premium bilan birga",
     "confirm": "Xaridni tasdiqlang",
     "after": "Xariddan keyin qoladi",
-    "short": "Yana {count} COIN kerak.",
+    "short": "Yana {count} coin kerak.",
     "done": "Xarid bajarildi",
     "codeHint": "Filialda shu kodni koʻrsating:",
     "wear": "Hozir kiyish",
@@ -1900,12 +1912,12 @@
     },
     "cancel": "Bekor qilish",
     "cancelTitle": "Xarid bekor qilinsinmi?",
-    "cancelText": "{price} COIN hisobingizga qaytadi."
+    "cancelText": "{price} coin hisobingizga qaytadi."
   },
   "profile": {
     "title": "Profil",
     "tab": {
-      "card": "Kartam",
+      "card": "Natijalarim",
       "avatar": "Qahramonim",
       "privacy": "Maxfiylik"
     },
@@ -1920,7 +1932,7 @@
     "edit": "Tahrirlash",
     "save": "Saqlash",
     "saved": "Saqlandi.",
-    "settings": "Mavzu, til va parol",
+    "settings": "Koʻrinish, til va parol",
     "attendance": "Davomat kalendari",
     "stats": "Natijalar",
     "stat": {
@@ -1929,9 +1941,9 @@
       "practice": "Bajarilgan mashq",
       "speaking": "Ovoz yozuvi",
       "writing": "Yozma ish",
-      "streakBest": "Eng uzun seriya, kun",
-      "battleWins": "Battle gʻalabasi",
-      "bestWpm": "Eng yaxshi WPM"
+      "streakBest": "Eng koʻp ketma-ket kun",
+      "battleWins": "Bellashuvda gʻalaba",
+      "bestWpm": "Yozish tezligi, soʻz/daqiqa"
     },
     "badges": "Nishonlar",
     "badgesCount": "{total} tadan {done} tasi yigʻilgan",
@@ -1972,22 +1984,22 @@
     "first-lesson": "Birinchi dars",
     "ten-lessons": "Oʻnta dars",
     "first-homework": "Birinchi topshiriq",
-    "perfect-quiz": "Bexato test",
+    "perfect-quiz": "Xatosiz test",
     "first-words": "Dastlabki 10 soʻz",
     "word-collector": "Soʻz yigʻuvchi",
     "good-listener": "Diqqatli tinglovchi",
     "brave-voice": "Jasur ovoz",
     "writer": "Yozuvchi",
     "always-here": "Doim darsda",
-    "streak-week": "7 kunlik seriya",
-    "streak-month": "30 kunlik seriya",
+    "streak-week": "7 kun ketma-ket",
+    "streak-month": "30 kun ketma-ket",
     "twenty-tasks": "Yigirmata mashq",
-    "all-sections": "Har boʻlimdan bitta",
-    "review-week": "7 kun takrorladi",
-    "trio-ten": "Oʻnta kunlik uchlik",
+    "all-sections": "Hamma boʻlimdan mashq",
+    "review-week": "7 kun soʻz takrorlash",
+    "trio-ten": "10 kun hamma vazifa",
     "first-win": "Birinchi gʻalaba",
     "ten-wins": "Oʻnta gʻalaba",
-    "flawless": "Bexato battle",
+    "flawless": "Xatosiz bellashuv",
     "first-game": "Birinchi oʻyin",
     "ten-games": "Oʻnta oʻyin",
     "first-typing": "Birinchi matn",
@@ -2068,10 +2080,10 @@
     "benefit": {
       "cards": "Har kuni yana {count} ta kartochka",
       "tutor": "Yordamchiga kuniga {count} ta savol ({free} ta oʻrniga)",
-      "shield": "Har oy {count} ta seriya himoyasi",
+      "shield": "Har oy {count} ta himoya qalqoni: oʻtkazib yuborilgan kun hisobni buzmaydi",
       "outfit": "Yulduzli plash va Premium ramka"
     },
-    "terms": "Pul avtomatik yechilmaydi, har safar oʻzingiz toʻlaysiz. Premium COIN, XP yoki reytingda ustunlik bermaydi.",
+    "terms": "Pul avtomatik yechilmaydi, har safar oʻzingiz toʻlaysiz. Premium coin, ball yoki reytingda ustunlik bermaydi.",
     "cancel": "Obunani bekor qilish",
     "cancelTitle": "Obuna bekor qilinsinmi?",
     "cancelText": "Toʻlangan kunlar {date} gacha qoladi. Shundan keyin eslatma kelmaydi."
@@ -2093,25 +2105,25 @@
       "absent": "Dars qoldirdi",
       "lessons": "Tugatilgan dars",
       "words": "Oʻrganilgan soʻz",
-      "quizzes": "Savolli mashq",
+      "quizzes": "Test",
       "speaking": "Gapirish mashqi",
       "writing": "Yozma ish",
       "coins": "Yigʻilgan coin",
-      "xp": "XP",
+      "xp": "Ball",
       "streak": "Ketma-ket kun"
     }
   },
   "games": {
-    "title": "Til oʻyinlari",
-    "intro": "Har bir yutilgan oʻyin +{coins} COIN va +{xp} XP beradi, kuniga {count} tagacha. Soʻzlar kartochkalaringizdan olinadi.",
+    "title": "Oʻyinlar",
+    "intro": "Yutgan har bir oʻyiningiz uchun +{coins} coin va +{xp} ball olasiz, kuniga {count} tagacha. Soʻzlar oʻzingizning kartochkalaringizdan olinadi.",
     "allGames": "Hamma oʻyinlar",
     "toPanel": "Panelga qaytish",
     "todayMinutes": "Bugun {count} daqiqa",
-    "classRule": "Dars vaqtida yopiq: darsingiz boshlanganda oʻyinlar yopiladi va dars tugagach oʻzi ochiladi.",
+    "classRule": "Dars vaqtida oʻyinlar yopiladi, dars tugagach oʻzi ochiladi.",
     "lockedUntil": "Hozir darsingiz bor. Oʻyinlar soat {time} da oʻzi ochiladi.",
     "staffHint": "Savollarni tanlab xona oching va kodni guruhga ayting. Vaqt, javob va ballarni tizim hisoblaydi.",
     "status": {
-      "code": "Oʻqituvchi kodi bilan",
+      "code": "Ustoz bergan kod bilan",
       "continue": "Tugallanmagan oʻyin bor",
       "new": "Hali oʻynalmagan",
       "wins": "{wins} gʻalaba, {games} oʻyin"
@@ -2126,8 +2138,8 @@
     },
     "name": {
       "word-guess": "Soʻzni top",
-      "word-match": "Soʻz jufti",
-      "spelling-bee": "Spelling Bee",
+      "word-match": "Juftini top",
+      "spelling-bee": "Eshitib yozish",
       "hangman": "Harfma-harf",
       "sentence-builder": "Gap tuzish",
       "live-quiz": "Jonli viktorina"
@@ -2135,19 +2147,19 @@
     "about": {
       "word-guess": "Yashirin inglizcha soʻzni 6 urinishda toping.",
       "word-match": "Oltita soʻzni maʼnosi bilan juftlang.",
-      "spelling-bee": "Soʻzni tinglang va harflab toʻgʻri yozing.",
+      "spelling-bee": "Soʻzni eshiting va harflab toʻgʻri yozing.",
       "hangman": "Harflarni birma-bir oching, yurakchalar tugamasin.",
       "sentence-builder": "Aralashgan soʻzlardan toʻgʻri gap tuzing.",
-      "live-quiz": "Butun guruh bitta savolga javob beradi, tezlar koʻproq ball oladi."
+      "live-quiz": "Butun guruh bitta savolga javob beradi. Tezroq topgan koʻproq ochko oladi."
     },
     "rules": "Qoidalar",
     "rule": {
       "word-guess": "Har urinishda xuddi shuncha harfli soʻz yozing. Belgi qoʻyilgan yashil katak: harf oʻz joyida. Nuqtali katak: harf bor, lekin joyi boshqa.",
       "word-match": "Avval inglizcha soʻzni, keyin maʼnosini bosing. 4 marta adashsangiz, oʻyin tugaydi.",
-      "spelling-bee": "5 ta soʻz beriladi. Har biriga bitta urinish bor, kamida bittasini toʻgʻri yozsangiz XP olasiz.",
+      "spelling-bee": "5 ta soʻz beriladi. Har biriga bitta urinish bor, kamida bittasini toʻgʻri yozsangiz ball olasiz.",
       "hangman": "Soʻzda yoʻq harfni bossangiz, bitta yurakcha ketadi. Jami 7 ta. Klaviaturadan ham yozish mumkin.",
       "sentence-builder": "Soʻzlarni tartib bilan bosing. Qoʻshilgan soʻzni bossangiz, u qaytadi. Jami 5 ta gap.",
-      "live-quiz": "Oʻqituvchi xona ochib, kod aytadi. Har savolga 20 soniya bor: toʻgʻri javob 500 ball, tezlik uchun yana 500 gacha."
+      "live-quiz": "Ustoz xona ochib, kod aytadi. Har savolga 20 soniya bor: toʻgʻri javob 500 ochko, tezlik uchun yana 500 gacha."
     },
     "start": "Boshlash",
     "again": "Yana oʻynash",
@@ -2179,7 +2191,7 @@
     "won": "Barakalla!",
     "lost": "Aloqa uzildi. Qayta ulanmoqda…",
     "result": "{max} tadan {score} tasi toʻgʻri",
-    "reward": "+{xp} XP, +{coins} COIN",
+    "reward": "+{xp} ball, +{coins} coin",
     "source": "Savollar qayerdan olinadi?",
     "sourceQuestions": "Tayyor savollar",
     "sourceDeck": "Soʻzlar toʻplami: {title}",
@@ -2221,7 +2233,7 @@
     "rightAnswer": "toʻgʻri javob",
     "wrongAnswer": "notoʻgʻri javob",
     "answeredCount": "Javob berdi: {count}/{total}",
-    "points": "+{count} ball",
+    "points": "+{count} ochko",
     "waitOthers": "Javob qabul qilindi. Boshqalar kutilmoqda.",
     "showAnswer": "Javobni koʻrsatish",
     "finish": "Yakunlash",
@@ -2240,7 +2252,7 @@
     "dates": "{from} – {to}",
     "solo": "Har kim oʻzi qatnashadi",
     "teamSize": "Jamoada {min}–{max} kishi",
-    "firstPrize": "1-oʻringa {coins} COIN",
+    "firstPrize": "1-oʻringa {coins} coin",
     "kind": {
       "SPEAKING": "Nutq tanlovi",
       "SPELLING_BEE": "Soʻz yozish tanlovi",
@@ -2550,11 +2562,11 @@
     },
     "login": {
       "q": "Saytga qanday kiraman?",
-      "a": "Oʻquvchi ID raqami yoki telefon va parol bilan. Ularni filial administratori beradi, saytda oʻzingiz roʻyxatdan oʻta olmaysiz."
+      "a": "Login va parol bilan. Ularni markaz administratori beradi, saytda oʻzingiz roʻyxatdan oʻta olmaysiz."
     },
     "password": {
       "q": "Parolni unutdim. Nima qilay?",
-      "a": "Filial administratoriga ayting, u vaqtinchalik parol beradi. Birinchi kirishda uni oʻzingiznikiga almashtirasiz."
+      "a": "Markaz administratoriga ayting, u yangi parol beradi. Birinchi kirishda uni oʻzingiznikiga almashtirasiz."
     },
     "language": {
       "q": "Sayt tilini qanday oʻzgartiraman?",
@@ -2581,20 +2593,20 @@
       "a": "Ha, lekin u «kechikkan» deb belgilanadi. Bahosini ustoz qoʻyadi."
     },
     "money": {
-      "q": "XP, COIN va chaqmoqlar nimasi bilan farq qiladi?",
-      "a": "COIN har bir bajarilgan ish uchun beriladi: mashq, dars, oʻyin, qabul qilingan uy vazifasi. U doʻkonda sarflanadi. XP qancha mashq qilganingizni koʻrsatadi va sarflanmaydi. Chaqmoqlar janglarda yigʻiladi va his-tuygʻu belgilariga almashtiriladi. Ularning hech biri pul emas."
+      "q": "Coin, ball va chaqmoq nima?",
+      "a": "Coin har bir bajarilgan ish uchun beriladi: mashq, dars, oʻyin, qabul qilingan uy vazifasi. Uni doʻkonda sarflaysiz. Ball qancha shugʻullanganingizni koʻrsatadi, reyting shunga qarab tuziladi va u sarflanmaydi. Chaqmoq bellashuvda yigʻiladi va smayliklarga almashtiriladi. Ularning hech biri pul emas."
     },
     "steps": {
       "q": "Boʻlimlar qanday ishlaydi?",
-      "a": "Toʻqqizta boʻlim bor: Harflardan Imtihongacha. Hammasi birinchi kundan ochiq. Har bir boʻlimda faqat oʻz mashqlari turadi: «Tinglash»da tinglash, «Gapirish»da gapirish. Mashqni birinchi marta bajarganingizda COIN beriladi. Ingliz tili darajangiz (A1, B2 va boshqalar) daraja testi bilan aniqlanadi."
+      "a": "Toʻqqizta boʻlim bor: Harflardan Imtihongacha. Hammasi birinchi kundan ochiq. Har bir boʻlimda faqat oʻz mashqlari turadi: «Tinglash»da tinglash, «Gapirish»da gapirish. Mashqni birinchi marta bajarganingizda coin beriladi. Ingliz tili darajangiz (A1, B2 va boshqalar) daraja testi bilan aniqlanadi."
     },
     "streak": {
-      "q": "Seriya qanday uzilmaydi?",
-      "a": "Har kuni kunlik vazifalarni bajaring. Bir kun kelolmasangiz, doʻkondagi seriya himoyasi oʻzi ishlaydi."
+      "q": "Ketma-ket kunlar hisobi qanday saqlanadi?",
+      "a": "Har kuni kamida bitta ish qiling: mashq, kartochka, test yoki oʻyin. Bir kun kelolmasangiz, doʻkondan olingan himoya qalqoni hisobni oʻzi saqlab qoladi."
     },
     "shop": {
       "q": "Doʻkondan olgan narsamni qaytarsam boʻladimi?",
-      "a": "Filialdan olinadigan buyumni berilguncha bekor qilishingiz mumkin, COIN qaytadi. Raqamli buyumlar darhol ishlaydi va qaytarilmaydi."
+      "a": "Filialdan olinadigan buyumni berilguncha bekor qilishingiz mumkin, coin qaytadi. Raqamli buyumlar darhol ishlaydi va qaytarilmaydi."
     },
     "people": {
       "q": "Boshqa oʻquvchilar menga yoza oladimi?",

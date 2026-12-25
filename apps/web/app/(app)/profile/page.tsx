@@ -10,6 +10,7 @@ import { HeroEditor } from '@/components/features/hero-editor';
 import { Badges, Statistics } from '@/components/features/student-card';
 import { PrivacyForm } from '@/components/features/privacy-form';
 import { Hero } from '@/components/hero/hero';
+import { Duo } from '@/components/ui/duo';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
 import { requireStudent, type SessionUser } from '@/lib/session';
@@ -79,11 +80,11 @@ async function CardPage({ user }: { user: SessionUser }) {
         </section>
         <nav className="grid gap-2">
           <Link href="/attendance" className="btn btn-secondary justify-start">
-            <CalendarDays className="size-5" aria-hidden="true" />
+            <Duo icon={CalendarDays} className="size-6" />
             {t('attendance')}
           </Link>
           <Link href="/settings" className="btn btn-secondary justify-start">
-            <Settings className="size-5" aria-hidden="true" />
+            <Duo icon={Settings} className="size-6" />
             {t('settings')}
           </Link>
         </nav>

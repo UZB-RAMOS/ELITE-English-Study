@@ -1,34 +1,35 @@
 'use client';
 import {
+  AlarmClock,
+  Award,
   Banknote,
+  CalendarClock,
   CalendarDays,
-  CalendarRange,
-  ChartColumn,
+  ChartPie,
   ChevronDown,
+  CircleUserRound,
   ClipboardCheck,
   Coins,
-  ConciergeBell,
-  Database,
-  FileLock,
+  FileCheck,
   FilePenLine,
+  FileUser,
   FolderDown,
   Gamepad2,
   GraduationCap,
-  HandCoins,
-  LayoutDashboard,
-  Medal,
+  History,
+  LayoutGrid,
   Megaphone,
   Menu,
-  MessageSquareWarning,
+  Monitor,
   Newspaper,
-  PanelLeft,
-  ScrollText,
+  Package,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
-  ShoppingBag,
+  ShieldCheck,
   ToggleRight,
   Trophy,
-  UserRound,
-  Users,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -37,37 +38,38 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { LinkIcon, saveRail } from '@/components/shell/nav-parts';
 import { Dialog } from '@/components/ui/dialog';
+import { Duo } from '@/components/ui/duo';
 import type { MenuGroup, Screen } from '@/lib/admin/menu';
 
 const ICONS: Record<Screen, LucideIcon> = {
-  timetable: CalendarRange,
-  groups: Users,
+  timetable: CalendarClock,
+  groups: UsersRound,
   attendance: ClipboardCheck,
-  homework: FilePenLine,
+  homework: FileCheck,
   'extra-classes': GraduationCap,
   events: CalendarDays,
-  contests: Medal,
-  moderation: MessageSquareWarning,
-  users: UserRound,
+  contests: Award,
+  moderation: ShieldCheck,
+  users: CircleUserRound,
   payments: Banknote,
-  debts: HandCoins,
-  orders: ShoppingBag,
+  debts: AlarmClock,
+  orders: Package,
   broadcast: Megaphone,
-  analytics: ChartColumn,
-  data: Database,
+  analytics: ChartPie,
+  data: FilePenLine,
   seasons: Trophy,
   economy: Coins,
   flags: ToggleRight,
   content: FolderDown,
-  requests: FileLock,
-  audit: ScrollText,
+  requests: FileUser,
+  audit: History,
 };
 /** Parts of the site that staff use together with the students. */
 const SITE = [
   { key: 'games', href: '/games/live-quiz', icon: Gamepad2 },
   { key: 'leaderboard', href: '/leaderboard', icon: Trophy },
   { key: 'blog', href: '/blog', icon: Newspaper },
-  { key: 'contests', href: '/contests', icon: Medal },
+  { key: 'contests', href: '/contests', icon: Award },
   { key: 'events', href: '/events', icon: CalendarDays },
 ] as const;
 
@@ -87,8 +89,8 @@ interface Entry {
 const useEntries = ({ menu, desk, off }: StaffNavProps) => {
   const t = useTranslations();
   const top: Entry[] = [
-    { href: '/admin', label: t('admin.title'), icon: LayoutDashboard },
-    ...(desk ? [{ href: '/admin/desk', label: t('admin.desk.title'), icon: ConciergeBell }] : []),
+    { href: '/admin', label: t('admin.title'), icon: LayoutGrid },
+    ...(desk ? [{ href: '/admin/desk', label: t('admin.desk.title'), icon: Monitor }] : []),
   ];
   const groups: { key: string; label: string; items: Entry[] }[] = [
     ...menu.map(({ section, items }) => ({
@@ -141,7 +143,7 @@ export function StaffSidebar({ brand, folded, ...props }: StaffNavProps & { bran
   const row = `text-muted hover:bg-surface-2 hover:text-text aria-[current=page]:bg-primary aria-[current=page]:text-primary-contrast rounded-control relative flex min-h-11 w-full shrink-0 items-center gap-3 px-3 text-left font-medium lg:min-h-10 ${rail ? 'justify-center' : 'max-lg:justify-center'}`;
   const link = (entry: Entry) => (
     <Link key={entry.href} href={entry.href} title={entry.label} aria-current={isCurrent(entry) ? 'page' : undefined} className={row}>
-      <LinkIcon icon={entry.icon} className="size-5 shrink-0" />
+      <LinkIcon icon={entry.icon} className="size-6 shrink-0" />
       <span className={`${text} min-w-0 leading-tight`}>{entry.label}</span>
       <Count value={entry.count} className={rail ? 'absolute top-0 right-0 px-1.5!' : 'max-lg:absolute max-lg:top-0 max-lg:right-0 max-lg:px-1.5!'} />
     </Link>
@@ -186,7 +188,7 @@ export function StaffSidebar({ brand, folded, ...props }: StaffNavProps & { bran
         }}
         className={`${row} mt-auto max-lg:hidden`}
       >
-        <PanelLeft className="size-5 shrink-0" aria-hidden="true" />
+        {rail ? <PanelLeftOpen className="size-6 shrink-0" aria-hidden="true" /> : <PanelLeftClose className="size-6 shrink-0" aria-hidden="true" />}
         <span className={text}>{t('nav.fold')}</span>
       </button>
     </nav>
@@ -247,7 +249,7 @@ export function StaffBottomNav(props: StaffNavProps) {
                       aria-current={isCurrent(item) ? 'page' : undefined}
                       className="bg-surface-2 aria-[current=page]:bg-primary aria-[current=page]:text-primary-contrast rounded-control flex h-full min-h-12 items-center gap-2.5 px-3 py-1.5 text-sm leading-tight font-medium"
                     >
-                      <item.icon className="size-5 shrink-0" aria-hidden="true" />
+                      <Duo icon={item.icon} className="size-6" />
                       <span className="min-w-0 break-words">{item.label}</span>
                       <Count value={item.count} />
                     </Link>

@@ -1,9 +1,10 @@
 import { BOARDS, getLastSeason, getLoadouts, getMyRank, getSeason, type Board } from '@voyage/db';
 import { formatNumber, formatTime, titleOf } from '@voyage/shared';
-import { Coins } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { RatingList } from '@/components/features/rating-list';
+import { Coins } from '@/components/ui/coins';
+import { CoinGlyph } from '@/components/ui/glyphs';
 import { Countdown } from '@/components/ui/countdown';
 import { Empty } from '@/components/ui/empty';
 import { LinkTabs } from '@/components/ui/link-tabs';
@@ -60,7 +61,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<'/lead
           <ul aria-label={t('prizes')} className="flex flex-wrap gap-2">
             {season.prizes.map((coins, index) => (
               <li key={index} className="bg-surface-2 rounded-control inline-flex min-h-10 items-center gap-2 px-3 font-semibold">
-                <Coins className="size-4" aria-hidden="true" />
+                <CoinGlyph className="size-5" />
                 {t('prize', { place: index + 1, coins: formatNumber(coins) })}
               </li>
             ))}
@@ -86,7 +87,9 @@ export default async function LeaderboardPage({ searchParams }: PageProps<'/lead
                   <span>
                     {row.rank}. {row.user.publicName}
                   </span>
-                  <span className="font-semibold tabular-nums">+{formatNumber(row.prize)} COIN</span>
+                  <span className="font-semibold">
+                    <Coins count={row.prize} plus />
+                  </span>
                 </li>
               ))}
           </ol>

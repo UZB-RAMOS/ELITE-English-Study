@@ -1,12 +1,12 @@
 import { getBalances, getLoadouts, getOwnedHeroSkus, SHIELD_SKU } from '@voyage/db';
 import { dayKey, economyConfig, formatNumber, formatShortDate, formatTime, HERO_ITEMS, pick, titleOf, TITLES, type HeroSlot } from '@voyage/shared';
-import { Coins } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ActionButton } from '@/components/features/action-button';
 import { BuyButton } from '@/components/features/buy-button';
 import { ProductArt } from '@/components/features/shop-art';
+import { Coins } from '@/components/ui/coins';
 import { Empty } from '@/components/ui/empty';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
@@ -90,10 +90,8 @@ async function Shelf({ user, section, slot }: { user: SessionUser; section: 'her
             <ProductArt kind={product.kind} art={product.art} loadout={loadout} className="w-full" />
             <div className="space-y-1">
               <h2 className="font-semibold text-balance">{title}</h2>
-              <p className="inline-flex items-center gap-1.5 font-bold tabular-nums">
-                <Coins className="text-coin size-4" aria-hidden="true" />
-                {formatNumber(product.price)}
-                <span className="sr-only"> COIN</span>
+              <p className="font-bold">
+                <Coins count={product.price} />
               </p>
               <p className="text-muted text-sm empty:hidden">{pick(product, 'description', locale)}</p>
               {shield && <p className="text-sm">{t('shields', { count: streak?.shields ?? 0, left: Math.max(0, shieldMonthlyLimit - shields) })}</p>}
@@ -137,7 +135,7 @@ async function Purchases({ userId }: { userId: string }) {
           <div className="min-w-0 flex-1 space-y-1">
             <h2 className="font-semibold">{titleOf(product, locale)}</h2>
             <p className="text-muted text-sm tabular-nums">
-              {formatShortDate(createdAt)} {formatTime(createdAt)}, {formatNumber(price)} COIN
+              {formatShortDate(createdAt)} {formatTime(createdAt)}, <Coins count={price} />
             </p>
             {product.kind === 'PHYSICAL' && <p className="font-mono text-lg font-bold tracking-widest">{code}</p>}
             <p className={`text-sm font-semibold ${TONE[state]}`}>{t(`state.${state}`)}</p>

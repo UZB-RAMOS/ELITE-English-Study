@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { expect, fitsWidth, person, signIn, test, uz, watchConsole } from './helpers';
 
 const coins = async (page: Page) =>
-  Number(((await page.locator('header').getByRole('button', { name: /Coin/ }).first().textContent()) ?? '').replace(/\D/g, ''));
+  Number(((await page.locator('header').getByRole('button', { name: /coin/ }).first().textContent()) ?? '').replace(/\D/g, ''));
 const day = (from: number) => new Date(Date.now() + from * 86_400_000).toISOString().slice(0, 10);
 
 test('a purchase takes the coins once, appears in the history and the wallet', async ({ page }) => {
@@ -10,7 +10,7 @@ test('a purchase takes the coins once, appears in the history and the wallet', a
   await signIn(page, 'student11');
   const before = await coins(page);
   await page.goto('/shop?section=digital');
-  const buy = page.getByRole('button', { name: `${uz.shop.buy}: Seriya qalqoni` });
+  const buy = page.getByRole('button', { name: `${uz.shop.buy}: Himoya qalqoni` });
   await buy.click();
   const dialog = page.getByRole('dialog');
   if (before < 80) {
@@ -22,8 +22,8 @@ test('a purchase takes the coins once, appears in the history and the wallet', a
   await dialog.getByRole('button', { name: uz.shop.ok }).click();
   await expect.poll(() => coins(page)).toBe(before - 80);
   await page.goto('/shop?section=history');
-  await expect(page.getByText('Seriya qalqoni').first()).toBeVisible();
-  await page.locator('header').getByRole('button', { name: /Coin/ }).first().click();
+  await expect(page.getByText('Himoya qalqoni').first()).toBeVisible();
+  await page.locator('header').getByRole('button', { name: /coin/ }).first().click();
   await expect(page.getByRole('dialog')).toContainText(uz.wallet.reason.PURCHASE);
   expect(problems).toEqual([]);
 });

@@ -1,8 +1,6 @@
 import { getBalances, getLoadouts, getPremium, getThemes, isStaff } from '@voyage/db';
 import { CEFR_NAMES, dayKey, dayNumber, formatShortDate } from '@voyage/shared';
-import { Crown } from 'lucide-react';
 import { cookies } from 'next/headers';
-import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { PeopleSearch, StaffBottomNav, StaffSidebar, type StaffNavProps } from '@/components/admin/nav';
 import { Brand } from '@/components/brand';
@@ -22,7 +20,6 @@ import { AccountMenu } from './account-menu';
 import { BottomNav, SectionTitle, Sidebar, type NavProps } from './nav';
 import { OfflineBanner } from './offline-banner';
 import { Providers } from './providers';
-import { AppearanceButton } from './theme-picker';
 
 export async function AppShell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
   // A password issued by staff is temporary: nothing else opens until the student chooses their own.
@@ -50,7 +47,7 @@ export async function AppShell({ user, children }: { user: SessionUser; children
     staff ? getMenu(user) : [],
   ]);
   const fresh = streak?.lastDay && dayNumber(dayKey(new Date())) - dayNumber(streak.lastDay) <= 1;
-  const premiumText = premium?.active ? t('premium.active', { date: formatShortDate(premium.until) }) : t('premium.off');
+  const premiumText = premium?.active ? t('premium.active', { date: formatShortDate(premium.until) }) : t('premium.open');
   const folded = jar.get('rail')?.value === '1';
   const off = Object.entries(flags).flatMap(([key, on]) => (on ? [] : [key]));
   const nav: NavProps = { audience: student ? 'student' : 'parent', off, premium: Boolean(premium?.active) };
@@ -70,7 +67,7 @@ export async function AppShell({ user, children }: { user: SessionUser; children
         <div className="flex min-w-0 flex-1 flex-col">
           <OfflineBanner />
           <div className="bg-bg sticky top-0 z-20 py-3">
-            <header className="card flex min-h-16 items-center justify-end gap-1.5 px-3! py-2! sm:gap-2 sm:px-4!">
+            <header className="card flex min-h-16 items-center justify-end gap-1 px-3! min-[22rem]:gap-1.5 py-2! sm:gap-2 sm:px-4!">
               <div className="mr-auto md:hidden">
                 <Brand nameClass="sr-only" />
               </div>
@@ -86,20 +83,8 @@ export async function AppShell({ user, children }: { user: SessionUser; children
                 <>
                   <StreakChip count={fresh ? streak.count : 0} best={streak?.best ?? 0} shields={streak?.shields ?? 0} />
                   <WalletChips balances={balances} />
-                  <Link
-                    href="/payments?tab=premium"
-                    title={premiumText}
-                    aria-label={`${t('premium.chip')}. ${premiumText}`}
-                    className={`rounded-control inline-flex min-h-11 items-center gap-1.5 px-3 font-bold max-xl:hidden ${premium?.active ? 'bg-coin/20 text-text' : 'bg-surface-2 text-muted'}`}
-                  >
-                    <Crown className={`size-4 ${premium?.active ? 'text-coin' : ''}`} aria-hidden="true" />
-                    {t('premium.chip')}
-                  </Link>
                 </>
               )}
-              <div className="max-lg:hidden">
-                <AppearanceButton theme={theme} mode={mode} owned={themes} />
-              </div>
               <Notifications unread={unread} />
               <AccountMenu
                 name={`${user.name} ${user.surname}`}

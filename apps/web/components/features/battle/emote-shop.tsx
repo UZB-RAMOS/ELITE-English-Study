@@ -4,6 +4,7 @@ import { EMOTE_SLOTS } from '@voyage/shared';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Bolts, Coins } from '@/components/ui/coins';
 import { FormError } from '@/components/ui/form-error';
 import { callApi, type ApiResult } from '@/lib/client-api';
 import { EMOTE_FACES, type EmoteKey } from '@/lib/emotes';
@@ -11,6 +12,7 @@ import { EMOTE_FACES, type EmoteKey } from '@/lib/emotes';
 /** Slots accept a drop on a computer; a tap on the emote and then on the slot does the same everywhere. */
 export function EmoteShop({ emotes }: { emotes: EmoteItem[] }) {
   const t = useTranslations('battle');
+  const words = useTranslations('common');
   const router = useRouter();
   const [picked, setPicked] = useState<string | null>(null);
   const [result, setResult] = useState<ApiResult<unknown> | null>(null);
@@ -88,10 +90,10 @@ export function EmoteShop({ emotes }: { emotes: EmoteItem[] }) {
                   type="button"
                   disabled={pending}
                   onClick={() => void call(`/api/battle/emotes/${emote.key}`, {})}
-                  aria-label={`${t('buyName', { name: name(emote.key) })}, ${emote.price} ${emote.currency === 'COIN' ? 'COIN' : '⚡'}`}
+                  aria-label={`${t('buyName', { name: name(emote.key) })}, ${words(emote.currency === 'COIN' ? 'coins' : 'bolts', { count: emote.price })}`}
                   className="btn btn-primary mt-auto w-full px-2! tabular-nums"
                 >
-                  {emote.price} {emote.currency === 'COIN' ? 'COIN' : '⚡'}
+                  {emote.currency === 'COIN' ? <Coins count={emote.price} /> : <Bolts count={emote.price} />}
                 </button>
               )}
             </li>

@@ -51,6 +51,8 @@ Four designs (`data-theme`) and light, dark or system (`data-mode`) are CSS vari
 - A page is a grid of flat tiles, 12 px apart, on an ivory or black ground. No shadows and no gradients. `.tile` is a cell, `.card` is a quiet cell inside the application.
 - Five posters (`poster-gold`, `-bronze`, `-cream`, `-umber`, `-ink`) turn a tile into one solid colour. Each sets `--tile`, `--on-tile`, `--tile-deep` and `--tile-accent`, and everything inside follows, 3D models included. `posterOf(number)` in `lib/steps.ts` gives every section its colour; `lib/sections.ts` ties a section to its number and address.
 - One typeface, Golos Text, very large and tight for titles (`.display-hero`, `.display-2`, `.page-title`). Phonetic signs, ʻ and ʼ come from two small pieces of Noto Sans in `styles/fonts` (`scripts/fonts.py` cuts them; 22 KB instead of 200).
+- Signs explain themselves, since 2026-12-25. An outline icon always stands beside its word and has a gold body under its lines (`components/ui/duo.tsx`). Days in a row, coins, points and bolts have one coloured sign each (`glyphs.tsx`), and an amount is always the sign, the number and the word (`coins.tsx`, `counter-chip.tsx`): never a bare number beside a sign.
+- The Uzbek texts use everyday words: “ball” and not XP, “ketma-ket kun” and not “seriya”, “bellashuv” and not Battle, “soʻz/daq” and not WPM. The code keeps its own names (`XP`, `battle`, `streak`).
 - One gold action per page (`btn-sun`), black buttons for the rest (champagne in dark), `btn-poster` on coloured tiles.
 
 The other designs set text in Noto Sans; headings are Nunito in NEON and Tiny5 in PIXEL. All fonts are served from the site.

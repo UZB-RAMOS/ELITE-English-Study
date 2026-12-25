@@ -1,10 +1,11 @@
 'use client';
 import { BATTLE_TRACKS, DIFFICULTIES, ROOM_SCOPES, ROOM_SEATS, type RoomScope } from '@voyage/shared';
-import { Bot, DoorOpen, Search } from 'lucide-react';
+import { Bot, UsersRound, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 import { Chips } from '@/components/ui/chips';
 import { Dialog } from '@/components/ui/dialog';
+import { Duo } from '@/components/ui/duo';
 import { useCountdown } from '@/lib/realtime';
 import { useBattle } from './context';
 
@@ -85,7 +86,7 @@ export function BattleSetup() {
           description={t('roomHint')}
           trigger={
             <button type="button" className="btn btn-secondary min-h-14" disabled={!ready}>
-              <DoorOpen className="size-5" aria-hidden="true" />
+              <Duo icon={UsersRound} className="size-6" />
               {t('room')}
             </button>
           }
@@ -99,7 +100,7 @@ export function BattleSetup() {
           </div>
         </Dialog>
         <button type="button" className="btn btn-secondary min-h-14" disabled={!ready} onClick={practice}>
-          <Bot className="size-5" aria-hidden="true" />
+          <Duo icon={Bot} className="size-6" />
           {t('bot')}
         </button>
       </div>

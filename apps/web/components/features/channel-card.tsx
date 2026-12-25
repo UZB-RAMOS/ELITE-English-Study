@@ -2,6 +2,7 @@ import { hasChannelReward } from '@voyage/db';
 import { economyConfig, formatShortDate } from '@voyage/shared';
 import { getTranslations } from 'next-intl/server';
 import { ActionButton } from '@/components/features/action-button';
+import { Coins } from '@/components/ui/coins';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
 import type { SessionUser } from '@/lib/session';
@@ -21,7 +22,7 @@ export async function ChannelCard({ user }: { user: SessionUser }) {
     <section className="card space-y-3">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-bold">{t('channel')}</h2>
-        {offer && <span className="text-coin font-bold tabular-nums">+{economyConfig.channelCoin} COIN</span>}
+        {offer && <Coins count={economyConfig.channelCoin} plus className="font-bold" />}
       </div>
       <p className="text-muted">{t('channelText')}</p>
       {posts.length > 0 && (

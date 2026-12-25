@@ -1,12 +1,13 @@
 'use client';
 import type { Locale } from '@voyage/shared';
-import { Bug, CalendarCheck, Crown, Files, Settings, UserRound } from 'lucide-react';
+import { CalendarCheck, CircleUserRound, ClipboardList, Crown, MessageCircleQuestionMark, Settings } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 import { BugReport } from '@/components/features/bug-report';
 import { LogoutButton } from '@/components/features/logout-button';
 import { Dialog } from '@/components/ui/dialog';
+import { Duo } from '@/components/ui/duo';
 import { LanguageChoice } from './language-choice';
 import { ThemePicker, type Appearance } from './theme-picker';
 
@@ -26,8 +27,8 @@ export function AccountMenu({ name, detail, student, premium, locale, avatar, ap
   const links = [
     ...(student
       ? [
-          { href: '/profile', label: t('nav.profile'), icon: UserRound },
-          { href: '/work', label: t('nav.work'), icon: Files },
+          { href: '/profile', label: t('nav.profile'), icon: CircleUserRound },
+          { href: '/work', label: t('nav.work'), icon: ClipboardList },
           { href: '/attendance', label: t('attendance.title'), icon: CalendarCheck },
         ]
       : []),
@@ -52,15 +53,15 @@ export function AccountMenu({ name, detail, student, premium, locale, avatar, ap
           {links.map(({ href, label, icon: Icon }) => (
             <li key={href}>
               <Link href={href} onClick={() => setOpen(false)} className={row}>
-                <Icon className="size-5" aria-hidden="true" />
+                <Duo icon={Icon} className="size-6" />
                 {label}
               </Link>
             </li>
           ))}
           {premium && (
-            <li className="xl:hidden">
+            <li>
               <Link href="/payments?tab=premium" onClick={() => setOpen(false)} className={row}>
-                <Crown className="text-coin size-5" aria-hidden="true" />
+                <Duo icon={Crown} className="size-6" />
                 {premium}
               </Link>
             </li>
@@ -69,7 +70,7 @@ export function AccountMenu({ name, detail, student, premium, locale, avatar, ap
             <BugReport
               trigger={
                 <button type="button" className={row}>
-                  <Bug className="size-5" aria-hidden="true" />
+                  <Duo icon={MessageCircleQuestionMark} className="size-6" />
                   {t('bug.title')}
                 </button>
               }
@@ -77,9 +78,7 @@ export function AccountMenu({ name, detail, student, premium, locale, avatar, ap
           </li>
         </ul>
         <LanguageChoice current={locale} />
-        <div className="lg:hidden">
-          <ThemePicker {...appearance} />
-        </div>
+        <ThemePicker {...appearance} />
         <LogoutButton />
       </div>
     </Dialog>

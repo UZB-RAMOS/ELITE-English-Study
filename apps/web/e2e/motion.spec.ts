@@ -56,7 +56,7 @@ test('the landing page moves, and every tile of it can be tried', async ({ page 
   const line = (await tile.locator('[lang=en]').textContent())!;
   await field.pressSequentially(line, { delay: 20 });
   await expect(tile.getByText('100%')).toBeVisible();
-  await expect(tile.getByText(/^\d+ WPM$/)).toBeVisible();
+  await expect(tile.getByText(/^\d+ soʻz\/daq$/)).toBeVisible();
 
   const duel = page.locator('[data-cue]').filter({ hasText: text.duelAsk });
   await duel.getByRole('button').first().click();

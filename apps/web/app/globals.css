@@ -113,6 +113,24 @@
     border-width: var(--border-width);
     border-style: solid;
   }
+  /* An outline icon with a filled body. On a dark ground the body steps back, so the lines stay readable. */
+  .duo {
+    display: inline-grid;
+    flex-shrink: 0;
+  }
+  .duo > svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+  .duo > :first-child {
+    fill: var(--duo);
+    stroke: none;
+  }
+  .bg-primary,
+  [aria-current='page'] {
+    --duo: color-mix(in oklab, currentColor 30%, transparent);
+  }
   /* A cell of the bento grid. A poster class next to it turns it into a solid colour, and everything inside follows. */
   .tile {
     @apply bg-surface text-text rounded-card relative isolate overflow-clip p-5 sm:p-6 lg:p-7;
@@ -127,6 +145,7 @@
     --border: var(--tile-deep);
     --border-strong: var(--on-tile);
     --focus-ring: var(--on-tile);
+    --duo: var(--tile-deep);
     color: var(--on-tile);
     background-color: var(--tile);
     transition: background-color 700ms ease;

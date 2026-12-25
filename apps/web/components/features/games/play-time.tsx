@@ -3,6 +3,7 @@ import { Clock } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent, useState } from 'react';
+import { Duo } from '@/components/ui/duo';
 import { callApi } from '@/lib/client-api';
 
 /** Counts minutes while a game page is visible and closes it when the student's lesson begins. */
@@ -28,7 +29,7 @@ export function PlayTime({ minutes, counting, locks = false }: { minutes: number
   }, [counting]);
   return (
     <p className="text-muted flex items-center gap-2 font-medium tabular-nums">
-      <Clock className="size-5" aria-hidden="true" />
+      <Duo icon={Clock} className="size-6" />
       {t('todayMinutes', { count: total })}
     </p>
   );

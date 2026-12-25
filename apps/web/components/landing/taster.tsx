@@ -1,6 +1,6 @@
 'use client';
 import { sentenceKey, TASTER, TASTER_STEPS, tasterAudio, type TasterStep } from '@voyage/shared';
-import { Check, Mic, Play, Snail, Square, X } from 'lucide-react';
+import { Check, Mic, Play, Square, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { WordOrder } from '@/components/lesson/word-order';
@@ -159,7 +159,6 @@ export function Taster() {
                     {t('play')}
                   </button>
                   <button type="button" className="btn bg-tile-deep min-h-14" onClick={() => play(tasterAudio(step), 0.7)}>
-                    <Snail className="size-5" aria-hidden="true" />
                     {t('slow')}
                   </button>
                 </div>

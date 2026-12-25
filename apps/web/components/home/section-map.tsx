@@ -63,7 +63,7 @@ export async function SectionMap({ userId, cefr }: { userId: string; cefr: Cefr 
                 <span className="block text-[clamp(0.7rem,3.55vw,0.875rem)] leading-tight font-bold tracking-[-0.03em] break-words sm:text-lg md:text-base lg:text-lg xl:text-2xl 2xl:text-base min-[110rem]:text-lg">
                   {names(`${sectionNumber(kind)}`)}
                 </span>
-                <span className="block text-sm tabular-nums">{t('count', { done, total })}</span>
+                <span className="block text-sm tabular-nums max-[22rem]:text-xs">{t('countTasks', { done, total })}</span>
               </span>
               <Image
                 src={stepPicture(sectionNumber(kind))}

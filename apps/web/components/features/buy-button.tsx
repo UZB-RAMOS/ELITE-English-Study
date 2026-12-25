@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import type { POST } from '@/app/api/shop/purchases/route';
+import { Coins } from '@/components/ui/coins';
 import { Dialog } from '@/components/ui/dialog';
 import { FormError } from '@/components/ui/form-error';
 import { callRoute } from '@/lib/client-api';
@@ -66,9 +67,13 @@ export function BuyButton({ productId, title, price, balance, kind }: Props) {
         <div className="space-y-4">
           <dl className="grid grid-cols-[1fr_auto] gap-y-2 tabular-nums">
             <dt className="text-muted">{title}</dt>
-            <dd className="font-semibold">{formatNumber(price)} COIN</dd>
+            <dd className="font-semibold">
+              <Coins count={price} />
+            </dd>
             <dt className="text-muted">{t('after')}</dt>
-            <dd className={`font-semibold ${after < 0 ? 'text-danger' : ''}`}>{formatNumber(after)} COIN</dd>
+            <dd className={`font-semibold ${after < 0 ? 'text-danger' : ''}`}>
+              <Coins count={after} />
+            </dd>
           </dl>
           {after < 0 && <p className="text-danger text-sm">{t('short', { count: formatNumber(-after) })}</p>}
           <FormError result={result} />

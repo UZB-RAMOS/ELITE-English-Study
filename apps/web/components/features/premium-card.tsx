@@ -2,6 +2,7 @@ import { getPremium } from '@voyage/db';
 import { economyConfig, formatShortDate } from '@voyage/shared';
 import { Check, Crown } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import { Duo } from '@/components/ui/duo';
 import { db } from '@/lib/db';
 import { activeProviders } from '@/lib/payments';
 import { ActionButton } from './action-button';
@@ -22,7 +23,7 @@ export async function PremiumCard({ userId }: { userId: string }) {
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 md:grid-cols-2">
       <section className="card space-y-4">
         <h2 className="flex items-center gap-2 text-2xl font-bold">
-          <Crown className="text-coin size-6" aria-hidden="true" />
+          <Duo icon={Crown} className="size-7" />
           {t('chip')}
         </h2>
         {premium?.active && <p className="text-success font-semibold">{t(premium.cancelled ? 'endsOn' : 'active', { date })}</p>}

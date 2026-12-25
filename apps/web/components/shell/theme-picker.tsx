@@ -1,10 +1,9 @@
 'use client';
-import { Check, Lock, Palette } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Dialog } from '@/components/ui/dialog';
 import { applyMode, applyTheme } from '@/lib/apply-theme';
 import { callApi } from '@/lib/client-api';
 import { MODES, THEMES, type Mode, type Theme } from '@/lib/looks';
@@ -97,22 +96,5 @@ export function ThemePicker({ theme, mode, owned }: Appearance) {
         ))}
       </div>
     </div>
-  );
-}
-
-export function AppearanceButton(props: Appearance) {
-  const t = useTranslations('themes');
-  return (
-    <Dialog
-      title={t('title')}
-      variant="panel"
-      trigger={
-        <button type="button" aria-label={t('title')} title={t('title')} className="bg-surface-2 rounded-control grid size-11 shrink-0 place-items-center">
-          <Palette className="size-5" aria-hidden="true" />
-        </button>
-      }
-    >
-      <ThemePicker {...props} />
-    </Dialog>
   );
 }

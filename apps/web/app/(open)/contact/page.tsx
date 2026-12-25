@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ContactLink } from '@/components/ui/contact-link';
+import { Duo } from '@/components/ui/duo';
 import { Markdown } from '@/components/ui/markdown';
 import { getBlock } from '@/lib/blocks';
 import { db } from '@/lib/db';
@@ -37,7 +38,7 @@ export default async function ContactPage() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {branches.map((branch) => (
               <li key={branch.id} className="card flex gap-3">
-                <MapPin className="text-accent size-6 shrink-0" aria-hidden="true" />
+                <Duo icon={MapPin} className="size-6" />
                 <div>
                   <h3 className="font-bold">{branch.name}</h3>
                   {branch.address && <p className="text-muted">{branch.address}</p>}

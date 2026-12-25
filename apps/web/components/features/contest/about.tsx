@@ -1,8 +1,9 @@
-import { CEFR_NAMES, economyConfig, formatNumber, pick, titleOf } from '@voyage/shared';
+import { CEFR_NAMES, economyConfig, pick, titleOf } from '@voyage/shared';
 import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ActionButton } from '@/components/features/action-button';
+import { Coins } from '@/components/ui/coins';
 import { Markdown } from '@/components/ui/markdown';
 import type { ContestView } from '@/lib/contest';
 import { db } from '@/lib/db';
@@ -97,7 +98,7 @@ export async function ContestAbout({ view: { user, contest, seat, team } }: { vi
             {prizes.map((prize, index) => (
               <li key={index} className="flex justify-between gap-3">
                 {t('place', { place: index + 1 })}
-                <span className="text-coin font-bold tabular-nums">{formatNumber(prize)} COIN</span>
+                <Coins count={prize} className="font-bold" />
               </li>
             ))}
           </ol>

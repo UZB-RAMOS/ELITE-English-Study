@@ -4,6 +4,7 @@ import { Check, Copy, Crown, Share2, WifiOff, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Avatar } from '@/components/hero/hero';
+import { Bolts, Coins, Points } from '@/components/ui/coins';
 import { EMOTE_FACES, type EmoteKey } from '@/lib/emotes';
 import { useCountdown } from '@/lib/realtime';
 import { shareCard } from '@/lib/share-card';
@@ -170,11 +171,9 @@ function Results({ view, me, send }: Pick<Props, 'view' | 'me' | 'send'>) {
           <p className="text-muted">{t('botNote')}</p>
         ) : (
           <>
-            {mine.coins > 0 && <span className="bg-surface-2 text-coin rounded-control px-4 py-2 font-bold tabular-nums">+{mine.coins} COIN</span>}
-            <span className="bg-surface-2 rounded-control px-4 py-2 font-bold tabular-nums">+{mine.bolts} ⚡</span>
-            <span className="bg-surface-2 rounded-control px-4 py-2 font-bold tabular-nums">
-              +{mine.xp} {t('xp')}
-            </span>
+            {mine.coins > 0 && <Coins count={mine.coins} plus className="bg-surface-2 rounded-control px-4 py-2 font-bold" />}
+            <Bolts count={mine.bolts} plus className="bg-surface-2 rounded-control px-4 py-2 font-bold" />
+            <Points count={mine.xp} plus className="bg-surface-2 rounded-control px-4 py-2 font-bold" />
           </>
         )}
         {mine.firstWin && <span className="bg-surface-2 text-coin rounded-control px-4 py-2 font-bold">{t('firstWin')}</span>}
@@ -189,7 +188,7 @@ function Results({ view, me, send }: Pick<Props, 'view' | 'me' | 'send'>) {
           className="btn btn-secondary"
           onClick={() =>
             void shareCard({
-              kicker: 'Battle',
+              kicker: t('tab.battle'),
               title,
               text: `${t(`track.${view.track}`)}, ${t(`level.${view.difficulty}`)}: ${self.score}`,
               footer: t('shareFooter'),

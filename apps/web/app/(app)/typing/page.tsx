@@ -1,12 +1,13 @@
 import { getBestWpm, getCourseDone, getGhost, getMyRank, getPrixStage, getTypingTop } from '@voyage/db';
 import { dayKey, economyConfig, formatTime, typingTier } from '@voyage/shared';
-import { Flag, Gauge, Lock } from 'lucide-react';
+import { Gauge, Lock, Timer } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { DayResults } from '@/components/features/day-results';
 import { CourseMode, DictationMode, PhrasesMode, RaceMode, WordsMode } from '@/components/features/typing-modes';
 import { TypingSession } from '@/components/features/typing-session';
+import { Duo } from '@/components/ui/duo';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
@@ -111,7 +112,7 @@ export default async function TypingPage({ searchParams }: PageProps<'/typing'>)
         <aside className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:max-lg:grid-cols-2">
           <section className="tile poster-ink space-y-3">
             <h2 className="flex items-center gap-2 text-2xl font-bold">
-              <Flag className="size-6" aria-hidden="true" />
+              <Duo icon={Timer} className="size-7" />
               {t('prix')}
             </h2>
             <p>{t('prixStage', { year: stage.season.year, number: stage.number, total: prix.stages })}</p>
@@ -122,7 +123,7 @@ export default async function TypingPage({ searchParams }: PageProps<'/typing'>)
           </section>
           <section className="card space-y-2">
             <h2 className="flex items-center gap-2 font-bold">
-              <Gauge className="text-primary size-5" aria-hidden="true" />
+              <Duo icon={Gauge} className="size-6" />
               {t('tier', { tier: typingTier(best, economyConfig) })}
             </h2>
             <p className="text-sm tabular-nums">{t('tierNext', { wpm: typingTier(best, economyConfig) * step })}</p>

@@ -125,7 +125,7 @@ test('a typed story is measured by the server, pasting is refused and a robot is
   await field.evaluate((node) => node.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true })));
   await expect(page.getByText('harflab yozing')).toBeVisible();
   await type(page, (await page.locator('#typing-text').textContent())!);
-  const report = page.getByRole('status').filter({ hasText: 'WPM' });
+  const report = page.getByRole('status').filter({ hasText: uz.typing.speed });
   await expect(report).toBeVisible();
   await expect(report).toContainText('100%');
   expect(problems).toEqual([]);

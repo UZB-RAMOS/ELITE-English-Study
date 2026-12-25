@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog } from '@/components/ui/dialog';
+import { Duo } from '@/components/ui/duo';
 import { QueryState } from '@/components/ui/query-state';
 import { callApi, getJson } from '@/lib/client-api';
 import { NOTIFICATION_KINDS, notificationText, type NotificationKind } from '@/lib/notification-text';
@@ -155,7 +156,7 @@ export function Notifications({ unread }: { unread: number }) {
           title={t('title')}
           className="bg-surface-2 rounded-control relative grid size-11 shrink-0 place-items-center"
         >
-          <Bell className="size-5" aria-hidden="true" />
+          <Duo icon={Bell} className="size-6" />
           {unread > 0 && (
             <span
               aria-hidden="true"

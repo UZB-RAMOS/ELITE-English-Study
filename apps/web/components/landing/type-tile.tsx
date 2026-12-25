@@ -4,7 +4,15 @@ import { useRef, useState } from 'react';
 
 interface Props {
   lines: string[];
-  text: { title: string; about: string; field: string; speed: string; accuracy: string; again: string };
+  text: {
+    title: string;
+    about: string;
+    field: string;
+    speed: string;
+    accuracy: string;
+    again: string;
+    /** With `{wpm}` in place of the number. */ wpm: string;
+  };
 }
 
 /** The typing engine of the site on one line. The numbers are the reader's own. */
@@ -74,7 +82,7 @@ export function TypeTile({ lines, text }: Props) {
             <dl className="flex gap-8">
               {(
                 [
-                  [text.speed, `${result.wpm} WPM`],
+                  [text.speed, text.wpm.replace('{wpm}', String(result.wpm))],
                   [text.accuracy, `${result.accuracy}%`],
                 ] as const
               ).map(([name, value]) => (
