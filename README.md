@@ -12,9 +12,27 @@ Ingliz tili o‘quv markazi uchun sayt va ilova: o‘quvchi, ustoz, ota-ona va a
 | ----------------------------------- | ------------------------------- |
 | ![Reyting](docs/images/rating.webp) | ![Qabul](docs/images/desk.webp) |
 
+![Kirish sahifasi: rol tanlanadi](docs/images/login.webp)
+
 A gamified English course for students of about 7 to 18, their teachers and the staff of a school. A visitor takes a whole mini-lesson on the front page before signing up. Nine open sections (letters, words, listening, speaking, reading, writing, grammar, dialogue and exam) each hold their own exercises and nothing else; every finished exercise, lesson and homework brings coins and XP, words come back on the right day, and achievements are badges on the student card. Uzbek (default), Russian and English; four designs, each light and dark; phones, tablets, laptops and large screens each have their own layout, and the site can be installed as an app.
 
 The name and the Telegram account of the school live in one place: `packages/shared/brand.ts`. The logo is the school's own (`apps/web/scripts/art/logo/original.jpg`); its drawn parts are in `apps/web/scripts/art/logo.ts`, `components/three/emblem-shape.ts` and `components/brand.tsx`.
+
+## Built with
+
+| Part               | Technology                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Language           | TypeScript 6 on Node.js 24 or newer, one pnpm workspace                                                |
+| Pages and JSON API | Next.js 16 (App Router), React 19, Tailwind CSS 4, Radix UI, next-intl (uz, ru, en)                    |
+| Forms and data     | Zod 4, react-hook-form, TanStack Query 5                                                               |
+| Live 3D            | three.js, drawn in a web worker; the still pictures are made in Blender 5.3                            |
+| Database           | PostgreSQL 18 with Prisma 7                                                                            |
+| Live games         | Socket.IO 4, a service of its own                                                                      |
+| Safety             | Argon2id password hashes, `HttpOnly` sessions, Content-Security-Policy, rate limits (Redis when given) |
+| Tests              | Vitest, Playwright with axe, ESLint, Prettier; GitHub Actions runs them on every push                  |
+| Servers            | Docker Compose: site, realtime service, PostgreSQL, Redis, S3 storage                                  |
+
+Online payment, the AI helper, the pronunciation score and the virus scan are mocks until real providers are connected.
 
 ## Run it on your computer
 
@@ -56,6 +74,9 @@ All people and prices in the demo data are fictional and marked SAMPLE. The pass
 | `parent`                  | Parent of `student01` (reads only)                            |
 | `manager`                 | Branch administrator: starts at the front desk, `/admin/desk` |
 | `admin`                   | Super administrator: starts at the admin panel, `/admin`      |
+
+Everybody signs in at `/login`. New accounts are made by an administrator in the panel, with a login and a password of their choice:
+[docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md), last section.
 
 ### A full sample school
 
