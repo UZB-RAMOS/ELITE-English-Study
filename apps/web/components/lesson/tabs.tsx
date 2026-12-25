@@ -17,7 +17,8 @@ export interface LessonTab {
 export function LessonTabs({ initial, tabs }: { initial: ElementKind; tabs: LessonTab[] }) {
   const t = useTranslations('lesson');
   const router = useRouter();
-  const [current, setCurrent] = useState<ElementKind>(initial);
+  const [chosen, setChosen] = useState<ElementKind | null>(null);
+  const current = chosen ?? initial;
   const sent = useRef(new Set<string>());
   const see = useCallback(
     async (kind: ElementKind) => {
@@ -31,12 +32,14 @@ export function LessonTabs({ initial, tabs }: { initial: ElementKind; tabs: Less
     [router, tabs],
   );
   useEffect(() => void see(current), [see, current]);
-  const open = (value: string) => {
-    setCurrent(value as ElementKind);
-    history.replaceState(null, '', `?tab=${value.toLowerCase()}`);
-  };
+  // The address remembers the tab for a reload. It is written past Next.js on purpose: `history.replaceState` is its own version, and a new
+  // address during `router.refresh()` made it load the whole page again, which closed a quiz that had just been started. A refresh puts the
+  // old address back, so it is written after every new list of tabs.
+  useEffect(() => {
+    if (chosen) History.prototype.replaceState.call(history, history.state, '', `?tab=${chosen.toLowerCase()}`);
+  }, [chosen, tabs]);
   return (
-    <Tabs.Root value={current} onValueChange={open} className="space-y-4">
+    <Tabs.Root value={current} onValueChange={(value) => setChosen(value as ElementKind)} className="space-y-4">
       <Tabs.List aria-label={t('tabs')} className="border-border -mx-4 flex gap-1 overflow-x-auto border-b px-4 sm:-mx-5 sm:px-5 lg:-mx-6 lg:px-6">
         {tabs.map(({ kind }) => (
           <Tabs.Trigger

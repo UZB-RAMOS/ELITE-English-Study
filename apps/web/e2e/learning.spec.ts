@@ -39,14 +39,24 @@ test('a lesson opens its quiz, the server marks it and explains the answers', as
   await expect(page.locator('main a[href^="/lessons/"]').first()).toBeVisible();
   await page.locator('main a[href^="/lessons/"]').first().click();
   await expect(page).toHaveURL(/\/lessons\//);
-  // The test opens only after the material was seen, and the server keeps that count.
+  // The test opens only after the material was seen, and the server keeps that count. Each new step refreshes the page behind the student. On a
+  // slow line that comes late, and it must neither load the page again nor close a test that was just started.
+  await page.route(/_rsc=/, async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
   await page.goto(page.url().split('?')[0]!);
+  const loads: string[] = [];
+  page.on('request', (request) => request.isNavigationRequest() && loads.push(request.url()));
   for (const name of [uz.lesson.tab.THEORY, uz.lesson.tab.MATERIALS, uz.lesson.tab.AUDIO]) {
     const tab = page.getByRole('tab', { name, exact: true });
     if (await tab.isVisible()) await tab.click();
   }
   await page.getByRole('tab', { name: uz.lesson.tab.QUIZ, exact: true }).click();
   await page.getByRole('button', { name: uz.quiz.start }).click();
+  await page.waitForLoadState('networkidle');
+  expect(loads).toEqual([]);
+  await expect(page).toHaveURL(/\?tab=quiz$/);
   const counter = page.getByText(/^\d+\/\d+-savol$/);
   const total = Number((await counter.textContent())!.match(/\/(\d+)/)![1]);
   for (let number = 1; number <= total; number += 1) {

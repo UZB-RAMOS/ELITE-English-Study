@@ -24,7 +24,11 @@ test('a visitor finishes the mini-lesson without an account, and nothing is sent
 
   await expect(check).toBeDisabled();
   await tile.getByRole('button', { name: lesson.play, exact: true }).click();
-  await tile.getByRole('button', { name: TASTER.listen.options[0] }).click();
+  // On a slow computer the page is drawn before its scripts arrive, and until then a click does nothing.
+  await expect(async () => {
+    await tile.getByRole('button', { name: TASTER.listen.options[0] }).click();
+    await expect(check).toBeEnabled({ timeout: 1_000 });
+  }).toPass();
   await check.click();
   await expect(tile.getByRole('status')).toContainText(lesson.right);
   await next.click();
